@@ -12,9 +12,14 @@ The model does the same job as [PaddleOCR-VL-0.9B](https://arxiv.org/abs/2510.14
 
 This is a learning project: supervised fine-tuning, a first multimodal model, and a cloud training budget run end to end with every cost written down.
 
-## Where this project comes from: CS336 and a paused pretraining run
+## Where this project comes from: CS336, CMU 11-768 and a paused pretraining run
 
-SmolOCR is the second half of a longer learning path. The first half is **[Stanford-CS336-Llama-Adaptation](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation)**, where I trained language models from random weights, following [Stanford CS336](https://cs336.stanford.edu/) and [CMU 11-711](https://cmu-l3.github.io/anlp-fall2025/). That repository has the code, notebooks, training curves and checksummed model releases behind everything summarised here.
+SmolOCR is part of a longer learning path, and two earlier repositories hold the work it builds on:
+
+- **[Stanford-CS336-Llama-Adaptation](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation):** language models trained from random weights, following [Stanford CS336](https://cs336.stanford.edu/) and [CMU 11-711](https://cmu-l3.github.io/anlp-fall2025/).
+- **[cmu-11-768-assignment-3](https://github.com/xqzr2000/cmu-11-768-assignment-3):** reinforcement-learning post-training of Qwen3.5-4B on rented Modal H100s, for CMU 11-768.
+
+Both have the code, notebooks, logs and results behind everything summarised here.
 
 ### What CS336 already taught me
 
@@ -31,6 +36,23 @@ Along the way I built and debugged:
 - **Experiment design:** learning-rate sweeps, held-out validation, branching a run to compare decay points, and evaluating against an outside model on HellaSwag.
 - **Training systems and reproducibility:** throughput and memory probes, reusable token caches, resumable checkpoints, and releases with a script that reproduces their validation loss on a CPU.
 
+### What CMU 11-768 already taught me: post-training on H100s
+
+In one week I implemented the missing training code of the course's ScottyRL starter and post-trained [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) with a rank-32 LoRA adapter, using reinforcement learning on two agent tasks. Training ran through SkyRL on Modal H100s: vLLM sampled rollouts and Megatron updated the adapter.
+
+| Task | Result |
+| --- | --- |
+| Number Search (6 runs: REINFORCE, GRPO with groups of 2 and 8, sync vs async, importance weighting) | sync GRPO with groups of 8 went from 35.5% to 99.0% success in 50 steps; async took 24.6 minutes against 49.0 for sync |
+| TextCraft (async GRPO, stopped at step 41 of 50) | Per-attempt success 6.5% for the base model, 53.5% with the adapter (pass@4: 14% to 68%) |
+| Cost | About USD 262 of Modal spend for the week |
+
+Along the way I learned:
+
+- **RL post-training:** REINFORCE and GRPO advantages, token-level masks and log probabilities, sync vs async rollouts, staleness and importance weighting, LoRA on a pretrained model.
+- **Running paid GPU jobs on Modal:** workspace spend limits, detached runs that keep going with the Codespace closed, checkpoint-aware retries, a silence watchdog for stalled requests, and serving adapters through vLLM for evaluation.
+
+SmolOCR reuses those Modal habits from day one rather than learning them again.
+
 ### Why Track 3 is paused, and the money goes here instead
 
 Track 3 was planned as a ~1–1.4B pretraining run on 8–15B FineWeb-Edu tokens, estimated at USD 180–290 on Modal. I'd love to pretrain at that scale on H100s, but it is more than I can afford right now, and the result would teach me less per dollar than this project:
@@ -40,16 +62,16 @@ Track 3 was planned as a ~1–1.4B pretraining run on 8–15B FineWeb-Edu tokens
 
 So Track 3 is paused, not dropped, and resumes when there is budget for it. SmolOCR has its own budget of USD 350, kept separate from Track 3's estimate.
 
-### What SmolOCR teaches that a 1.5B pretraining run would not
+### What SmolOCR teaches that neither a 1.5B pretraining run nor my RL work did
 
 - **Multimodal modelling:** images as patches, SigLIP2 as a vision encoder, tiling for high-resolution pages, and a projector that maps vision features into an LLM's embedding space.
-- **Transfer learning on someone else's checkpoint:** loading a pretrained LLM and encoder, freezing them for alignment, then unfreezing with per-module learning rates. CS336 only ever trained from random weights.
-- **Supervised fine-tuning:** my first post-training run, with fixed task prompts. In CS336 it was only an optional step after Track 3.
-- **Building a supervised dataset:** rendering synthetic text with known ground truth, converting PDFs, tables and formulas into image–target pairs, and checking training data for test-set contamination.
+- **Choosing what to train, part by part:** CS336 trained every weight from random init, and 11-768 kept Qwen frozen behind a LoRA adapter. Here a new projector is trained against a frozen encoder and LLM, then all 2.1B parameters are unfrozen with per-module learning rates.
+- **Supervised fine-tuning instead of RL:** 11-768 learned from a binary reward on episodes the model generated itself. Here the model learns from labelled targets with a token-level cross-entropy loss, full-parameter rather than LoRA, in my own PyTorch training loop (a nanoVLM fork) instead of SkyRL and Megatron behind an API.
+- **Building a supervised dataset from scratch:** the RL tasks came with ready-made environments. Here I render synthetic text with known ground truth, convert PDFs, tables and formulas into image–target pairs, and check training data for test-set contamination.
 - **Structured outputs and their metrics:** plain text, HTML tables and LaTeX, scored with edit distance, TEDS and output converters rather than validation loss.
 - **Benchmarking against the state of the art:** running other teams' models with their own prompts on the same crops, and reporting the gap honestly.
 
-What it won't teach, and what Track 3 still owns: multi-GPU distributed training, the Muon optimizer, and pretraining-scale evaluation such as DCLM CORE.
+What it won't teach, and what Track 3 still owns: writing my own multi-GPU distributed training, the Muon optimizer, and pretraining-scale evaluation such as DCLM CORE. (In 11-768, SkyRL handled the multi-GPU part.)
 
 ## Architecture
 
@@ -68,7 +90,7 @@ What it won't teach, and what Track 3 still owns: multi-GPU distributed training
 | Total | 0.9B | about 2.1B |
 | Framework | PaddlePaddle | nanoVLM fork, PyTorch, one H100 per run on Modal |
 
-**Why a pretrained backbone, not one trained from scratch?** A home-trained backbone at this budget would be a severely under-trained SmolLM2-1.7B, and a weak backbone would make a bad OCR score ambiguous. The full reasoning, and the CS336 work behind it, is in [Where this project comes from](#where-this-project-comes-from-cs336-and-a-paused-pretraining-run).
+**Why a pretrained backbone, not one trained from scratch?** A home-trained backbone at this budget would be a severely under-trained SmolLM2-1.7B, and a weak backbone would make a bad OCR score ambiguous. The full reasoning, and the earlier work behind it, is in [Where this project comes from](#where-this-project-comes-from-cs336-cmu-11-768-and-a-paused-pretraining-run).
 
 **Deliberate deviations from nanoVLM's defaults** (filled in as they are made): base checkpoint instead of Instruct, fixed task prompts instead of a chat template, 2×2 merge (256 tokens per tile) instead of a 4× pixel shuffle (64 tokens), and a Stage 1 freeze of the encoder and LLM.
 
@@ -195,4 +217,4 @@ This repository's code is Apache 2.0. Upstream components: SmolLM2 and nanoVLM (
 
 ## Sources
 
-[My CS336 repository](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation) · [PaddleOCR-VL report](https://arxiv.org/abs/2510.14528) · [PaddleOCR-VL-1.6 report](https://huggingface.co/papers/2606.03264) · [SmolLM2 paper](https://arxiv.org/abs/2502.02737) · [SmolVLM paper](https://arxiv.org/abs/2504.05299) · [SmolDocling paper](https://arxiv.org/abs/2503.11576) · [nanoVLM](https://github.com/huggingface/nanoVLM) · [Granite-Docling V2](https://huggingface.co/ibm-granite/granite-docling-v2-2b) · [Chinchilla paper](https://arxiv.org/abs/2203.15556) · [HunyuanOCR report](https://arxiv.org/abs/2511.19575) · [Modal pricing](https://modal.com/pricing)
+[My CS336 repository](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation) · [My CMU 11-768 Assignment 3 repository](https://github.com/xqzr2000/cmu-11-768-assignment-3) · [PaddleOCR-VL report](https://arxiv.org/abs/2510.14528) · [PaddleOCR-VL-1.6 report](https://huggingface.co/papers/2606.03264) · [SmolLM2 paper](https://arxiv.org/abs/2502.02737) · [SmolVLM paper](https://arxiv.org/abs/2504.05299) · [SmolDocling paper](https://arxiv.org/abs/2503.11576) · [nanoVLM](https://github.com/huggingface/nanoVLM) · [Granite-Docling V2](https://huggingface.co/ibm-granite/granite-docling-v2-2b) · [Chinchilla paper](https://arxiv.org/abs/2203.15556) · [HunyuanOCR report](https://arxiv.org/abs/2511.19575) · [Modal pricing](https://modal.com/pricing)
