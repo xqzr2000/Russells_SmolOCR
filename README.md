@@ -12,6 +12,45 @@ The model does the same job as [PaddleOCR-VL-0.9B](https://arxiv.org/abs/2510.14
 
 This is a learning project: supervised fine-tuning, a first multimodal model, and a cloud training budget run end to end with every cost written down.
 
+## Where this project comes from: CS336 and a paused pretraining run
+
+SmolOCR is the second half of a longer learning path. The first half is **[Stanford-CS336-Llama-Adaptation](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation)**, where I trained language models from random weights, following [Stanford CS336](https://cs336.stanford.edu/) and [CMU 11-711](https://cmu-l3.github.io/anlp-fall2025/). That repository has the code, notebooks, training curves and checksummed model releases behind everything summarised here.
+
+### What CS336 already taught me
+
+| Track | Model | Result |
+| --- | --- | --- |
+| 1 · Learn | 22.7M Transformer on TinyStories, Colab T4 | 327.68M tokens, validation loss 1.41 |
+| 2 · Practice | 124.7M Llama-style model on FineWeb-Edu, Colab L4 | 10.0B tokens, validation loss 2.984, **31.19% HellaSwag against 29.65% for OpenAI's GPT-2 124M** |
+| 3 · Challenge | ~1–1.4B model on 8×H100, targeting GPT-2 XL's DCLM CORE score | **Paused before its first paid run** (see below) |
+
+Along the way I built and debugged:
+
+- **Model internals:** a byte-level BPE tokenizer, a decoder-only Transformer, causal attention, RoPE, RMSNorm, SwiGLU and grouped-query attention.
+- **Pretraining from random weights:** AdamW, warmup–stable–decay schedules, bf16 and FP16 mixed precision, gradient accumulation.
+- **Experiment design:** learning-rate sweeps, held-out validation, branching a run to compare decay points, and evaluating against an outside model on HellaSwag.
+- **Training systems and reproducibility:** throughput and memory probes, reusable token caches, resumable checkpoints, and releases with a script that reproduces their validation loss on a CPU.
+
+### Why Track 3 is paused, and the money goes here instead
+
+Track 3 was planned as a ~1–1.4B pretraining run on 8–15B FineWeb-Edu tokens, estimated at USD 180–290 on Modal. I'd love to pretrain at that scale on H100s, but it is more than I can afford right now, and the result would teach me less per dollar than this project:
+
+- **It would be a severely under-trained SmolLM2-1.7B.** SmolLM2-1.7B was trained on 11T tokens, about 1e23 FLOPs or USD 250,000 of compute on 256 H100s ([SmolLM2 paper](https://arxiv.org/abs/2502.02737)). A 1.4B model on 10B tokens would see roughly a thousand times fewer tokens. Track 2 already showed what tokens are worth at a fixed size (see [Baseline choice](#baseline-choice-why-smoldocling-256m-not-granite-docling-v2-2b)), so I know roughly where such a run would land: a fluent model that is far weaker than the open checkpoint I can download for free.
+- **A weak backbone makes a VLM result ambiguous.** If a home-trained 1.4B backbone read documents badly, I couldn't tell a broken projector from an LLM that never knew the answer. A strong pretrained backbone removes that confound.
+
+So Track 3 is paused, not dropped, and resumes when there is budget for it. SmolOCR has its own budget of USD 350, kept separate from Track 3's estimate.
+
+### What SmolOCR teaches that a 1.5B pretraining run would not
+
+- **Multimodal modelling:** images as patches, SigLIP2 as a vision encoder, tiling for high-resolution pages, and a projector that maps vision features into an LLM's embedding space.
+- **Transfer learning on someone else's checkpoint:** loading a pretrained LLM and encoder, freezing them for alignment, then unfreezing with per-module learning rates. CS336 only ever trained from random weights.
+- **Supervised fine-tuning:** my first post-training run, with fixed task prompts. In CS336 it was only an optional step after Track 3.
+- **Building a supervised dataset:** rendering synthetic text with known ground truth, converting PDFs, tables and formulas into image–target pairs, and checking training data for test-set contamination.
+- **Structured outputs and their metrics:** plain text, HTML tables and LaTeX, scored with edit distance, TEDS and output converters rather than validation loss.
+- **Benchmarking against the state of the art:** running other teams' models with their own prompts on the same crops, and reporting the gap honestly.
+
+What it won't teach, and what Track 3 still owns: multi-GPU distributed training, the Muon optimizer, and pretraining-scale evaluation such as DCLM CORE.
+
 ## Architecture
 
 ```text
@@ -29,7 +68,7 @@ This is a learning project: supervised fine-tuning, a first multimodal model, an
 | Total | 0.9B | about 2.1B |
 | Framework | PaddlePaddle | nanoVLM fork, PyTorch, one H100 per run on Modal |
 
-**Why a pretrained backbone, not one trained from scratch?** SmolLM2-1.7B saw about 11T tokens, roughly 1e23 FLOPs or about USD 250k of compute. Even a Chinchilla-sized 1.7B would cost several times this whole budget, and a weak backbone would make a bad score ambiguous. See [docs/handoff.md §2](docs/handoff.md).
+**Why a pretrained backbone, not one trained from scratch?** A home-trained backbone at this budget would be a severely under-trained SmolLM2-1.7B, and a weak backbone would make a bad OCR score ambiguous. The full reasoning, and the CS336 work behind it, is in [Where this project comes from](#where-this-project-comes-from-cs336-and-a-paused-pretraining-run).
 
 **Deliberate deviations from nanoVLM's defaults** (filled in as they are made): base checkpoint instead of Instruct, fixed task prompts instead of a chat template, 2×2 merge (256 tokens per tile) instead of a 4× pixel shuffle (64 tokens), and a Stage 1 freeze of the encoder and LLM.
 
@@ -56,6 +95,27 @@ All models read the same ground-truth crops from OmniDocBench v1.5, so the test 
 | CDM, or edit distance on cleaned LaTeX ↑ | Formulas |
 
 Models compared: SmolOCR (Stage 1; Stage 2 at 25%, 50%, 100%), the SmolLM2-360M ablation, [PaddleOCR-VL-0.9B](https://huggingface.co/PaddlePaddle/PaddleOCR-VL), [PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) (ceiling), [SmolDocling-256M](https://huggingface.co/docling-project/SmolDocling-256M-preview) (same lineage, 8× smaller) and [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) (generalist).
+
+### Baseline choice: why SmolDocling-256M, not Granite-Docling V2 (2B)
+
+> *"Pick someone your own size." But size means training, not just parameters.*
+
+The obvious opponent for a ~2.1B document model would be [Granite-Docling V2](https://huggingface.co/ibm-granite/granite-docling-v2-2b): about 2.2B parameters, built from a SigLIP2 encoder and a 1.46B Granite 4.0 decoder, so almost the same shape as SmolOCR. But it was trained by an industrial team on far more document data than this project's USD 350 buys. Losing to it would tell nothing new. It also writes DocLang, which would need yet another converter, and PaddleOCR-VL-1.6 already fills the "ceiling" role.
+
+The lesson from CS336, and from compute-optimal scaling ([Hoffmann et al., 2022](https://arxiv.org/abs/2203.15556)), is that parameter count alone doesn't set a model's capability: the training behind it, above all the number of tokens, matters at least as much. A model's real weight class is set by both.
+
+My own 124M model shows this. Both models below are branches of one training run, with the same architecture, tokenizer and FineWeb-Edu data. They share the first 2.5B tokens, and each finished with its own learning-rate decay, so neither is an unfinished mid-run checkpoint.
+
+| | 124M at 3B tokens | 124M at 10B tokens | Change |
+| --- | ---: | ---: | ---: |
+| Training tokens | 3.0B | 10.0B | 3.3× |
+| Validation loss, full FineWeb-Edu split ↓ | 3.126 | 2.984 | −0.142 |
+| HellaSwag acc_norm, 10,042 examples ↑ | 28.62% | 31.19% | +2.6 points |
+| Factual probes, top-1 (30 probes) ↑ | 67% | 73% | +2 probes |
+
+*Source: [CS336 checkpoint comparison](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation/blob/main/CS336_Colab/README.md#checkpoint-comparison) and model releases ([3B](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation/releases/tag/fineweb-edu-124m-stage1-v1), [10B](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation/releases/tag/fineweb-edu-124m-v1)). The probe set is small, so treat that row as a hint, not a measurement.*
+
+Same parameters, same data distribution, 3.3× the tokens: the gap between these two columns is capability that parameter count can't see. That is why [SmolDocling-256M](https://huggingface.co/docling-project/SmolDocling-256M-preview) is the more informative opponent. It comes from the same lineage (SmolLM2-135M with a SigLIP encoder, built by IBM and Hugging Face on SmolVLM), it was trained by experts specifically for documents, and it is 8× smaller. Either outcome answers a real question: **does an expert recipe beat backbone size in document OCR?**
 
 ### Results
 
@@ -135,4 +195,4 @@ This repository's code is Apache 2.0. Upstream components: SmolLM2 and nanoVLM (
 
 ## Sources
 
-[PaddleOCR-VL report](https://arxiv.org/abs/2510.14528) · [PaddleOCR-VL-1.6 report](https://huggingface.co/papers/2606.03264) · [SmolLM2 paper](https://arxiv.org/abs/2502.02737) · [SmolVLM paper](https://arxiv.org/abs/2504.05299) · [SmolDocling paper](https://arxiv.org/abs/2503.11576) · [nanoVLM](https://github.com/huggingface/nanoVLM) · [HunyuanOCR report](https://arxiv.org/abs/2511.19575) · [Modal pricing](https://modal.com/pricing)
+[My CS336 repository](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation) · [PaddleOCR-VL report](https://arxiv.org/abs/2510.14528) · [PaddleOCR-VL-1.6 report](https://huggingface.co/papers/2606.03264) · [SmolLM2 paper](https://arxiv.org/abs/2502.02737) · [SmolVLM paper](https://arxiv.org/abs/2504.05299) · [SmolDocling paper](https://arxiv.org/abs/2503.11576) · [nanoVLM](https://github.com/huggingface/nanoVLM) · [Granite-Docling V2](https://huggingface.co/ibm-granite/granite-docling-v2-2b) · [Chinchilla paper](https://arxiv.org/abs/2203.15556) · [HunyuanOCR report](https://arxiv.org/abs/2511.19575) · [Modal pricing](https://modal.com/pricing)
