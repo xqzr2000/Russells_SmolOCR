@@ -1,0 +1,17 @@
+# Evaluation on OmniDocBench v1.5 ground-truth crops. Line: USD 20.
+name: eval
+benchmark: OmniDocBench-v1.5
+crops_per_type: 1000          # fixed random sample if full set is too slow; crop list is committed
+decoding: {greedy: true, max_new_tokens: 2048}
+models:
+  - smolocr-stage1
+  - smolocr-stage2-25
+  - smolocr-stage2-50
+  - smolocr-stage2-100
+  - smolocr-ablation-360m
+  - PaddlePaddle/PaddleOCR-VL
+  - PaddlePaddle/PaddleOCR-VL-1.6
+  - docling-project/SmolDocling-256M-preview
+  - Qwen/Qwen3.5-0.8B
+gpu: H100
+budget_usd: 20

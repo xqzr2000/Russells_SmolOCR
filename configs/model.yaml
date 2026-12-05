@@ -1,0 +1,14 @@
+# Shared model definition. Stage configs point here with `model: configs/model.yaml`.
+vision_encoder: google/siglip2-so400m-patch16-512
+vision_hidden: 1152          # So400m width; 2x2 merge gives 4 * 1152 = 4,608 projector inputs
+tile_size: 512
+patch_size: 16
+merge: 2                     # 2x2 patch merge -> 256 visual tokens per tile (Paddle-style, not 4x pixel shuffle)
+global_tile: true            # nanoVLM adds one downscaled global tile when an image is split
+language_model: HuggingFaceTB/SmolLM2-1.7B   # base, not Instruct: fixed task prompts, no chat template
+lm_hidden: 2048
+max_seq_len: 4096
+prompts:
+  text: "OCR:"
+  table: "Table:"
+  formula: "Formula:"

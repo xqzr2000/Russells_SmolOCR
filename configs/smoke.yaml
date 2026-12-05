@@ -1,0 +1,12 @@
+# Phase 2: overfit 2,000 samples, then time a realistic mix. Line: USD 15.
+name: smoke
+model: configs/model.yaml
+stage: 2
+trainable: all
+data: [synthetic_blocks, olmocr_pages, pubtabnet, unimer]
+max_samples: 2000
+epochs: 50
+lr: 1.0e-4
+gpu: H100
+timeout_hours: 1
+budget_usd: 15

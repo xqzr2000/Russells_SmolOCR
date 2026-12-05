@@ -1,0 +1,22 @@
+# Stage 2: instruction SFT. All parameters, encoder at 0.1x LR. Line: USD 180.
+name: stage2
+model: configs/model.yaml
+stage: 2
+init_from: stage1
+trainable: all
+encoder_lr_scale: 0.1
+data:
+  synthetic_blocks: 500000
+  olmocr_pages: 100000       # up to 6 tiles + global; first lever is a 4-tile cap
+  pubtabnet: 400000
+  unimer: 400000
+max_samples: 2800000         # 1.4M unique x 2 epochs
+epochs: 2
+lr: 1.0e-5
+schedule: cosine
+warmup: 0.03
+gpu: H100
+timeout_hours: 24            # chained with resume if Modal's limit is lower
+checkpoint_minutes: 30
+keep_checkpoints_at: [0.25, 0.5, 1.0]
+budget_usd: 180

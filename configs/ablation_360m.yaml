@@ -1,0 +1,12 @@
+# Ablation: SmolLM2-360M, same encoder. Own Stage 1 (500k) + Stage 2 (1.4M passes). Line: USD 65.
+name: ablation_360m
+model: configs/model.yaml
+overrides:
+  language_model: HuggingFaceTB/SmolLM2-360M
+  lm_hidden: 960
+stage1_max_samples: 500000
+stage2_max_samples: 1400000
+gpu: H100
+timeout_hours: 24
+checkpoint_minutes: 30
+budget_usd: 65
