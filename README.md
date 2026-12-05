@@ -6,9 +6,27 @@
 
 ## The question
 
-How much of PaddleOCR-VL's element-level accuracy can an open recipe reach with roughly a tenth of its training samples and a language model about five times larger?
+We live in an unusual moment for AI: excellent models are open-weight and a download away, but the compute to train them is still scarce.
 
-The model does the same job as [PaddleOCR-VL-0.9B](https://arxiv.org/abs/2510.14528): read one cropped page element (a text block, a table or a formula) and write it out as plain text, an HTML table or LaTeX. It is not expected to beat PaddleOCR-VL. The result is the size of the gap per element type, and what it cost to get there.
+**Running a frontier-scale open model at home is now possible.** Meta's [Muse Spark Open](https://huggingface.co/blog/meta-muse-spark-open) is an 816B-parameter mixture-of-experts model with about 42B parameters active per token. Meta says its 4-bit build runs on [two M5 Ultra Mac Studios with 512 GB each](https://www.digitalapplied.com/blog/meta-muse-spark-open-open-weights-licence-hardware), linked over Thunderbolt 5. At [USD 22,299 per machine](https://www.techrepublic.com/article/news-apple-mac-studio-512gb-ram-price-specs/), that is about USD 45,000 of desktop hardware: expensive, but something one person can buy, plug in and run on a desk.
+
+**Training is a different story.** Even H100s, no longer NVIDIA's newest GPUs, are hard for one person to own. They usually come as eight GPUs in one server. A [DGX H100](https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html) is an 8U, 130 kg rack unit that draws up to 10.2 kW, and a used 8×H100 node is [valued at about USD 195,000](https://www.amcompute.com/gpu-server-values/h100). It needs data-centre power, cooling and specialists to keep it running. NVIDIA rates each system's fan noise at [about 99 dB of acoustic power](https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/sound.html) and plans hearing protection for the people who work near it. It is not a basement machine. For this project, the only practical way to get H100 time is to rent it by the second on Modal.
+
+So for an individual, the scarce resource is not weights but training: the samples and tokens you can afford to push through a model. That leads to this project's question:
+
+> **When weights are free and training is expensive, how does a larger model with light task training compare with a smaller model trained professionally on far more data?**
+
+Concretely: **how much of PaddleOCR-VL's element-level accuracy can an open recipe reach with less than a tenth of its training samples and a language model about five times larger?**
+
+| | PaddleOCR-VL-0.9B | SmolOCR |
+| --- | --- | --- |
+| Language model | ERNIE-4.5-0.3B (about 0.36B) | SmolLM2-1.7B (1.71B), about 5× larger |
+| Whole model | 0.9B | about 2.1B |
+| Document training samples | about 31.7M (29M + 2.7M), by an industrial team | about 2.4M (1.0M + 1.4M), on USD 350 of rented H100s |
+
+"Light training" here means the document training. SmolLM2-1.7B itself is fully pretrained (11T tokens), and that is the part open weights give away for free. What one person can afford only in small amounts is the multimodal, OCR-specific training on top of it.
+
+The model does the same job as [PaddleOCR-VL-0.9B](https://arxiv.org/abs/2510.14528): read one cropped page element (a text block, a table or a formula) and write it out as plain text, an HTML table or LaTeX. It is not expected to beat PaddleOCR-VL. The result is the size of the gap per element type, and what it cost to get there. [SmolDocling-256M](#baseline-choice-why-smoldocling-256m-not-granite-docling-v2-2b) asks the same question from the other side: a model 8× smaller than SmolOCR, trained by experts.
 
 This is a learning project: supervised fine-tuning, a first multimodal model, and a cloud training budget run end to end with every cost written down.
 
