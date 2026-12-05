@@ -1,0 +1,15 @@
+# Stage 1: alignment. Projector only; encoder and LLM frozen. Line: USD 15.
+name: stage1
+model: configs/model.yaml
+stage: 1
+trainable: projector
+data: [synthetic_lines]
+max_samples: 1000000
+epochs: 1
+lr: 1.0e-3
+schedule: cosine
+warmup: 0.0
+gpu: H100
+timeout_hours: 6
+checkpoint_minutes: 30
+budget_usd: 15

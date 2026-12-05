@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets: keys live in Codespaces or Modal secrets, never in files
+.env
+.env.*
+*.pem
+
+# Data, weights and run outputs live on Modal Volumes, not in git
+data/
+checkpoints/
+*.pt
+*.safetensors
+*.parquet
+wandb/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
