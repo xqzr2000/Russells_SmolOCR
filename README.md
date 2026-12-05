@@ -18,7 +18,7 @@ So for an individual, the scarce resource is not weights but training: the sampl
 
 Concretely: **how much of PaddleOCR-VL's element-level accuracy can an open recipe reach with less than a tenth of its training samples and a language model about five times larger?**
 
-| | PaddleOCR-VL-0.9B | SmolOCR |
+| | Baidu's PaddleOCR-VL-0.9B | Russell's SmolOCR |
 | --- | --- | --- |
 | Language model | ERNIE-4.5-0.3B (about 0.36B) | SmolLM2-1.7B (1.71B), about 5× larger |
 | Whole model | 0.9B | about 2.1B |
