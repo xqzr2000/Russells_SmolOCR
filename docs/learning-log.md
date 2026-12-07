@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-07 · README aligned with the completed CS336 repository
+
+- **Ran:** nothing on Modal yet.
+- **Done:** the CS336 repository is complete at its current scope (its PR #21). The README now includes its last experiment, SST-5 fine-tuning (52.2% test accuracy with full fine-tuning, level with GPT-2 124M; released classifier 51.58%), and links to its Track 3 section, plan and learning log.
+- **Decided:** Track 3 stays paused. A GPT-2 XL-level run is affordable for what it reaches (USD 180–290 planned, against about USD 43,000 to train GPT-2 in 2019), but the money goes to SmolOCR, because a VLM teaches me more per dollar and needs a strong pretrained backbone.
+- **Corrected:** SmolOCR is not my first supervised fine-tuning; SST-5 already did full-parameter fine-tuning of a classifier. What's new here is fine-tuning a model to generate long structured output.
+- **Next:** Phase 0, unchanged.
+
 ## 2026-12-05 · Repository set up
 
 - **Ran:** nothing on Modal yet.
