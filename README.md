@@ -200,7 +200,7 @@ Every training function takes a hard `max_samples` and a timeout, set in code be
 | 2 · Smoke test | Overfit 2,000 samples; measure cost per 1M samples | Loss near zero; cost at most USD 55 per 1M | USD 15 |
 | 3 · Training | Stage 1, then Stage 2 | 25%, 50%, 100% checkpoints saved | USD 195 |
 | 4 · Evaluate | All models on all crops, ablation, results chart | Results table filled | USD 85 |
-| 5 · Write-up | README results, companion notebook, public post | Finish line met | USD 0 |
+| 5 · Write-up | README results, companion notebook, cloud-walker notebook (the Modal spend and lessons, from the journal), public post | Finish line met | USD 0 |
 
 ## Repository layout
 
@@ -212,7 +212,7 @@ Every training function takes a hard `max_samples` and a timeout, set in code be
 │   ├── modal-runbook.md# Modal setup, volumes, checkpoints, resume
 │   └── learning-log.md # one entry per working session
 ├── modal_apps/         # Modal entry points: data prep, train, eval
-├── notebooks/          # the companion notebook (five chapters)
+├── notebooks/          # the companion notebook (five chapters) and the cloud-walker notebook
 ├── results/            # committed predictions and scores
 ├── src/smolocr/
 │   ├── data/           # renderer, converters, sharding, hash check
