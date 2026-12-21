@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-21 · Learning goal: how a VLM reads an image
+
+- **Ran:** nothing on Modal.
+- **Question:** I assumed a VLM's vision model writes a text description and the LLM reasons over that text. It doesn't, so I wanted to know how an image becomes tokens, what happens to position embedding, and whether it is one pipeline or two.
+- **Found:** patches become vectors, never token IDs. The connector brings them to SmolLM2's 2,048 width and they overwrite `<|image|>` placeholders in the input. Position is added twice: a learned 2D grid inside SigLIP2, then ordinary 1D RoPE positions in the LLM, the same as text. PaddleOCR-VL gives its LLM 3D-RoPE instead. One forward pass, no text in the middle.
+- **Done:** study notes in [how-a-vlm-reads-an-image.md](how-a-vlm-reads-an-image.md); `image_layout` and `sequence_length` in `smolocr.model.tokens`, with tests; a new "Work it by hand" cell in the companion notebook's chapter 1.
+- **Next:** three cheap checks on the Phase 2 checkpoint (shape check, shuffled vectors, tile tags), listed at the end of the notes. Phase 0, unchanged.
+
 ## 2026-12-20 · README aligned with Track 3's completion
 
 - **Ran:** nothing on Modal for SmolOCR.
