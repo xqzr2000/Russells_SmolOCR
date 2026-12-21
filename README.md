@@ -30,11 +30,11 @@ The model does the same job as [PaddleOCR-VL-0.9B](https://arxiv.org/abs/2510.14
 
 This is a learning project: my first multimodal model, supervised fine-tuning for long structured output, and a cloud training budget run end to end with every cost written down.
 
-## Where this project comes from: CS336, CMU 11-768 and a paused pretraining run
+## Where this project comes from: CS336 and CMU 11-768
 
 SmolOCR is part of a longer learning path, and two earlier repositories hold the work it builds on:
 
-- **[Stanford-CS336-Llama-Adaptation](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation):** language models trained from random weights and then fine-tuned on SST-5 sentiment classification, following [Stanford CS336](https://cs336.stanford.edu/) and [CMU 11-711](https://cmu-l3.github.io/anlp-fall2025/).
+- **[Stanford-CS336-Llama-Adaptation](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation):** language models trained from random weights in three tracks (22.7M, 124.7M and 1.38B parameters), fine-tuned on SST-5 sentiment classification and, at 1.38B, into a chat model, following [Stanford CS336](https://cs336.stanford.edu/) and [CMU 11-711](https://cmu-l3.github.io/anlp-fall2025/).
 - **[cmu-11-768-assignment-3](https://github.com/xqzr2000/cmu-11-768-assignment-3):** reinforcement-learning post-training of Qwen3.5-4B on rented Modal H100s, for CMU 11-768.
 
 Both have the code, notebooks, logs and results behind everything summarised here.
@@ -45,7 +45,7 @@ Both have the code, notebooks, logs and results behind everything summarised her
 | --- | --- | --- |
 | 1 · Learn | 22.7M Transformer on TinyStories, Colab T4 | 327.68M tokens, validation loss 1.41 |
 | 2 · Practice | 124.7M Llama-style model on FineWeb-Edu, Colab L4 | 10.0B tokens, validation loss 2.984, **31.19% HellaSwag against 29.65% for OpenAI's GPT-2 124M**; fine-tuned on SST-5 sentiment, **52.2% test accuracy**, level with GPT-2 124M |
-| 3 · Challenge | ~1–1.4B model on 8×H100, targeting GPT-2 XL's DCLM CORE score | **Paused before its first paid run** (see below) |
+| 3 · Challenge | 1.38B model on 6.93B ClimbMix tokens, 8×H100 on Modal | **DCLM CORE 0.2584, level with GPT-2 XL's 0.2565** (one run, inside the spread of identical runs); SFT and DPO chat models [released on Hugging Face](https://huggingface.co/xqzr200/Llama-CS336-Track3-1.4B-SFT); USD 156.10. Completed December 20, 2026 |
 
 Along the way I built and debugged:
 
@@ -54,6 +54,7 @@ Along the way I built and debugged:
 - **Experiment design:** learning-rate sweeps, held-out validation, branching a run to compare decay points, and evaluating against an outside model on HellaSwag.
 - **Fine-tuning and evaluating a pretrained model:** SST-5 sentiment classification with four methods (zero-shot prompting, a linear probe, LoRA and full fine-tuning) on three models, learning rates chosen on a dev split, 3 seeds, test results read only for the chosen settings, and a [released classifier](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation/releases/tag/fineweb-edu-124m-sst5-v1) whose 51.58% test accuracy a script reproduces on a CPU.
 - **Training systems and reproducibility:** throughput and memory probes, reusable token caches, resumable checkpoints, and releases with a script that reproduces their validation loss on a CPU.
+- **A 1B-scale run on rented H100s (Track 3):** multi-GPU training on an 8×H100 Modal node with Muon and AdamW, DCLM CORE evaluation, chat SFT and DPO with ChatCORE, a cost cap per phase, and a Hugging Face release whose chat notebook reproduces the transcripts word for word.
 
 ### What CMU 11-768 already taught me: post-training on H100s
 
@@ -72,15 +73,14 @@ Along the way I learned:
 
 SmolOCR reuses those Modal habits from day one rather than learning them again.
 
-### Why Track 3 is paused, and the money goes here instead
+### Track 3 finished, and why SmolOCR still uses SmolLM2-1.7B
 
-Track 3 was planned as a ~1–1.4B pretraining run on 8–15B FineWeb-Edu tokens, trained until it matched GPT-2 XL's DCLM CORE score, at an estimated USD 180–290 on Modal across gated phases. GPT-2 XL was a learning milestone, never a part of this OCR project. **Money and time are the reasons it's paused:**
+On December 6 I paused Track 3 and planned to put its money here instead. On December 19 I restarted it under its own USD 300 limit, and on December 20 it finished. A 1.38B model trained from random weights reached GPT-2 XL's DCLM CORE score, and SFT and DPO turned it into a chat model, for USD 156.10 in all. The [CS336 README](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation/blob/main/README.md#3-track-3-a-gpt-2-xl-level-model) and [learning log](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation/blob/main/docs/Learning-Progress.md) record both decisions. **SmolOCR's plan and its separate USD 350 budget are unchanged.**
 
-- **The run is affordable for what it reaches.** Training GPT-2 cost about USD 43,000 in 2019. [nanochat](https://github.com/karpathy/nanochat) now reaches its CORE score in about two hours on one 8×H100 node, about USD 48 at USD 3 per GPU-hour, and my [plan's cost model](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation/blob/main/docs/Plan.md#cost-model) budgets USD 100–200 for that run with my own, slower code. For a GPT-2 XL-level model, that is cheap.
-- **But SmolOCR teaches me more for the same money.** Track 3 would produce a ~1.4B model far weaker than the open checkpoint I can download for free: SmolLM2-1.7B was trained on 11T tokens, about 1e23 FLOPs or USD 250,000 of compute on 256 H100s ([SmolLM2 paper](https://arxiv.org/abs/2502.02737)), roughly a thousand times more tokens than Track 3's plan. Track 2 already showed what tokens are worth at a fixed size (see [Baseline choice](#baseline-choice-why-smoldocling-256m-not-granite-docling-v2-2b)). A VLM spends the same dollars on things I haven't done yet (listed [below](#what-smolocr-teaches-that-neither-cs336-nor-my-rl-work-did)).
-- **SmolOCR needs that budget and a strong backbone.** If a home-trained 1.4B backbone read documents badly, I couldn't tell a broken projector from an LLM that never knew the answer. A strong pretrained backbone removes that confound.
+Track 3 didn't change the choice of backbone. The reasons still hold now that the model exists:
 
-So Track 3 is paused, not dropped, and its [plan](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation/blob/main/docs/Plan.md) is ready if the budget allows it later. The CS336 README's [Track 3 section](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation/blob/main/README.md#3-track-3-a-gpt-2-xl-level-model-paused) and [learning log](https://github.com/xqzr2000/Stanford-CS336-Llama-Adaptation/blob/main/docs/Learning-Progress.md) record the decision. SmolOCR has its own budget of USD 350, kept separate from Track 3's estimate.
+- **My 1.38B model saw 6.93B tokens. SmolLM2-1.7B saw 11T**, about 1e23 FLOPs or USD 250,000 of compute on 256 H100s ([SmolLM2 paper](https://arxiv.org/abs/2502.02737)), roughly 1,600 times more tokens. Track 2 already showed what tokens are worth at a fixed size (see [Baseline choice](#baseline-choice-why-smoldocling-256m-not-granite-docling-v2-2b)), and Track 3's chat transcripts show a fluent model that still gets basic facts wrong.
+- **SmolOCR needs a strong backbone.** If a home-trained backbone read documents badly, I couldn't tell a broken projector from an LLM that never knew the answer. A strong pretrained backbone removes that confound.
 
 The original plan, [docs/handoff.md](docs/handoff.md), is kept as written, so you can see how the reasoning and the decisions developed.
 
@@ -88,12 +88,12 @@ The original plan, [docs/handoff.md](docs/handoff.md), is kept as written, so yo
 
 - **Multimodal modelling:** images as patches, SigLIP2 as a vision encoder, tiling for high-resolution pages, and a projector that maps vision features into an LLM's embedding space.
 - **Choosing what to train, part by part:** CS336 trained every weight from random init, and 11-768 kept Qwen frozen behind a LoRA adapter. Here a new projector is trained against a frozen encoder and LLM, then all 2.1B parameters are unfrozen with per-module learning rates.
-- **Supervised fine-tuning for generation:** 11-768 learned from a binary reward on episodes the model generated itself, and CS336's SST-5 experiment fine-tuned a classifier: one hidden state, a new head, five labels. Here the model learns to *write* its answer, with a token-level cross-entropy loss over long text, HTML and LaTeX targets, full-parameter rather than LoRA, in my own PyTorch training loop (a nanoVLM fork) instead of SkyRL and Megatron behind an API.
+- **Supervised fine-tuning for structured generation:** 11-768 learned from a binary reward on episodes the model generated itself, CS336's SST-5 experiment fine-tuned a classifier (one hidden state, a new head, five labels), and Track 3's chat SFT taught short conversational replies. Here the model learns to *write* what it reads in an image, with a token-level cross-entropy loss over long text, HTML and LaTeX targets, full-parameter rather than LoRA, in my own PyTorch training loop (a nanoVLM fork) instead of SkyRL and Megatron behind an API.
 - **Building a supervised dataset from scratch:** the RL tasks came with ready-made environments, and SST-5 is a ready-made labelled dataset. Here I render synthetic text with known ground truth, convert PDFs, tables and formulas into image–target pairs, and check training data for test-set contamination.
 - **Structured outputs and their metrics:** plain text, HTML tables and LaTeX, scored with edit distance, TEDS and output converters rather than validation loss.
 - **Benchmarking against the state of the art:** running other teams' models with their own prompts on the same crops, and reporting the gap honestly.
 
-What it won't teach, and what Track 3 still owns: writing my own multi-GPU distributed training, the Muon optimizer, and pretraining-scale evaluation such as DCLM CORE. (In 11-768, SkyRL handled the multi-GPU part.)
+What it won't teach, because Track 3 already did: my own multi-GPU distributed training on 8×H100s, the Muon optimizer, and pretraining-scale evaluation with DCLM CORE. (In 11-768, SkyRL handled the multi-GPU part.)
 
 ## Architecture
 
@@ -112,7 +112,7 @@ What it won't teach, and what Track 3 still owns: writing my own multi-GPU distr
 | Total | 0.9B | about 2.1B |
 | Framework | PaddlePaddle | nanoVLM fork, PyTorch, one H100 per run on Modal |
 
-**Why a pretrained backbone, not one trained from scratch?** A backbone I could train at this budget would be far weaker than SmolLM2-1.7B, which I can download for free, and a weak backbone would make a bad OCR score ambiguous. The full reasoning, and the earlier work behind it, is in [Where this project comes from](#where-this-project-comes-from-cs336-cmu-11-768-and-a-paused-pretraining-run).
+**Why a pretrained backbone, not one trained from scratch?** A backbone I could train at this budget would be far weaker than SmolLM2-1.7B, which I can download for free, and a weak backbone would make a bad OCR score ambiguous. The full reasoning, and the earlier work behind it, is in [Where this project comes from](#where-this-project-comes-from-cs336-and-cmu-11-768).
 
 **Deliberate deviations from nanoVLM's defaults** (filled in as they are made): base checkpoint instead of Instruct, fixed task prompts instead of a chat template, 2×2 merge (256 tokens per tile) instead of a 4× pixel shuffle (64 tokens), and a Stage 1 freeze of the encoder and LLM.
 

@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-20 · README aligned with Track 3's completion
+
+- **Ran:** nothing on Modal for SmolOCR.
+- **Done:** CS336 Track 3 was restarted on Dec 19 under its own USD 300 limit and finished on Dec 20. A 1.38B model reached DCLM CORE 0.2584 against GPT-2 XL's 0.2565, and SFT and DPO chat models were released on Hugging Face, for USD 156.10. The README's track table and the Track 3 section now say so, in place of "paused, and the money goes here instead."
+- **Decided:** SmolOCR's plan is unchanged: SmolLM2-1.7B as the backbone, USD 350 budget kept separate. My own 1.38B model saw 6.93B tokens against SmolLM2's 11T, so the confound argument for a strong pretrained backbone still holds.
+- **Corrected:** Track 3 now covers multi-GPU training, Muon and CORE, and its chat SFT was token-level SFT on short replies. What's new for SFT here is long, structured, image-conditioned output.
+- **Next:** Phase 0, unchanged.
+
 ## 2026-12-07 · README aligned with the completed CS336 repository
 
 - **Ran:** nothing on Modal yet.
