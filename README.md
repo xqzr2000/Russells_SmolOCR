@@ -87,6 +87,7 @@ The original plan, [docs/handoff.md](docs/handoff.md), is kept as written, so yo
 ### What SmolOCR teaches that neither CS336 nor my RL work did
 
 - **Multimodal modelling:** images as patches, SigLIP2 as a vision encoder, tiling for high-resolution pages, and a projector that maps vision features into an LLM's embedding space.
+- **How a VLM reads an image, at the level of tensor shapes:** I first assumed a vision model describes the image in text and the LLM reasons over that text. It doesn't: image patches become vectors that sit in the LLM's input sequence next to the text, with no text in between. My study notes, [docs/how-a-vlm-reads-an-image.md](docs/how-a-vlm-reads-an-image.md), trace one crop from pixels to the LLM's positions, and compare how SmolOCR and PaddleOCR-VL give the LLM spatial position.
 - **Choosing what to train, part by part:** CS336 trained every weight from random init, and 11-768 kept Qwen frozen behind a LoRA adapter. Here a new projector is trained against a frozen encoder and LLM, then all 2.1B parameters are unfrozen with per-module learning rates.
 - **Supervised fine-tuning for structured generation:** 11-768 learned from a binary reward on episodes the model generated itself, CS336's SST-5 experiment fine-tuned a classifier (one hidden state, a new head, five labels), and Track 3's chat SFT taught short conversational replies. Here the model learns to *write* what it reads in an image, with a token-level cross-entropy loss over long text, HTML and LaTeX targets, full-parameter rather than LoRA, in my own PyTorch training loop (a nanoVLM fork) instead of SkyRL and Megatron behind an API.
 - **Building a supervised dataset from scratch:** the RL tasks came with ready-made environments, and SST-5 is a ready-made labelled dataset. Here I render synthetic text with known ground truth, convert PDFs, tables and formulas into image–target pairs, and check training data for test-set contamination.
@@ -210,6 +211,7 @@ Every training function takes a hard `max_samples` and a timeout, set in code be
 │   ├── handoff.md      # the original project plan, kept as written: how the reasoning started
 │   ├── training-cost.md# budget plan vs actual spend
 │   ├── modal-runbook.md# Modal setup, volumes, checkpoints, resume
+│   ├── how-a-vlm-reads-an-image.md # study notes: image → patches → vectors → LLM positions
 │   └── learning-log.md # one entry per working session
 ├── modal_apps/         # Modal entry points: data prep, train, eval
 ├── notebooks/          # the companion notebook (five chapters) and the cloud-walker notebook
