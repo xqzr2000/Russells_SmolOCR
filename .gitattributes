@@ -1,0 +1,2 @@
+# Preserve original Colab bytes and collapse the large widget metadata in PR diffs.
+notebooks/phase0b/*.ipynb -text linguist-generated=true
