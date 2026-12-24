@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="256" viewBox="0 0 980 256" role="img" aria-labelledby="t d">
+<title id="t">Proposed SmolOCR document-to-text pipeline</title>
+<desc id="d">Six conceptual processing stages: image crop, 16 pixel patches, SigLIP2, 2-by-2 merge and projection, SmolLM2, output text HTML or LaTeX. Stages are highlighted in order. This is a planned system, not a trained model.</desc>
+<style>
+  .bg { fill: #f8fafc; }
+  .box { fill: #eef2ff; stroke: #64748b; stroke-width: 1.8; }
+  .head { fill: #0f172a; font: 600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .sub { fill: #334155; font: 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  .arrow { stroke: #64748b; stroke-width: 2.5; fill: none; }
+  .step { animation: pulse 12s ease-in-out infinite; }
+  .s1 { animation-delay: 0s; }.s2 { animation-delay: 2s; }.s3 { animation-delay: 4s; }
+  .s4 { animation-delay: 6s; }.s5 { animation-delay: 8s; }.s6 { animation-delay: 10s; }
+  @keyframes pulse { 0%, 8% { stroke: #2563eb; stroke-width: 4; fill: #dbeafe; } 13%,100% { stroke: #64748b; stroke-width: 1.8; fill: #eef2ff; } }
+  @media (prefers-reduced-motion: reduce) { .step { animation: none; } }
+</style>
+<rect class="bg" x="0" y="0" width="980" height="256" rx="12"/>
+<text x="24" y="35" class="head">From pixels to generated markup</text>
+<text x="24" y="54" class="sub">Conceptual flow • proposed architecture • no model trained yet</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker></defs>
+<rect x="24" y="86" width="126" height="110" rx="10" class="box step s1"/>
+<text x="87" y="124" text-anchor="middle" class="head">Image crop</text>
+<text x="87" y="147" text-anchor="middle" class="sub">pixels</text>
+<path d="M151 141 H174" class="arrow" marker-end="url(#a)"/>
+<rect x="179" y="86" width="126" height="110" rx="10" class="box step s2"/>
+<text x="242" y="124" text-anchor="middle" class="head">Patches</text>
+<text x="242" y="147" text-anchor="middle" class="sub">16 × 16 pixels</text>
+<path d="M306 141 H329" class="arrow" marker-end="url(#a)"/>
+<rect x="334" y="86" width="126" height="110" rx="10" class="box step s3"/>
+<text x="397" y="124" text-anchor="middle" class="head">SigLIP2</text>
+<text x="397" y="147" text-anchor="middle" class="sub">1,024 vectors</text>
+<text x="397" y="165" text-anchor="middle" class="sub">per 512px tile</text>
+<path d="M461 141 H484" class="arrow" marker-end="url(#a)"/>
+<rect x="489" y="86" width="156" height="110" rx="10" class="box step s4"/>
+<text x="567" y="118" text-anchor="middle" class="head">Merge + MLP</text>
+<text x="567" y="142" text-anchor="middle" class="sub">2×2 merge → 256</text>
+<text x="567" y="161" text-anchor="middle" class="sub">2,048-wide vectors</text>
+<path d="M646 141 H669" class="arrow" marker-end="url(#a)"/>
+<rect x="674" y="86" width="125" height="110" rx="10" class="box step s5"/>
+<text x="736" y="124" text-anchor="middle" class="head">SmolLM2</text>
+<text x="736" y="147" text-anchor="middle" class="sub">+ task prompt</text>
+<path d="M800 141 H823" class="arrow" marker-end="url(#a)"/>
+<rect x="828" y="86" width="128" height="110" rx="10" class="box step s6"/>
+<text x="892" y="123" text-anchor="middle" class="head">Output</text>
+<text x="892" y="146" text-anchor="middle" class="sub">text / HTML /</text>
+<text x="892" y="163" text-anchor="middle" class="sub">LaTeX</text>
+<text x="24" y="227" class="sub">Animation highlights conceptual order, not actual GPU timing. Text labels remain visible when animation is disabled.</text>
+</svg>

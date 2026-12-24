@@ -89,7 +89,7 @@ Only after Russell accepts *all* Phase 0 baseline, Phase 1 pilot and Phase 2 A10
 
 ## Evidence and educational companion
 
-- Read [the notebook guide](../notebooks/README.md) alongside `notebooks/companion.ipynb`. Teach image patches → SigLIP2 → 2×2 connector → visual-token placement → decoder, crop formats and scoring, data preparation, trainable scopes, A100 memory and costs, and test failures. Separate **worked CPU arithmetic** from **observed GPU results**.
+- Read [the notebook guide](../notebooks/README.md) alongside `notebooks/README.md`. Teach image patches → SigLIP2 → 2×2 connector → visual-token placement → decoder, crop formats and scoring, data preparation, trainable scopes, A100 memory and costs, and test failures. Separate **worked CPU arithmetic** from **observed GPU results**.
 - For each Colab run: exact merged main SHA, model/dataset revisions, UTC time, operator, CUDA/framework versions, actual GPU/VRAM and CU rate, config/seed/CLI, manifest checksum, training/eval sample counts, raw per-sample outputs, losses/scores, units, warnings, failures, deviations and shutdown/unassign status.
 - Store **only small** hashed artifacts, JSON/JSONL and sample images in unique `MyDrive/smolocr_runs/<timestamp>_<short-sha>/` folders. Original executed notebook is immutable; reviewed version is separate.
 - Codex checks the outputs and reruns score computations on CPU as feasible. ChatGPT interprets accepted evidence in the next plan. Update [the current handoff](../agent-handoff/HANDOFF.md) and [learning log](learning-log.md) with actual findings.
