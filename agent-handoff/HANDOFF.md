@@ -1,6 +1,6 @@
 # SmolOCR current handoff — Phase 0–2 preparation
 
-**Phase 0B results submitted for Russell’s review · December 24, 2026.** [PR #12](https://github.com/xqzr2000/Russells_SmolOCR/pull/12) merged the CPU harness at [2259a75](https://github.com/xqzr2000/Russells_SmolOCR/commit/2259a75653cf73296e7581aac14e358dea38dcb9), the actual Colab revision. The results branch `codex/phase-0b-baseline-review` starts at [a879dec](https://github.com/xqzr2000/Russells_SmolOCR/commit/a879dece23f15756820b0892c011df362487d557) after [PR #13](https://github.com/xqzr2000/Russells_SmolOCR/pull/13). Its evaluation code is unchanged. Recheck live main and open PRs on resume.
+**Phase 0 initial feasibility accepted; documentation reorganized for recruiter review · December 24, 2026.** [PR #12](https://github.com/xqzr2000/Russells_SmolOCR/pull/12) merged the CPU harness at [2259a75](https://github.com/xqzr2000/Russells_SmolOCR/commit/2259a75653cf73296e7581aac14e358dea38dcb9), the actual Colab revision. The results branch `codex/phase-0b-baseline-review` starts at [a879dec](https://github.com/xqzr2000/Russells_SmolOCR/commit/a879dece23f15756820b0892c011df362487d557) after [PR #13](https://github.com/xqzr2000/Russells_SmolOCR/pull/13). Its evaluation code is unchanged. [PR #14](https://github.com/xqzr2000/Russells_SmolOCR/pull/14) merged the verified review; Russell accepted the **initial** L4 feasibility evidence with the separate wrapper diagnostic. A100 validation, CDM and larger-sample scoring remain open. Recheck live main and open PRs on resume.
 
 [Who We Are](README.md#who-we-are) · [Standing rules](../AGENTS.md) · [Phase plan](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Original 2026 handoff](../docs/handoff.md) · [Cost ledger](../docs/training-cost.md)
 
@@ -32,7 +32,7 @@
 | Order | Assigned next owner | Proposed deliverable | Acceptance gate |
 | --- | --- | --- | --- |
 | **P0-A** | Merged in PR #12 | Fixed CPU harness and manifest | Retain as the baseline scoring contract |
-| **P0-B** | Russell and ChatGPT review | Four L4 baselines, CPU replay and separate wrapper diagnostic | Decide on the L4 deviation, conversion policy and comparability limits |
+| **P0-B** | Accepted for initial feasibility | Four L4 baselines, CPU replay and separate wrapper diagnostic | L4 accepted as a documented deviation; wrapper removal is an opt-in diagnostic, not a retroactive rewrite; A100/large-sample/CDM remain open |
 | **P1-A** | Codex | Environment-independent data-prep functions, licensing checks, sharding and contamination tests | CPU tests, deterministic sample IDs, documented source rights |
 | **P1-B** | Colab agent + Russell (CPU); Codex reviews | 5k–10k pilot records, distribution estimates and representative samples | Real token/tile percentiles, especially olmOCR pages, and reviewed output samples |
 | **P2-A** | Codex | nanoVLM/SmolLM2 wiring, checkpoint/token resizing, A100-compatible training core, budget guard, resume tests | Integration tests, no accidental Modal H100 dispatch; `max_samples` semantics explicit |
@@ -54,11 +54,11 @@ Codex compares the recorded run with the **approved merged plan**, verifies offl
 
 ## Current gates and blockers
 
-- **Phase 0 awaits acceptance.** The scoring replay passed. Russell decides whether the L4 results meet the feasibility gate and which scoring policy to adopt.
+- **Phase 0 initial feasibility: ACCEPTED WITH LIMITATIONS.** The scoring replay passed. Russell accepted the L4 substitution as recorded evidence, not as A100 performance, and the strict wrapper removal as a **separate diagnostic**. Default raw-run scores are unchanged. Full scale benchmark readiness and CDM remain open.
 - **Phase 1: NOT PASSED.** No sampled real token/tile distributions or checked data licenses.
 - **Phase 2: NOT PASSED.** No integration, projector pilot or smoke evidence.
 - **H100 economic gate: NOT MEASURED.** A100 validation cannot prove the projected H100 ceiling of `≤ USD 55 / 1M sample-passes`. The quoted `USD 4.75/H100-hour` is a December planning assumption, not a live quote. Verify current pricing and actual throughput at the separately approved H100 probe.
 
 ## Next handoff instructions
 
-Russell reviews the results PR and decides on merge. ChatGPT can review the [evidence](../results/phase0b/README.md) against the [approved plan](../docs/PHASE_0_2_PREPARATION_PLAN.md). Keep original and diagnostic results separate. If accepted, prepare a Phase 1 data and licensing plan before implementation. No further downloads, Colab jobs or H100 runs are authorized by these results.
+Russell has merged [results PR #14](https://github.com/xqzr2000/Russells_SmolOCR/pull/14) and accepted initial Phase 0 feasibility with stated limits. [The recruiter-facing project guide](../README.md), [results index](../results/README.md), and [visual learning guide](../notebooks/README.md) are proposed in a separate documentation PR. Next: prepare **Phase 1A CPU data and licensing implementation** for review. No further downloads, Colab jobs or H100 runs are authorized by these results.

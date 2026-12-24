@@ -4,6 +4,13 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-24 · Phase 0 acceptance and recruiter reading path
+
+- **Decided with Russell:** accept Phase 0A and the Phase 0B **initial feasibility** evidence, explicitly recording the Colab L4 substitution and treating strict wrapper removal as a separate diagnostic, not a change to the original results. A100 validation, larger-sample benchmarking and CDM remain unverified.
+- **Done in this documentation PR:** restructure the main README into a recruiter-oriented reading path; add a results/discoveries index; replace the unexecuted educational companion notebook with a conceptual, illustrated notebook-folder README; retain the three executed Phase 0B notebooks, audits and hashes unchanged.
+- **Clarified:** the proposed image → SigLIP2 → 2×2 merge → MLP → SmolLM2 flow is a design, not a trained model; the SVG highlights conceptual order, not actual execution timings.
+- **Next:** review/merge this documentation PR, then draft the Phase 1 CPU data/permissions work. No new GPU or download authorization is implied.
+
 ## 2026-12-24 · Phase 0B external baselines
 
 - Russell ran the Colab agent’s CPU and L4 notebooks. Codex verified all 26 artifact checksums and replayed the [four reports](../results/phase0b/README.md) on CPU.
@@ -24,7 +31,7 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 - **Ran:** nothing on Modal.
 - **Question:** I assumed a VLM's vision model writes a text description and the LLM reasons over that text. It doesn't, so I wanted to know how an image becomes tokens, what happens to position embedding, and whether it is one pipeline or two.
 - **Found:** patches become vectors, never token IDs. The connector brings them to SmolLM2's 2,048 width and they overwrite `<|image|>` placeholders in the input. Position is added twice: a learned 2D grid inside SigLIP2, then ordinary 1D RoPE positions in the LLM, the same as text. PaddleOCR-VL gives its LLM 3D-RoPE instead. One forward pass, no text in the middle.
-- **Done:** study notes in [how-a-vlm-reads-an-image.md](how-a-vlm-reads-an-image.md); `image_layout` and `sequence_length` in `smolocr.model.tokens`, with tests; a new "Work it by hand" cell in the companion notebook's chapter 1.
+- **Done:** study notes in [how-a-vlm-reads-an-image.md](how-a-vlm-reads-an-image.md); `image_layout` and `sequence_length` in `smolocr.model.tokens`, with tests; the original proposed companion exercise; the material is now incorporated into the [notebook-folder learning guide](../notebooks/README.md#2-how-our-proposed-model-would-read-an-image).
 - **Next:** three cheap checks on the Phase 2 checkpoint (shape check, shuffled vectors, tile tags), listed at the end of the notes. Phase 0, unchanged.
 
 ## 2026-12-20 · README aligned with Track 3's completion

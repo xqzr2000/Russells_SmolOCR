@@ -1,41 +1,144 @@
-# SmolOCR companion notebook — learning path
+# Learning through SmolOCR — a visual guide to the project
 
-[Main project](../README.md) · [Phase 0–2 plan](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Who We Are](../agent-handoff/README.md#who-we-are) · [Current handoff](../agent-handoff/HANDOFF.md)
+[Project overview](../README.md) · [Results and discoveries](../results/README.md) · [Technical image-to-token notes](../docs/how-a-vlm-reads-an-image.md) · [Original run evidence](#original-executed-colab-notebooks)
 
-The existing [`companion.ipynb`](companion.ipynb) is the starting **educational companion**. Its presence does **not** mean a baseline evaluation, a model training run, or an H100 experiment has already happened. We will preserve the notebook's development history while adding evidence-backed chapters as experiments are completed.
+**Audience:** recruiters and curious readers who know what an image and a language model are, but have never built an OCR system. This is a **readable study guide**, not a notebook you must execute.
 
-Our goal is the same as in the [Qwen4 walkthrough](https://github.com/xqzr2000/Qwen4-35B-A3B-Colab-A100/tree/main/notebooks): let a recruiter or learner understand not only what worked, but **how and why**, including mistakes and limits. Do not require readers to rent an H100 to learn the underlying concepts.
+We explain concepts **when we meet them during our actual project**. We have implemented the evaluation framework and run external model baselines, but **the proposed SmolOCR architecture has not yet been trained or tested end-to-end**. Throughout this guide, *measured* means backed by our saved experiments; *planned* means a design or future test.
 
-## Phase 0B execution records
+## 1. What are we trying to read?
 
-**Read only. Avoid Run all.** These are Russell’s original executed exports. They retain live download and GPU settings, and Pass B can overwrite results. The protobuf workaround bypasses a version check. Keep these files unchanged. For CPU replay use the [review instructions](../results/phase0b/README.md#reproduction).
+OCR stands for **optical character recognition**: turning photographed or scanned writing into text. For this project, we want three different output types:
 
-1. [CPU data and crop checks](phase0b/01_SmolOCR_Phase0B1_DataCheck_CPU.ipynb)
-2. [L4 Pass A, Qwen and SmolDocling](phase0b/02_SmolOCR_Phase0B2_Baselines_L4_PassA.ipynb)
-3. [L4 Pass B, both Paddle models](phase0b/02_SmolOCR_Phase0B2_Baselines_L4_PassB.ipynb)
-
-The [notebook hashes](../results/phase0b/notebooks.sha256) verify the original bytes. No new runtime or downloads are required to read the results.
-
-## Proposed chapters and teaching goals
-
-| Chapter | What a reader should learn | Low-cost demonstration / evidence |
+| Image of… | Desired output | What makes it hard |
 | --- | --- | --- |
-| **1. Images become tokens** | How 512px tiles, SigLIP2 patches, 2×2 merge, 256 visual vectors/tile, `<|image|>` slots and 1D positions combine with text | CPU shapes and by-hand tensor arithmetic; [image walkthrough](../docs/how-a-vlm-reads-an-image.md) |
-| **2. OCR as structured generation** | Why fixed prompts for `OCR:`, `Table:`, `Formula:` lead to different output formats | Tiny examples of text, HTML/OTSL and LaTeX; known-answer converter/metric fixtures |
-| **3. Evaluating fairly** | Why the same OmniDocBench ground-truth crops isolate recognition from layout; TEDS/TEDS-S vs text distance | CPU crop manifest, known metrics; later actual baseline predictions and comparability caveats |
-| **4. Data and provenance** | Synthetic labels, real document sources, shard layout, near-duplicate leakage and license decisions | Pilot samples, checksum examples, measured visual-token/target-token distributions |
-| **5. Two-stage training** | What projector-only alignment changes vs full-model SFT; why an untested data pipeline threatens cost | Frozen-module/gradient tests and 360M/1.7B micro-run evidence after approved A100 |
-| **6. Budget and cloud execution** | Activation vs optimizer VRAM, A100 fitting, checkpoints, resume, tokens/sec vs USD/1M, safe spend gates | Observed Colab measurements; later separately approved H100 probe and cloud-walker journal |
-| **7. Outcomes and limits** | Comparison with PaddleOCR-VL and SmolDocling, failed attempts, what the baseline does and does not establish | Later independently reviewed results, scored samples, and clear caveats |
+| A paragraph or text block | Plain text | A single missing character matters |
+| A table | **HTML** that preserves rows, columns, spans **and** cell text | The words may be right while the structure is wrong |
+| A mathematical formula | **LaTeX** markup | Symbols, grouping, superscripts and subscripts matter |
 
-Chapters are a **roadmap**, not a statement that all these lessons/tests currently exist. Keep the original notebook where appropriate; new executed experiments should generally get their **own numbered Colab notebooks**, linked from this guide. The exact file layout can be refined in an approved notebook PR.
+To keep the first experiment focused, we start with **ground-truth element crops**: someone has already marked the correct location of each text block, table or formula. Finding those boxes on an entire page is a **different task**, not one we claim to solve here.
 
-## Notebook rules
+**What we actually did:** pinned 50 crops from OmniDocBench v1.5 (17 text, 17 tables and 16 formulas) and compared four published models on those exact items. [See the real experiments](../results/README.md).
 
-1. Prepare a **CPU-only narrative and mini demonstrations first**; large model/dataset downloads and GPU cells are gated `False` until Russell approves.
-2. Every real execution notebook checks out the **exact merged `main` commit SHA**, prints the actual environment and run parameters, and captures outputs and failures.
-3. Put notebook **execution evidence** next to each major claim; link detailed raw evidence in `results/` and small timestamped Drive artifacts. Never fabricate timings or fill a results table from estimates.
-4. Preserve the **original Colab export**. If Codex fixes or reproduces part of it, commit a separately named reviewed notebook with differences and the scope of independent verification.
-5. Teach why we downloaded to Colab `/content` instead of using Google Drive as a model/dataset cache: ephemeral local working storage avoids the large Drive transfer and capacity burden. Drive is for small evidence only.
-6. Every GPU notebook includes a safe, initially disabled `CONFIRM_UNASSIGN = False` cleanup cell. An executed notebook does not confer authority to start another GPU session.
-7. Use [writing conventions](../docs/WRITING_CONVENTIONS.md) and identify who planned, executed, and checked an experiment.
+## 2. How our proposed model would read an image
+
+Our design joins two pretrained systems: a **vision encoder** to understand pixels and a **language model** to generate the answer. A small trainable **projector** bridges their vector spaces.
+
+![Proposed SmolOCR image-to-text pipeline. The stages highlight in sequence; labels remain readable without animation.](assets/vision-flow.svg)
+
+*Conceptual diagram of the proposed pipeline, **not** a depiction of a completed trained system. The animation shows processing order, not measured latency or an independently verified implementation.*
+
+### A worked example: one 512 × 512 image tile
+
+**Step A — Image patches.** SigLIP2's patch size is 16 × 16 pixels. A 512 × 512 tile forms a grid of **32 × 32 = 1,024 patches**. The patch embedding width in our chosen encoder is **1,152**.
+
+**Step B — Visual embeddings.** Each patch becomes a *vector*—a list of learned numerical features. These are often called **visual tokens**, but unlike text token IDs they do **not** come from a fixed vocabulary lookup. A vision Transformer (SigLIP2) lets patches exchange visual and spatial information.
+
+**Step C — 2 × 2 merge.** We group four neighboring patch vectors. Each group contains **4 × 1,152 = 4,608 numbers**. There are **16 × 16 = 256 groups** per tile.
+
+**Step D — Project into language space.** The proposed two-layer MLP maps every 4,608-wide group to the **2,048-wide** embedding space of SmolLM2-1.7B. The output is **256 visual vectors**, each now the width expected by the LLM. This is the connector already represented in [source code](../src/smolocr/model/connector.py), **not** evidence of a trained connector.
+
+**Step E — Combine image vectors and text.** The language-model input contains places reserved for image information, alongside an instruction such as “OCR:”. The model's input embeddings at those reserved positions are replaced by the 256 projected vectors. They are **not** first translated into a textual description.
+
+**Step F — Generate an answer.** The LLM processes the combined sequence and predicts ordinary **text tokens**. The answer can be plain text, HTML, or LaTeX depending on the task. When generating later tokens, it can attend to the visual information from the prompt via its cached attention states.
+
+#### Count the sequence positions by hand
+
+For a **1024 × 512** crop, nanoVLM-style preprocessing uses one downscaled **global** tile and two **local** 512-pixel tiles. This is an illustrative calculation for the *proposed* configuration:
+
+| Part | Visual vectors | Text/tag positions |
+| --- | ---: | ---: |
+| Global overview tile | 256 | 1 global-image tag |
+| First local tile | 256 | 1 row/column tag |
+| Second local tile | 256 | 1 row/column tag |
+| **Before the task instruction** | **768** | **3** |
+
+That is **771 sequence positions before the instruction**, within the LLM's 4,096-position context budget. The task prompt and generated answer also consume positions. This is why **image resolution, tiling and context length** must be planned together. Actual image layout and limits will need verification on the integrated Phase 2 model.
+
+For the exact position order and code pointers, see [How a VLM reads an image](../docs/how-a-vlm-reads-an-image.md).
+
+### What about position?
+
+A language model must know whether one word comes before another. A vision encoder must also preserve which patch is above, below or beside another.
+
+- **Inside SigLIP2**, learned spatial position embeddings distinguish locations in the patch grid.
+- **Inside the proposed SmolLM2 language model**, regular **1D rotary positions (RoPE)** apply to the combined image/text sequence. The image representations already contain visual spatial context; ordinary tile-location tags can add coarse placement.
+- Other models make different decisions: Qwen2-VL introduced multimodal position encoding, and PaddleOCR-VL uses 3D-RoPE for spatial information. This is a **design comparison**, not a result we measured.
+
+An important conceptual distinction: for this architecture, the vision encoder does **not** automatically write a caption and then hand it to a text-only LLM. Such a caption could omit a table cell or minus sign. Instead the model passes feature vectors onward and lets its language component attend to them.
+
+## 3. Why evaluating OCR is harder than counting correct words
+
+We needed a CPU evaluation system **before** training. Different target formats require different measurement rules.
+
+**Plain text: normalized edit distance (NED).** Imagine the reference is “CAT” and the prediction is “CUT”. They differ by a single substitution. After dividing by the reference length, the edit distance is 1/3. **Smaller is better.** Our evaluator has defined normalization and edge-case rules; this toy example explains the basic idea, not every implementation detail.
+
+**HTML tables: tree-edit similarity (TEDS).** Imagine a two-column table where every value is correct, but both columns have been placed in one cell. Text matching may look encouraging; TEDS sees that the table's tree structure is wrong. **Higher is better, up to 1.0.**
+
+**Structure-only TEDS-S.** If the cells and spans match but one number is incorrect, structure-only similarity can remain high while content-sensitive TEDS decreases. The two scores answer different questions.
+
+**Formulas: cleaned-LaTeX NED.** We compared the characters of normalized LaTeX strings. Different LaTeX strings can express the same mathematical idea, so this is **not** a proof of mathematical equivalence. The intended CDM metric was not computed in Phase 0B.
+
+Every score also has a **validity gate**: can the prediction be converted into the expected format? Report the number converted and the quality score separately. See the [actual metric conventions and results](../results/README.md).
+
+## 4. The failure that taught us the most
+
+We expected the published models to give us useful baseline comparisons. They did—but the first scoring pass reported **0/17 valid tables** for Qwen3.5-0.8B **and** SmolDocling-256M.
+
+That looked like both models had completely failed at tables. When we examined the saved predictions:
+
+1. **Qwen** had generated HTML **wrapped in Markdown fences**. The parser expected an HTML table at the beginning, so it rejected the wrapped output.
+2. **SmolDocling** returned specialized OTSL/DocTags regions with extra special tokens. Some of the content was valid after carefully removing the allowed outer wrappers.
+3. **Codex** replayed all saved predictions on CPU and built an **optional diagnostic**. We did **not** alter the original evaluator or change the raw model outputs.
+
+After that diagnostic, **16/17 Qwen** and **14/17 SmolDocling** tables were scorable. **Four remained structurally invalid.** A successful parse is not necessarily correct OCR: some valid tables still had poor content scores.
+
+**Lesson for general engineering:** inspect the data contract between components before blaming either component. The raw model response, the conversion procedure, and the metric are different stages; each can fail independently.
+
+[Original-vs-diagnostic score tables and failure evidence](../results/phase0b/README.md).
+
+## 5. Why we used CPU and a Colab L4 before H100
+
+A big model-training run is expensive. Several early questions cost almost nothing to answer:
+
+- Can our code read the benchmark annotation format and reproduce the same 50 crop IDs?
+- Do valid and intentionally broken HTML/OTSL examples produce predictable scores?
+- Can we independently replay model outputs without loading their weights?
+- Does the planned sequence length have room for all the image vectors **and** the answer?
+
+CPU tools handled the initial evaluator and review. Russell and the Colab agent then ran the **external** models on an **L4** because the planned A100 was unavailable. That deviation was recorded, not relabeled. The saved GPU runs **cannot** measure A100 speed or predict H100 cost.
+
+Our rule is **evidence before expenditure**. The H100 training envelope remains **USD 350**, with **USD 0 in reported Modal spend**. The Phase 1/2 work will measure actual sample sizes, memory and throughput before any separately authorized H100 job.
+
+## 6. What comes later: train the bridge, then the whole model
+
+This section is **the plan**, not a completed result.
+
+**Stage 1 — alignment.** Hold the pretrained vision encoder and language model fixed; train only the new projector so the vision features become useful to the LLM. The current proposal uses synthetic text data and supervised target tokens.
+
+**Stage 2 — task adaptation.** Unfreeze the system, tune it carefully on text/table/formula examples, and use a smaller learning rate for the vision encoder. The objective is to improve long, structured, image-conditioned generation. We have not validated this training loop or trained weights yet.
+
+Before either full stage, Phase 1 will check dataset permissions, hashes, duplicates, contamination and *real* target-token lengths. Phase 2 will test model wiring, memory and checkpoint recovery with bounded pilots.
+
+[Detailed execution gates](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Historical full proposal and budget assumptions](../docs/PROJECT_BACKGROUND.md).
+
+## Original executed Colab notebooks
+
+**Read only — do not click “Run all.”** These are Russell's original exports from Phase 0B. They have **active download and GPU settings**; one pass has a protobuf version-check workaround, and re-execution may overwrite Drive artifacts. We preserve these notebooks unchanged as historical evidence and keep their [SHA-256 hashes](../results/phase0b/notebooks.sha256).
+
+| Executed record | What it shows |
+| --- | --- |
+| [CPU data verification and crop checks](phase0b/01_SmolOCR_Phase0B1_DataCheck_CPU.ipynb) | Real page file hashes, crops, dimensions and initial checks |
+| [L4 Pass A — Qwen and SmolDocling](phase0b/02_SmolOCR_Phase0B2_Baselines_L4_PassA.ipynb) | Original model outputs and the wrapper-format problem |
+| [L4 Pass B — PaddleOCR-VL baselines](phase0b/02_SmolOCR_Phase0B2_Baselines_L4_PassB.ipynb) | Two Paddle model runs and the recorded environment deviation |
+
+The separately archived raw evidence is required for a full CPU replay. The notebook files alone are a useful record, not a replacement for the [audit and reproduction instructions](../results/phase0b/README.md#reproduction).
+
+### Further reading
+
+- [What positions, patches and visual embeddings actually mean (deep dive)](../docs/how-a-vlm-reads-an-image.md)
+- [The independent evaluation and conversion audit](../results/phase0b/README.md)
+- [What we learned session by session](../docs/learning-log.md)
+- [Who We Are — contributions, review and evidence rules](../agent-handoff/README.md#who-we-are)
+
+**Documentation note:** the former `companion.ipynb` was a planned educational placeholder, not an executed experiment. Its concepts are now taught here; the **three real experiment notebooks** are retained without modification.
