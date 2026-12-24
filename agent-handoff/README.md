@@ -4,16 +4,38 @@
 
 ## Who We Are
 
-We are Russell and the AI agents who collaborate with him on the SmolOCR learning project. **Russell directs the research and decides what to build and run**: he defines the questions, approves changes and GPU spending, operates Colab, reviews the evidence and merges PRs. AI agents contribute planning, technical investigation, implementation, notebook assistance, independent checks and much of the written documentation.
+We are Russell and a team of AI agents. The agents write most of the code, so this project is not a showcase of my coding. It shows how we put computing power to work that was out of my reach before. I choose the question, the machines and the budget, and I answer for the result.
+
+**In this project:** nothing trained yet. The CPU evaluation harness is built. No GPU has been used and nothing has been spent on Modal (December 24, 2026).
 
 | Contributor | Responsibility in this project | Boundary |
 | --- | --- | --- |
-| **Russell** | Human learner, project owner, operator, approver and final decision-maker | Does not claim to write every line of agent-produced code or prose |
+| **Russell** | Human learner, project owner and final decision-maker. Defines the questions, approves changes and GPU spending, operates Colab, reviews the evidence and merges PRs | Does not claim to write every line of agent-produced code or prose |
 | **ChatGPT** | Milestone planner, reviewer, educator and documentation drafter | Does not run Colab/Modal experiments or substitute plans for measured results |
-| **Codex** | Planned Python implementation, unit tests, independent evidence review and code/results PRs | Does not treat an offline test as a GPU reproduction |
-| **Colab agent (powered by Gemini)** | Produced the initial planning handoff; planned Colab notebook construction, execution assistance and debugging with Russell | Does not independently sign off on its own run's evidence |
+| **Codex** | Built the Phase 0A CPU evaluator, its tests and the 50-crop manifest ([PR #12](https://github.com/xqzr2000/Russells_SmolOCR/pull/12)). Planned: further Python implementation, unit tests, independent evidence review and code/results PRs | Does not treat an offline test as a GPU reproduction |
+| **Claude** | Set up the repository from December 5: the first README, plan documents, Python skeleton, configs, Modal app stubs and companion notebook. Later added the OCR survey, the verification plan and the notes on how a VLM reads an image | Has not run or reviewed any experiment here. No role is assigned for Phases 0–2 |
+| **Colab agent (powered by Gemini)** | Supplied the handoff behind the Phase 0–2 plan. Planned: Colab notebook construction, execution assistance and debugging with Russell | Does not independently sign off on its own run's evidence |
 
-These are role assignments and intended responsibilities, **not claims that the future tasks have already happened**. The initial handoff was supplied by the Colab agent; this collaboration/setup plan was discussed with Russell and drafted by ChatGPT. A later record should name who actually performed each milestone.
+Work marked "planned" is a role assignment, **not a claim that it has already happened**. The Phase 0–2 collaboration plan was discussed with Russell and drafted by ChatGPT. A later record should name who actually performed each milestone.
+
+### What we decided, and what went wrong
+
+| Decision | What went wrong | What we did |
+| --- | --- | --- |
+| Post-train an existing model instead of pretraining a 1B model from scratch | Modal's H100 price was USD 4.29 an hour, not the USD 3.95 in the first plan | Re-costed the plan and raised the budget from USD 300 to USD 350 ([training cost](../docs/training-cost.md)) |
+| Score every model on the same 50 crops | The dataset's default version had moved on, and two English table references failed parsing | Codex pinned the v1.5 release, left out the two broken tables and fixed the 50 crop IDs before any model ran ([Phase 0A](../docs/PHASE_0A_EVALUATION.md)) |
+
+### The computing power we use
+
+| Platform | What we use it for | So far |
+| --- | --- | --- |
+| **GitHub Codespaces** | The control room: code, tests and cloud commands, with no GPU | Devcontainer set up |
+| **Google Colab** | Baselines and small pilots on one A100, each with Russell's approval | Nothing run yet |
+| **Modal** | The full training on H100s, up to USD 350 | Locked. Nothing run, USD 0 spent |
+
+The [devcontainer](../.devcontainer/devcontainer.json) describes the whole workspace in one file, so every new Codespace starts with the same setup on any computer with a browser. We write and test there without a GPU, and rent one only when the code is ready. Keys live in Codespaces secrets, not in the repo.
+
+### Reading the commit history
 
 A GitHub commit may appear under Russell's account even when an AI agent drafted or reviewed the change. GitHub authorship alone does not settle the division of work. Keep meaningful contribution and review records beside the results.
 
