@@ -19,11 +19,12 @@ train = [
     "pyarrow>=17.0",
     "datasets>=3.0",
 ]
-# Evaluation extras: TEDS needs a tree edit distance; docling-core converts OTSL/DocTags.
+# Keep the evaluation stack available to plain uv run pytest as well.
 eval = [
     "apted>=1.0",
     "lxml>=5.0",
-    "docling-core>=2.0",
+    "docling-core>=2.109,<3",
+    "pillow>=10.0",
 ]
 data = [
     "pillow>=10.0",
@@ -34,6 +35,7 @@ data = [
 
 [dependency-groups]
 dev = [
+    "smolocr[eval]",
     "pytest>=8.0",
     "ruff>=0.6",
 ]

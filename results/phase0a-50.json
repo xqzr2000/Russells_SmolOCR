@@ -1,0 +1,1023 @@
+{
+  "annotations_sha256": "90a4cf4628321cf53191bd20e0109b5935032feedc8c6e502a3fa46a9181a51c",
+  "crops": [
+    {
+      "anno_id": 11,
+      "bbox": [
+        96,
+        2418,
+        547,
+        2751
+      ],
+      "category_type": "text_block",
+      "id": "newspaper_USAToday-2025-01-08@magazinesclubnew_page_012.png#11",
+      "image_path": "newspaper_USAToday-2025-01-08@magazinesclubnew_page_012.png",
+      "image_sha256": "9e9881983412a83922be1f9d964ea737f0ea4b2a59241831c7bf9a5fa1675b9b",
+      "page_no": 12,
+      "page_size": [
+        2200,
+        4250
+      ],
+      "target_sha256": "bf6c367d48fcd785d740b576e685d3cff3d473a48be4ea86e6b301edf88db1e4",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 40,
+      "bbox": [
+        1104,
+        496,
+        1389,
+        579
+      ],
+      "category_type": "text_block",
+      "id": "newspaper_5e266dfd9c498cab274e12a7b4a75755_1.jpg#40",
+      "image_path": "newspaper_5e266dfd9c498cab274e12a7b4a75755_1.jpg",
+      "image_sha256": "796f0369e232966a61d026f79f711ef2fae257de269a18a71e71eac6ef9684e7",
+      "page_no": 1,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "f8412088dad54a3063df691199c8d81ff470ed66285761b3ee2e4bcceabb544f",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 9,
+      "bbox": [
+        194,
+        1178,
+        1499,
+        1247
+      ],
+      "category_type": "text_block",
+      "id": "yanbaopptmerge_3aa9b6677e17fd012b0a7a230b9f18db.pdf_1327.jpg#9",
+      "image_path": "yanbaopptmerge_3aa9b6677e17fd012b0a7a230b9f18db.pdf_1327.jpg",
+      "image_sha256": "58b806bbeaf78051ed6a4b32a54d335dcd32da2ad0e47b762faea63ee178d614",
+      "page_no": 1327,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "dfe0880b901a3d643be198e3b234f2e2e81d3f958ce128d90737003201e79bed",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 16,
+      "bbox": [
+        1105,
+        1785,
+        1578,
+        2059
+      ],
+      "category_type": "text_block",
+      "id": "newspaper_5e266dfd9c498cab274e12a7b4a75755_2.jpg#16",
+      "image_path": "newspaper_5e266dfd9c498cab274e12a7b4a75755_2.jpg",
+      "image_sha256": "e8d9a93d30fa7b81e920d83f27f5512c4083add1011c646d199c14c5fae21d39",
+      "page_no": 2,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "947cd50e3ea9a59a60f1a63c20b4b27d45fce7285de81fdfaee2415e04e67f82",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 3,
+      "bbox": [
+        119,
+        576,
+        579,
+        843
+      ],
+      "category_type": "text_block",
+      "id": "newspaper_0edcd83c195557b43279fa73edaa59aa_1.jpg#3",
+      "image_path": "newspaper_0edcd83c195557b43279fa73edaa59aa_1.jpg",
+      "image_sha256": "71c10c15401bd6f3758bc4ba9b6bfff39880a64830d73387ef9cf47588dd0512",
+      "page_no": 1,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "b9209f3e4a532a76274f23334937871a79caced02f2129e4b3fdcf71bbcc0a22",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 5,
+      "bbox": [
+        1191,
+        161,
+        2107,
+        204
+      ],
+      "category_type": "text_block",
+      "id": "color_textbook_zhonggaokao_\u5c0f\u5b66_KET\u542c\u8bf4\u8bfb\u5199\u9010\u9879\u7a81\u7834_KET\u542c\u8bf4\u8bfb\u5199\u9010\u9879\u7a81\u7834\u4e4b\u8f7b\u677e\u641e\u5b9aKET\u5199\u4f5c25\u5206 \u301010\u8bb2 \u891a\u8fde\u4e00\u3011_\u7b2c08\u8bb2\u7b2c\u516b\u8bfe\u5199\u4f5cPart8\u8bad\u7ec3_\u7b2c\u516b\u8bfe\u5199\u4f5cPart8\u8bad\u7ec3_page_003.png#5",
+      "image_path": "color_textbook_zhonggaokao_\u5c0f\u5b66_KET\u542c\u8bf4\u8bfb\u5199\u9010\u9879\u7a81\u7834_KET\u542c\u8bf4\u8bfb\u5199\u9010\u9879\u7a81\u7834\u4e4b\u8f7b\u677e\u641e\u5b9aKET\u5199\u4f5c25\u5206 \u301010\u8bb2 \u891a\u8fde\u4e00\u3011_\u7b2c08\u8bb2\u7b2c\u516b\u8bfe\u5199\u4f5cPart8\u8bad\u7ec3_\u7b2c\u516b\u8bfe\u5199\u4f5cPart8\u8bad\u7ec3_page_003.png",
+      "image_sha256": "7f2e48d375247f3b18fafd715abffa2ec3f7973ee4c653e3348eef4d10bb0f2b",
+      "page_no": 3,
+      "page_size": [
+        2339,
+        1654
+      ],
+      "target_sha256": "3c73f0dd045a64b511485bed3307a82bffaa77083aef3bf3ee703e44b0c9b19e",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 37,
+      "bbox": [
+        97,
+        3274,
+        578,
+        3455
+      ],
+      "category_type": "text_block",
+      "id": "newspaper_USAToday-2025-01-08@magazinesclubnew_page_024.png#37",
+      "image_path": "newspaper_USAToday-2025-01-08@magazinesclubnew_page_024.png",
+      "image_sha256": "bf1bb1c10ff67c76015a7da6e98570a255be573107314854a745983f7472f87a",
+      "page_no": 24,
+      "page_size": [
+        2200,
+        4250
+      ],
+      "target_sha256": "91ec0025947f51a37dd971f4b8f4edeeed2c4656e69f52d155cbb65d2e86bfc0",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 8,
+      "bbox": [
+        1806,
+        4798,
+        3200,
+        5140
+      ],
+      "category_type": "text_block",
+      "id": "magazine_TheEconomist.2023.12.16_page_019.png#8",
+      "image_path": "magazine_TheEconomist.2023.12.16_page_019.png",
+      "image_sha256": "1cf6737ad4bca84fc82cb93d446aaef001357d7dd08e46a509875f2ed7e6b436",
+      "page_no": 19,
+      "page_size": [
+        5000,
+        6571
+      ],
+      "target_sha256": "0894a9c97a8d39d1aeb868ad0436d9df8ac103407df2dd4e852ce151784ff9f7",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 2,
+      "bbox": [
+        209,
+        237,
+        932,
+        272
+      ],
+      "category_type": "text_block",
+      "id": "book_en_\u56fd\u5916\u6570\u5b66\u6559\u6750-\u6570\u8bba-Melvyn B. Nathanson\u2014Elementary Methods in Number Theory_0085.png#2",
+      "image_path": "book_en_\u56fd\u5916\u6570\u5b66\u6559\u6750-\u6570\u8bba-Melvyn B. Nathanson\u2014Elementary Methods in Number Theory_0085.png",
+      "image_sha256": "325b756077bb5ba381516974c467162dd72925766c78fe4f090c73731bf5891f",
+      "page_no": 85,
+      "page_size": [
+        1253,
+        1734
+      ],
+      "target_sha256": "c9711e7cb06fe1c6564697994911766adb53cacd29bc60b4b79680523dc9590f",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 6,
+      "bbox": [
+        110,
+        791,
+        986,
+        879
+      ],
+      "category_type": "text_block",
+      "id": "PPT_BaharMartonosi_page_007.png#6",
+      "image_path": "PPT_BaharMartonosi_page_007.png",
+      "image_sha256": "e77850941f56d1413799d6c9b5e799eb5a8b6bd8edf92e80d88abb061b09a427",
+      "page_no": 7,
+      "page_size": [
+        2000,
+        1500
+      ],
+      "target_sha256": "e5e3b8829795c6d5e3f23b30da39c7056bcd7ab3bed67b2a34e7f3fbbcbf3c35",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 0,
+      "bbox": [
+        881,
+        1611,
+        1512,
+        2006
+      ],
+      "category_type": "text_block",
+      "id": "scihub_ijop.12033.pdf_5.jpg#0",
+      "image_path": "scihub_ijop.12033.pdf_5.jpg",
+      "image_sha256": "50cb35258722c1ba7e52bda274a4e439fa41c0e4e3913c4f24ea51ac17c76090",
+      "page_no": 2839,
+      "page_size": [
+        1654,
+        2174
+      ],
+      "target_sha256": "004e73870ad05468b5d276a8f0a1fda7b84d0cb53f5641f52525bc7f506e7473",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 6,
+      "bbox": [
+        610,
+        710,
+        1086,
+        1540
+      ],
+      "category_type": "text_block",
+      "id": "newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_15.jpg#6",
+      "image_path": "newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_15.jpg",
+      "image_sha256": "7da5ed976b27d3c24f6b269e7aaa46b9ab35bc1f3c7997e25119d8180366e860",
+      "page_no": 15,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "6ca92e4a8e2f90002c47e0c5d3002bb867420d6f4f4282ce0af2abadab050b7d",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 11,
+      "bbox": [
+        2543,
+        4188,
+        4692,
+        5227
+      ],
+      "category_type": "text_block",
+      "id": "magazine_TheEconomist.2023.12.23_page_104.png#11",
+      "image_path": "magazine_TheEconomist.2023.12.23_page_104.png",
+      "image_sha256": "d8e1ba61d922eae4fd6dc50b377dc2f5556c542552df6f2815bad5df101fcc9b",
+      "page_no": 104,
+      "page_size": [
+        5000,
+        6571
+      ],
+      "target_sha256": "88544c61fd411c903ca4437f93d060f18a255b7f3bd075e06be73e804acff36b",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 9,
+      "bbox": [
+        248,
+        1614,
+        1252,
+        1686
+      ],
+      "category_type": "text_block",
+      "id": "book_en_\u642c\u4e66\u5320-3473-Reactive Programming with RxJS-2015-\u82f1\u6587\u7248_page_021.png#9",
+      "image_path": "book_en_\u642c\u4e66\u5320-3473-Reactive Programming with RxJS-2015-\u82f1\u6587\u7248_page_021.png",
+      "image_sha256": "5a2885a5362c5ca8e8cc4d0014642c32a7f1f04c15533cb7fd19572eeeec17cd",
+      "page_no": 21,
+      "page_size": [
+        1500,
+        1800
+      ],
+      "target_sha256": "1c593cb27edf2cafc8ef38b748b75ae909e5a50be13a5f5678f7bebf2a6cd53c",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 23,
+      "bbox": [
+        890,
+        1232,
+        1187,
+        1263
+      ],
+      "category_type": "text_block",
+      "id": "exam_paper_en-file-putnam-archive_1994_Problems_1994_page_001.png#23",
+      "image_path": "exam_paper_en-file-putnam-archive_1994_Problems_1994_page_001.png",
+      "image_sha256": "0e900403738a5aa6e50db1bf072d34a6fecf57e04b527cbdd9bac9fcf8850f15",
+      "page_no": 1,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "9ec38e1b1e28f202324e3e21bc9db49c2a0e01f4710755e5c7118bae2b5c7abf",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 177,
+      "bbox": [
+        1399,
+        1049,
+        1711,
+        1075
+      ],
+      "category_type": "text_block",
+      "id": "newspaper_The Wall Street Journal - 2025-01-08@magazinesclubnew_page_018.png#177",
+      "image_path": "newspaper_The Wall Street Journal - 2025-01-08@magazinesclubnew_page_018.png",
+      "image_sha256": "c65e0039aa37812192c5ed13d8b9d54e29a8c570c126f226a90f4074ef870b5a",
+      "page_no": 18,
+      "page_size": [
+        2092,
+        4189
+      ],
+      "target_sha256": "3236570c3b8945d36f5168b92cae0000f4bcb9a15465253c879b80d05013249b",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 21,
+      "bbox": [
+        943,
+        545,
+        1572,
+        772
+      ],
+      "category_type": "text_block",
+      "id": "exam_paper_en-file-putnam-archive_1997_Solutions_1997s_page_002.png#21",
+      "image_path": "exam_paper_en-file-putnam-archive_1997_Solutions_1997s_page_002.png",
+      "image_sha256": "3bbc72fbc87234f6c256ad28ad5f8cd0a075f159fb9fe683bd4b596ee946ed7e",
+      "page_no": 2,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "7a9b4b1fac13ba61742f213b832dd80c9f71d2907a1bac3f9a4b828e783ab909",
+      "type": "text_block"
+    },
+    {
+      "anno_id": 34,
+      "bbox": [
+        413,
+        2902,
+        766,
+        3639
+      ],
+      "category_type": "table",
+      "id": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#34",
+      "image_path": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png",
+      "image_sha256": "4c47161ad3a07049940eba19cbbc93e57d474562b65942d33cb2af25e594eda3",
+      "page_no": 25,
+      "page_size": [
+        2394,
+        4342
+      ],
+      "target_sha256": "81e0b5d965292d05d9e180d03b5de7de08b2ea4f13350dab1213ce50d8adbe21",
+      "type": "table"
+    },
+    {
+      "anno_id": 4,
+      "bbox": [
+        184,
+        868,
+        1552,
+        1404
+      ],
+      "category_type": "table",
+      "id": "color_textbook_zhonggaokao_\u5c0f\u5b66_13.\u4eba\u6559\u65b0\u8d77\u70b9\u82f1\u8bed\uff084-5\u5e74\u7ea7\uff09_\u4eba\u6559\u65b0\u8d77\u70b9\u4e94\u5e74\u7ea7\u82f1\u8bed\u4e0b\u518c_\u8bfe\u672c_\u4eba\u6559\u65b0\u8d77\u70b9\u82f1\u8bed5B\u7535\u5b50\u8bfe\u672c_page_076.png#4",
+      "image_path": "color_textbook_zhonggaokao_\u5c0f\u5b66_13.\u4eba\u6559\u65b0\u8d77\u70b9\u82f1\u8bed\uff084-5\u5e74\u7ea7\uff09_\u4eba\u6559\u65b0\u8d77\u70b9\u4e94\u5e74\u7ea7\u82f1\u8bed\u4e0b\u518c_\u8bfe\u672c_\u4eba\u6559\u65b0\u8d77\u70b9\u82f1\u8bed5B\u7535\u5b50\u8bfe\u672c_page_076.png",
+      "image_sha256": "113dba6a31954d7e48646951d2624e34c51fee45804183ea2a42558f04177666",
+      "page_no": 76,
+      "page_size": [
+        1653,
+        2339
+      ],
+      "target_sha256": "5945979cf0d91152ef8ab93fee880e03758bf08c065ca1a2dd512b1f1d0d8e16",
+      "type": "table"
+    },
+    {
+      "anno_id": 8,
+      "bbox": [
+        117,
+        326,
+        1391,
+        772
+      ],
+      "category_type": "table",
+      "id": "docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg#8",
+      "image_path": "docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg",
+      "image_sha256": "ddcd104f259ef38dc7a122cbc8e06c838061dab85e2a1438b0a200d77780ac9c",
+      "page_no": 296,
+      "page_size": [
+        1512,
+        2064
+      ],
+      "target_sha256": "648a020a6842301cba790a4ec098f75548ea2ff01ee355acca0636a3e44ad2fe",
+      "type": "table"
+    },
+    {
+      "anno_id": 6,
+      "bbox": [
+        1633,
+        5390,
+        2922,
+        5654
+      ],
+      "category_type": "table",
+      "id": "magazine_TheEconomist.2024.02.24_page_076.png#6",
+      "image_path": "magazine_TheEconomist.2024.02.24_page_076.png",
+      "image_sha256": "76e50d3cfceb2a6c9ecefb293380d3c8f3221246c4f78f34d3af658a9b15ea58",
+      "page_no": 76,
+      "page_size": [
+        4559,
+        5992
+      ],
+      "target_sha256": "fe6c2c7e3a39a242de74137cc500828ba60385b8bf0787198ed50bebde5356fe",
+      "type": "table"
+    },
+    {
+      "anno_id": 11,
+      "bbox": [
+        145,
+        1449,
+        1512,
+        1889
+      ],
+      "category_type": "table",
+      "id": "docstructbench_llm-raw-scihub-o.O-bf03175144.pdf_4.jpg#11",
+      "image_path": "docstructbench_llm-raw-scihub-o.O-bf03175144.pdf_4.jpg",
+      "image_sha256": "299daa711a9fa60bfb90d1f24f66c5352f5d6c1895ecc571a1e9879a105f9115",
+      "page_no": 199,
+      "page_size": [
+        1653,
+        2339
+      ],
+      "target_sha256": "db8faf563a42591a949c34d785ad82247b1fa2c1589fd110906b71bb116bd399",
+      "type": "table"
+    },
+    {
+      "anno_id": 1,
+      "bbox": [
+        34,
+        87,
+        1946,
+        1394
+      ],
+      "category_type": "table",
+      "id": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png#1",
+      "image_path": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png",
+      "image_sha256": "c3beae0d576da26fba82e8784f10678ecd43685e63baecee767acc2d650034f3",
+      "page_no": 10,
+      "page_size": [
+        2000,
+        1500
+      ],
+      "target_sha256": "0e87500772e8b07c38a1d0b90c272fbd240933e7c4a376ab1bfb028ab6a4650f",
+      "type": "table"
+    },
+    {
+      "anno_id": 4,
+      "bbox": [
+        156,
+        417,
+        1537,
+        579
+      ],
+      "category_type": "table",
+      "id": "scihub_iccwamtip51612.2020.9317329.pdf_4.jpg#4",
+      "image_path": "scihub_iccwamtip51612.2020.9317329.pdf_4.jpg",
+      "image_sha256": "71b0209b48c9a5e38667d97146dd8fae2390e3744c32bdc0fb45da328e8f5869",
+      "page_no": 2832,
+      "page_size": [
+        1654,
+        2339
+      ],
+      "target_sha256": "beae41f8421d37c53f910e8f0be0269626e593da28c1739c55d51a1bb6af809a",
+      "type": "table"
+    },
+    {
+      "anno_id": 0,
+      "bbox": [
+        60,
+        660,
+        1208,
+        1129
+      ],
+      "category_type": "table",
+      "id": "jiaocaineedrop_jiaocai_needrop_en_397.jpg#0",
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_397.jpg",
+      "image_sha256": "b77f8a9a286fb061b84d92f17972b0508c81783b230e092b016fdc0bdedf4b6c",
+      "page_no": 1830,
+      "page_size": [
+        1434,
+        2025
+      ],
+      "target_sha256": "631577306521be9ad37f98b555ee2290c3089e3e7579b66d7152fc486a1467d7",
+      "type": "table"
+    },
+    {
+      "anno_id": 2,
+      "bbox": [
+        136,
+        179,
+        1342,
+        275
+      ],
+      "category_type": "table",
+      "id": "notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg#2",
+      "image_path": "notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg",
+      "image_sha256": "a58c048e884bab33d1c13e33e54b73e7fdcf95750d0c056c3c2cf079e025c791",
+      "page_no": 50,
+      "page_size": [
+        1434,
+        2026
+      ],
+      "target_sha256": "aa3359d03370fa8a0727cb18a70e595987e869b7e6d88d6692bac14d5f78209d",
+      "type": "table"
+    },
+    {
+      "anno_id": 8,
+      "bbox": [
+        114,
+        644,
+        1513,
+        912
+      ],
+      "category_type": "table",
+      "id": "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg#8",
+      "image_path": "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg",
+      "image_sha256": "2ae70fa7b75e4a2ae168a3da31699334c8f037d6129c3e83ef67264a139aa4a1",
+      "page_no": 6,
+      "page_size": [
+        1653,
+        2206
+      ],
+      "target_sha256": "87bc5edd047d586b3d860dc93f45a5d63deb798c4b0b9d811a75794ba72177d5",
+      "type": "table"
+    },
+    {
+      "anno_id": 13,
+      "bbox": [
+        823,
+        834,
+        1462,
+        993
+      ],
+      "category_type": "table",
+      "id": "docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg#13",
+      "image_path": "docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg",
+      "image_sha256": "a062e2b04990df15c6b7bbdd41ddeef395e60c90cf90662dad7fd374571a4686",
+      "page_no": 2,
+      "page_size": [
+        1653,
+        2206
+      ],
+      "target_sha256": "eb6895ee3161be25d0c9b62e5457c8fe5dc7885dae84e7faa52a20645761672b",
+      "type": "table"
+    },
+    {
+      "anno_id": 31,
+      "bbox": [
+        1257,
+        1222,
+        1523,
+        1288
+      ],
+      "category_type": "table",
+      "id": "newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png#31",
+      "image_path": "newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png",
+      "image_sha256": "6e560ae90e4d26a33be3056680d8218077e87734171dffcac6a491229a034b4f",
+      "page_no": 14,
+      "page_size": [
+        1600,
+        3350
+      ],
+      "target_sha256": "a79845f0a799e99e90e77462a596ef457c06c8a8dafd8f61151470cdc76fcbcb",
+      "type": "table"
+    },
+    {
+      "anno_id": 17,
+      "bbox": [
+        868,
+        299,
+        1540,
+        842
+      ],
+      "category_type": "table",
+      "id": "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg#17",
+      "image_path": "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg",
+      "image_sha256": "4e9058bfe130253081875f7c2b3c0577d72bbb854978ad16b9792b23732f3b58",
+      "page_no": 4,
+      "page_size": [
+        1653,
+        2206
+      ],
+      "target_sha256": "7fb184338f32a255601ee5e6164b87a7aaeaf63bb9894e203eec939ae40b391e",
+      "type": "table"
+    },
+    {
+      "anno_id": 23,
+      "bbox": [
+        589,
+        1852,
+        1023,
+        1996
+      ],
+      "category_type": "table",
+      "id": "jiaocaineedrop_chap02.pdf_16.jpg#23",
+      "image_path": "jiaocaineedrop_chap02.pdf_16.jpg",
+      "image_sha256": "be11ff0d4655ffff8100dde8691a147c0e9d36bb1eaeeec91e715965be9fc9e6",
+      "page_no": 1630,
+      "page_size": [
+        1700,
+        2175
+      ],
+      "target_sha256": "6e13a146f22dde4ecdf65e829166c6005def7570f3a6d36a249f0fe486b884b8",
+      "type": "table"
+    },
+    {
+      "anno_id": 493,
+      "bbox": [
+        2097,
+        2060,
+        2361,
+        2108
+      ],
+      "category_type": "table",
+      "id": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#493",
+      "image_path": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png",
+      "image_sha256": "4c47161ad3a07049940eba19cbbc93e57d474562b65942d33cb2af25e594eda3",
+      "page_no": 25,
+      "page_size": [
+        2394,
+        4342
+      ],
+      "target_sha256": "94e987e85f9ab52fb2b113a30633b30a68859462aa9a048d43b4650a9ff09832",
+      "type": "table"
+    },
+    {
+      "anno_id": 2,
+      "bbox": [
+        242,
+        318,
+        1288,
+        505
+      ],
+      "category_type": "table",
+      "id": "jiaocaineedrop_jiaocai_needrop_en_854.jpg#2",
+      "image_path": "jiaocaineedrop_jiaocai_needrop_en_854.jpg",
+      "image_sha256": "a2f73fbdd50ada94eb92cc194cc93f0200cc89a94671ebf9f257203ba088417a",
+      "page_no": 1919,
+      "page_size": [
+        1507,
+        2107
+      ],
+      "target_sha256": "ce0c9411f20a73f463ff2f77c751957c94c3e6a07a9c1cf5619f48eea77dbd45",
+      "type": "table"
+    },
+    {
+      "anno_id": 482,
+      "bbox": [
+        2098,
+        1591,
+        2360,
+        1623
+      ],
+      "category_type": "table",
+      "id": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#482",
+      "image_path": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png",
+      "image_sha256": "4c47161ad3a07049940eba19cbbc93e57d474562b65942d33cb2af25e594eda3",
+      "page_no": 25,
+      "page_size": [
+        2394,
+        4342
+      ],
+      "target_sha256": "e1a3bda0de6a0c2daf0fca14093fc20d7000e841c33df9892ec8bcc05747e225",
+      "type": "table"
+    },
+    {
+      "anno_id": 8,
+      "bbox": [
+        623,
+        2045,
+        1076,
+        2130
+      ],
+      "category_type": "equation_isolated",
+      "id": "jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.jpg#8",
+      "image_path": "jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.jpg",
+      "image_sha256": "343f7425daf6e5f73d4784900650fe477756f84a230108af251e35585d854dee",
+      "page_no": 1700,
+      "page_size": [
+        1654,
+        2339
+      ],
+      "target_sha256": "04a331040ee0c2662540b925279897d054b503bb24e9462000da0ceed81c3ba7",
+      "type": "formula"
+    },
+    {
+      "anno_id": 23,
+      "bbox": [
+        1060,
+        1772,
+        1380,
+        1814
+      ],
+      "category_type": "equation_isolated",
+      "id": "exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006.png#23",
+      "image_path": "exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006.png",
+      "image_sha256": "a6e25100b7e4c5a58a52a2fc39f661c7da8e0023fae8fd089488e02c8127c050",
+      "page_no": 6,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "99d658da7c8cd49b1e8e49aaa1d5ae31959f061bf8749a467fae412816065d4c",
+      "type": "formula"
+    },
+    {
+      "anno_id": 9,
+      "bbox": [
+        735,
+        1538,
+        962,
+        1581
+      ],
+      "category_type": "equation_isolated",
+      "id": "jiaocaineedrop_chem-203343.pdf_121.jpg#9",
+      "image_path": "jiaocaineedrop_chem-203343.pdf_121.jpg",
+      "image_sha256": "63cea7ae881ea1282aecadb4c60a689779b50b3e91d6dc36df4d63e009f1d5ef",
+      "page_no": 1650,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "d1c706bbe89871eece8fe5598fbb5e5371b227c176299dd3746226fd4096acd0",
+      "type": "formula"
+    },
+    {
+      "anno_id": 6,
+      "bbox": [
+        778,
+        1324,
+        972,
+        1406
+      ],
+      "category_type": "equation_isolated",
+      "id": "book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png#6",
+      "image_path": "book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png",
+      "image_sha256": "80466ece4ca426e3ed7f8ec478633011d8518bc781d2454d4ac414d1b1a151dd",
+      "page_no": 51,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "519f489a51e6847dd3ea380803fe1768610f0cf3f67645d26660c40f88644819",
+      "type": "formula"
+    },
+    {
+      "anno_id": 4,
+      "bbox": [
+        362,
+        546,
+        614,
+        620
+      ],
+      "category_type": "equation_isolated",
+      "id": "exam_paper_en-file-putnam-archive_2000_Solutions_2000s_page_003.png#4",
+      "image_path": "exam_paper_en-file-putnam-archive_2000_Solutions_2000s_page_003.png",
+      "image_sha256": "e3ed4b7c965e0b79f94ee430ac7a4316ee795161b077c5a3ef6ec01be986eec9",
+      "page_no": 3,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "809458e02563fb81fb7e064000b66e6116b293af09eac8cea6f4643017d533c5",
+      "type": "formula"
+    },
+    {
+      "anno_id": 16,
+      "bbox": [
+        954,
+        421,
+        1486,
+        566
+      ],
+      "category_type": "equation_isolated",
+      "id": "exam_paper_en-file-putnam-archive_1999_Solutions_1999s_page_001.png#16",
+      "image_path": "exam_paper_en-file-putnam-archive_1999_Solutions_1999s_page_001.png",
+      "image_sha256": "ed674c0ae4b0d0df02bd3041305da502cd53568bd7270fe7113ec69392f8b292",
+      "page_no": 1,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "f566a6c82bd98bde8799b0a36545d2d8ab81cc4d9ef9fed810f9f26650063454",
+      "type": "formula"
+    },
+    {
+      "anno_id": 15,
+      "bbox": [
+        347,
+        714,
+        925,
+        803
+      ],
+      "category_type": "equation_isolated",
+      "id": "PPT_ch7_page_020.png#15",
+      "image_path": "PPT_ch7_page_020.png",
+      "image_sha256": "f58f2dce84b8c36e74422e497419074ec0068147690c915a5f45f2df05649614",
+      "page_no": 20,
+      "page_size": [
+        2000,
+        1500
+      ],
+      "target_sha256": "d88c358b6b0eae3766a0dd01c954319ebd9696a4f511ea46685a0ebc7173bc5c",
+      "type": "formula"
+    },
+    {
+      "anno_id": 6,
+      "bbox": [
+        285,
+        706,
+        939,
+        944
+      ],
+      "category_type": "equation_isolated",
+      "id": "book_en_\u56fd\u5916\u6570\u5b66\u6559\u6750-An Excursion through Elementary Mathematics\uff08\u521d\u7b49\u6570\u5b66\u6f2b\u6e38\uff09-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0242.png#6",
+      "image_path": "book_en_\u56fd\u5916\u6570\u5b66\u6559\u6750-An Excursion through Elementary Mathematics\uff08\u521d\u7b49\u6570\u5b66\u6f2b\u6e38\uff09-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0242.png",
+      "image_sha256": "a3d221011483e58bd5e466a85efdc4438b9770aa053be9f80887a3169d2c9ac8",
+      "page_no": 242,
+      "page_size": [
+        1221,
+        1851
+      ],
+      "target_sha256": "59b3e28c8eabed226e457e1a34d9536f46c4d3f68b7673441f0faa8d22789945",
+      "type": "formula"
+    },
+    {
+      "anno_id": 2,
+      "bbox": [
+        281,
+        196,
+        699,
+        279
+      ],
+      "category_type": "equation_isolated",
+      "id": "exam_paper_en-file-putnam-archive_2004_Solutions_2004s_page_004.png#2",
+      "image_path": "exam_paper_en-file-putnam-archive_2004_Solutions_2004s_page_004.png",
+      "image_sha256": "141e90d1d7bf91a3d1e8b6518c6c8f09e5f0f849ed4a9dddceb2898f727a9429",
+      "page_no": 4,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "cf3485b04e7957d24d70e13ee6737d5954333dacdf029d6772420250e6fcfad2",
+      "type": "formula"
+    },
+    {
+      "anno_id": 15,
+      "bbox": [
+        524,
+        1414,
+        1235,
+        1627
+      ],
+      "category_type": "equation_isolated",
+      "id": "book_en_6.Complex.Analysis.-.Elias.M..Stein_page_205.png#15",
+      "image_path": "book_en_6.Complex.Analysis.-.Elias.M..Stein_page_205.png",
+      "image_sha256": "ba8e198570a75ff783d90a456d67a2837b48039e13eccd716225390c867981f9",
+      "page_no": 205,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "7e103e2507fc635b98afb26f203010e21524165c04d160d0943a570d1e516fd4",
+      "type": "formula"
+    },
+    {
+      "anno_id": 23,
+      "bbox": [
+        1038,
+        820,
+        1402,
+        911
+      ],
+      "category_type": "equation_isolated",
+      "id": "exam_paper_en-file-putnam-archive_1991_Problems_1991_page_001.png#23",
+      "image_path": "exam_paper_en-file-putnam-archive_1991_Problems_1991_page_001.png",
+      "image_sha256": "aecd0f995c6b453d6dbd4f6cb7f4bf47d2a0ed9d5a6d15af5ddef913c8f440d1",
+      "page_no": 1,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "b55ca207dde1a4a6edba46a1285625b06eae3a3c8ccf0542c3ed137ce60c8a30",
+      "type": "formula"
+    },
+    {
+      "anno_id": 11,
+      "bbox": [
+        148,
+        456,
+        272,
+        498
+      ],
+      "category_type": "equation_isolated",
+      "id": "book_zh_CNASGL0072018_extracted_page_48.png#11",
+      "image_path": "book_zh_CNASGL0072018_extracted_page_48.png",
+      "image_sha256": "ab448b5bd897b25259d3d0c08a7faf5adf3f897a329aa24e1b236571fef1d954",
+      "page_no": 48,
+      "page_size": [
+        596,
+        842
+      ],
+      "target_sha256": "23d291108ff87262c11ed028d210b104a855dfd5aeeb53c3e40e7a24657c5875",
+      "type": "formula"
+    },
+    {
+      "anno_id": 3,
+      "bbox": [
+        1120,
+        1507,
+        1173,
+        1551
+      ],
+      "category_type": "equation_isolated",
+      "id": "yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.jpg#3",
+      "image_path": "yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.jpg",
+      "image_sha256": "d977045fd2d26873c81268f425bb3be86fc3b60ce0d10f12c91336f7940c1489",
+      "page_no": 1287,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "000dc4d8d162ad373e2ffa473f5c7ba31da9d697f132f1b847cff4db96f2f0c8",
+      "type": "formula"
+    },
+    {
+      "anno_id": 15,
+      "bbox": [
+        154,
+        1549,
+        826,
+        1824
+      ],
+      "category_type": "equation_isolated",
+      "id": "exam_paper_en-file-putnam-archive_1996_Solutions_1996s_page_002.png#15",
+      "image_path": "exam_paper_en-file-putnam-archive_1996_Solutions_1996s_page_002.png",
+      "image_sha256": "eb14b3589bdbbf8b1ed67942ec6d1ed46ebd51be8ce181d567e02b208d88780a",
+      "page_no": 2,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "d740db9c059ec67ae94a650a23c24c24780b897c176ca1d5ceef1d72c2ed8c26",
+      "type": "formula"
+    },
+    {
+      "anno_id": 10,
+      "bbox": [
+        258,
+        1397,
+        719,
+        1486
+      ],
+      "category_type": "equation_isolated",
+      "id": "exam_paper_en-file-putnam-archive_2009_Solutions_2009s_page_001.png#10",
+      "image_path": "exam_paper_en-file-putnam-archive_2009_Solutions_2009s_page_001.png",
+      "image_sha256": "db98a66703e33e7dd34256c8aabd064421695f3bef78af64bdb3d1d2b7bea0cc",
+      "page_no": 1,
+      "page_size": [
+        1700,
+        2200
+      ],
+      "target_sha256": "ef513581a42acb9d86567675e0712dd4ce86dc6be6b08762838d4997008a49ec",
+      "type": "formula"
+    },
+    {
+      "anno_id": 3,
+      "bbox": [
+        412,
+        388,
+        570,
+        424
+      ],
+      "category_type": "equation_isolated",
+      "id": "exam_paper_en-file-putnam-archive_2014_Problems_2014_page_001.png#3",
+      "image_path": "exam_paper_en-file-putnam-archive_2014_Problems_2014_page_001.png",
+      "image_sha256": "ca4008e8f1155b1149d488e0aea377f31cf18c15e9d73f000bb724072162ceca",
+      "page_no": 1,
+      "page_size": [
+        1654,
+        2339
+      ],
+      "target_sha256": "149630791a3d3ad9416e15fa489993598cf11b358b47f13ca6799c6316d21f59",
+      "type": "formula"
+    }
+  ],
+  "dataset": "opendatalab/OmniDocBench",
+  "exclusions": {
+    "formula_outside_quota": 966,
+    "invalid_html": 2,
+    "non_english_or_unknown": 8043,
+    "other_category": 11612,
+    "table_outside_quota": 177,
+    "text_block_outside_quota": 6526
+  },
+  "quotas": {
+    "formula": 16,
+    "table": 17,
+    "text_block": 17
+  },
+  "revision": "91fe284bbfacfa687959ae3eb00846ca852aa907",
+  "seed": 0,
+  "split": "test",
+  "transform": "clipped polygon envelope, floor/ceil xyxy, exclusive right/bottom, RGB"
+}
