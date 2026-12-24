@@ -4,6 +4,10 @@ Budget plan v1, Dec 5, 2026. Total budget **USD 350** (raised from USD 300 on De
 
 All hours are estimates from FLOP counts until Phase 2 measures real throughput. When it does, every line below is recomputed and the old estimate kept beside it.
 
+## Phase 0B observations · December 24, 2026
+
+**Modal H100 spend remains USD 0 of USD 350.** Russell used a Colab L4 for [external inference](../results/phase0b/README.md). At the reported 2.73 CU/hour, the four retained runs plus page probe took 2,610.11 seconds (about 1.979 CU). A separate 834.79-second PaddleOCR-VL run adds about 0.633 CU. The combined estimate of 2.612 CU excludes setup, downloads and idle time. The final Colab charge is unknown. These observations do not establish H100 cost or A100 throughput.
+
 ## Planning rate
 
 USD 4.75 per H100-hour: USD 4.29 for the GPU plus about USD 0.45 for CPU and memory. Prices from [Modal's pricing page](https://modal.com/pricing), early December 2026.

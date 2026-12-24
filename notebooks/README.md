@@ -6,6 +6,16 @@ The existing [`companion.ipynb`](companion.ipynb) is the starting **educational 
 
 Our goal is the same as in the [Qwen4 walkthrough](https://github.com/xqzr2000/Qwen4-35B-A3B-Colab-A100/tree/main/notebooks): let a recruiter or learner understand not only what worked, but **how and why**, including mistakes and limits. Do not require readers to rent an H100 to learn the underlying concepts.
 
+## Phase 0B execution records
+
+**Read only. Avoid Run all.** These are Russell’s original executed exports. They retain live download and GPU settings, and Pass B can overwrite results. The protobuf workaround bypasses a version check. Keep these files unchanged. For CPU replay use the [review instructions](../results/phase0b/README.md#reproduction).
+
+1. [CPU data and crop checks](phase0b/01_SmolOCR_Phase0B1_DataCheck_CPU.ipynb)
+2. [L4 Pass A, Qwen and SmolDocling](phase0b/02_SmolOCR_Phase0B2_Baselines_L4_PassA.ipynb)
+3. [L4 Pass B, both Paddle models](phase0b/02_SmolOCR_Phase0B2_Baselines_L4_PassB.ipynb)
+
+The [notebook hashes](../results/phase0b/notebooks.sha256) verify the original bytes. No new runtime or downloads are required to read the results.
+
 ## Proposed chapters and teaching goals
 
 | Chapter | What a reader should learn | Low-cost demonstration / evidence |
@@ -29,5 +39,3 @@ Chapters are a **roadmap**, not a statement that all these lessons/tests current
 5. Teach why we downloaded to Colab `/content` instead of using Google Drive as a model/dataset cache: ephemeral local working storage avoids the large Drive transfer and capacity burden. Drive is for small evidence only.
 6. Every GPU notebook includes a safe, initially disabled `CONFIRM_UNASSIGN = False` cleanup cell. An executed notebook does not confer authority to start another GPU session.
 7. Use [writing conventions](../docs/WRITING_CONVENTIONS.md) and identify who planned, executed, and checked an experiment.
-
-**Next editorial task after this PR merges:** Codex should implement Phase 0A tests, and ChatGPT should design a CPU-first chapter on crop manifests and TEDS without modifying existing notebook outputs. A Colab A100 baseline notebook waits for Russell's separate approval.
