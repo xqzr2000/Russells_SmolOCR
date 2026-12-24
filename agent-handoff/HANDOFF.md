@@ -1,64 +1,100 @@
-# SmolOCR current handoff — Phase 0–2 preparation
+# SmolOCR — current agent handoff (source of truth)
 
-**Phase 0 initial feasibility accepted; documentation reorganized for recruiter review · December 24, 2026.** [PR #12](https://github.com/xqzr2000/Russells_SmolOCR/pull/12) merged the CPU harness at [2259a75](https://github.com/xqzr2000/Russells_SmolOCR/commit/2259a75653cf73296e7581aac14e358dea38dcb9), the actual Colab revision. The results branch `codex/phase-0b-baseline-review` starts at [a879dec](https://github.com/xqzr2000/Russells_SmolOCR/commit/a879dece23f15756820b0892c011df362487d557) after [PR #13](https://github.com/xqzr2000/Russells_SmolOCR/pull/13). Its evaluation code is unchanged. [PR #14](https://github.com/xqzr2000/Russells_SmolOCR/pull/14) merged the verified review; Russell accepted the **initial** L4 feasibility evidence with the separate wrapper diagnostic. A100 validation, CDM and larger-sample scoring remain open. Recheck live main and open PRs on resume.
+**Status as of December 24, 2026: Phase 0 initial feasibility accepted; Phase 1A CPU engineering is NEXT and NOT implemented.** This is the **complete assignment for the next agent**, not a prompt template. Russell can simply direct Codex to this file. Check live main, outstanding PRs and authorizations before work; do not use a stale SHA to execute experiments.
 
-[Who We Are](README.md#who-we-are) · [Standing rules](../AGENTS.md) · [Phase plan](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Original 2026 handoff](../docs/handoff.md) · [Cost ledger](../docs/training-cost.md)
+**Planning base reviewed:** `main` at [`c8777a8`](https://github.com/xqzr2000/Russells_SmolOCR/commit/c8777a82025921a219e3a07940927cd3c64c1c66) (merged [PR #16](https://github.com/xqzr2000/Russells_SmolOCR/pull/16)). The new Phase 1A planning PR must be **reviewed and merged by Russell before Codex treats it as approved implementation scope**. Agents should pin the actual resulting merged SHA for all subsequent work.
 
-## Decision recorded with Russell
+## First actions for the next agent — no separate handoff prompt needed
 
-1. Establish a Qwen4-style PR-first, independently reviewed collaboration workflow, with a detailed Phase 0–2 plan.
-2. **ChatGPT** plans, educates and reviews; **Codex** implements, tests, verifies and opens implementation/results PRs; **the Gemini-powered Colab agent** prepares and assists with notebooks; **Russell** approves, runs and merges.
-3. Start with **CPU**, use **Colab A100-40GB** after explicit approval, and request A100-80GB only after evidence of a memory need.
-4. Make the existing `notebooks/companion.ipynb` an evolving **educational walkthrough**, with worked architecture examples, original execution records and independent review, modeled on Qwen4.
-5. **No H100 launch, no merge, and no Colab GPU usage are authorized by this planning work.** The USD 350 H100 envelope remains unchanged and locked.
+1. Open this file on **current `main`**, [AGENTS.md](../AGENTS.md), [Phase 1A implementation specification](../docs/PHASE_1A_DATA_ENGINEERING.md), [source/license ledger](../docs/DATA_SOURCE_LEDGER.md), and [Phase 0–2 readiness plan](../docs/PHASE_0_2_PREPARATION_PLAN.md). Check recent PRs, working branch and uncommitted changes.
+2. Confirm Russell has **merged the Phase 1A planning PR**. If not, stop at planning review. **Do not merge it yourself.**
+3. **Codex owns the next coding PR.** Implement and test CPU-only deterministic dataset ingestion, validation, source/license enforcement, deduplication, reproducible sharding, verified resume and local-file CLI. Start with synthetic or authorized tiny fixtures; **do not fetch external datasets, mount Drive, rent GPU or run a Modal app**.
+4. Run locked CPU tests and verify the fixture build twice, including different source listing order, corruption and interruption. Preserve command output as PR evidence. Update this handoff and learning log in the implementation PR; return the PR for Russell to review, not merge.
+5. After Russell merges the implementation, **Phase 1B is a separate decision**: Russell may approve exact data source revisions, number of samples, licensing/storage terms, CPU Colab operation and Google Drive staging before any real-data 5k–10k pilot. Colab agent assists execution; Codex independently reviews.
 
-## Phase 0A evidence
+## Decisions and authorship (binding)
 
-- **Implemented by Codex** in `src/smolocr/eval/`. [Reproduction commands, scoring rules, upstream checks and Phase 0B API](../docs/PHASE_0A_EVALUATION.md) accompany the [fixed 50 IDs](../results/phase0a-50.json). Manifest SHA-256 `d56752e4f1c47742ae9994d8daf4250da9f7d2a070a95143bfe89092eda708ad`.
-- **CPU checks** on Linux with Python 3.12.14. `uv sync --group dev` succeeded. `uv run pytest` reported 58 passed, 1 skipped (optional Torch connector). `uv run ruff check .` passed. The local release check passed 50 reference replays and 17 table perturbations.
-- **Data** came from Russell's approved v1.5 annotation JSON and published LFS metadata only. The 17 text, 17 table and 16 formula boxes cover 48 pages. Research use only. No source text, weights or images committed. No paid compute, zero Modal spend.
-- Russell’s Colab CPU run subsequently checked all 48 page files and 50 crops. Codex checked the recorded hashes and dimensions against the manifest. Independent review did not download page images.
-- The H100-decorated Modal stubs remain off limits. Phase 1, Phase 2 and the optional Phase 6 verifier are outside this implementation.
+- **Russell** defines research questions, priorities, spending and data permissions; operates/approves Colab; reviews and merges PRs. He agreed Phase 0's L4 results suffice as **initial feasibility**, accepted Phase 1A CPU data engineering next, and will collaboratively refine educational materials while real work progresses.
+- **ChatGPT** plans, explains and reviews; **Codex** implements/tests and independently verifies logged evidence; **Gemini-powered Colab agent** prepares/troubleshoots notebooks with Russell, not as sole verifier; **Claude** authored initial repository and earlier educational docs. [Who We Are and credit](README.md#who-we-are) explain provenance.
+- The latest main README **“SmolOCR: giving a language model eyes”** is Russell's chosen project story. **Do not rewrite or shorten it**: preserve his Mario Ops → VLM learning motivation, model-hosting accessibility vs training cost, narrative voice and front-page layout. Update only verified progress after milestones, and only when needed. Keep detailed measurements in [results](../results/README.md), conceptual explanations in [notebooks](../notebooks/README.md), technical plans in `docs/`.
+- **No H100 training or spending**, no Colab GPU/downloads, no dataset upload, no PR merge is authorized by this plan. Current planned H100 envelope: **USD 350**, reported Modal spend **USD 0**.
 
-## Phase 0B evidence
+## Verified evidence inherited from Phase 0
 
-- Russell operated Colab with the Gemini-powered Colab agent. The [original exports](../notebooks/README.md#original-executed-colab-notebooks) retain active download and GPU flags. Read them as evidence. Avoid Run all.
-- Codex verified both Drive exports (7 + 19 checksums), rebuilt the targets from the separately approved pinned annotation JSON and reproduced every saved score and error. See the [results and CPU replay commands](../results/phase0b/README.md) and [audit](../results/phase0b/audit.json).
-- Both Paddle models converted 17/17 tables. Both Pass A models originally converted 0/17. An opt-in diagnostic recovered 16 Qwen and 14 SmolDocling tables and all 16 tagged SmolDocling formulas. Four table failures remain. Formula scores use cleaned-LaTeX NED. CDM and aligned page scoring remain open.
-- The operator reports the planned A100 was unavailable. Actual hardware was L4, 22.03 GiB. Recorded intervals imply about 2.612 Colab CU including the duplicate run. Final billing is unknown. Modal H100 remains locked at USD 0 spent of USD 350.
+| Item | Verified outcome | Record |
+| --- | --- | --- |
+| Phase 0A evaluator | Pinned OmniDocBench v1.5 `91fe284...`, **50 crops from 48 pages** (17 text, 17 table, 16 formula), stable manifest hash `d56752e4f1c47742ae9994d8daf4250da9f7d2a070a95143bfe89092eda708ad`; CPU conversions/metrics tested | [PR #12](https://github.com/xqzr2000/Russells_SmolOCR/pull/12), [method](../docs/PHASE_0A_EVALUATION.md), [manifest](../results/phase0a-50.json) |
+| Phase 0B baseline | Russell ran **PaddleOCR-VL, PaddleOCR-VL-1.6, Qwen3.5-0.8B, SmolDocling-256M** on 50 shared crops, **200 predictions**. Codex replayed all saved reports and errors on CPU | [PR #14](https://github.com/xqzr2000/Russells_SmolOCR/pull/14), [review](../results/phase0b/README.md) |
+| Known scoring pitfall | Originally **0/17 Qwen** and **0/17 SmolDocling** table conversions; bounded wrapper-cleanup diagnostic recovered **16/17** and **14/17** respectively. Four structural failures remain; **original** scores unchanged | [audit](../results/phase0b/audit.json) |
+| CPU verification | Final Phase 0 review: **79 passed**, one optional Torch test skipped; Ruff passed. Original executed notebooks/checksums retained | [test/evidence report](../results/phase0b/README.md) |
+| Colab resource | **L4 with 22.03 GiB** because planned A100 unavailable; estimated **2.612 CU** including duplicate inference run, excluding overhead; final billing unknown | [Phase 0B review](../results/phase0b/README.md) |
+| H100 training | **No custom SmolOCR weights trained; Modal H100 USD 0/350** | [budget ledger](../docs/training-cost.md) |
 
-## Work queue
+Phase 0 is **accepted for initial feasibility only**, not an A100/H100 speed test, population-level benchmark, CDM/mathematical-equivalence score, or final SmolOCR evaluation. Keep benchmark samples **held out**.
 
-| Order | Assigned next owner | Proposed deliverable | Acceptance gate |
-| --- | --- | --- | --- |
-| **P0-A** | Merged in PR #12 | Fixed CPU harness and manifest | Retain as the baseline scoring contract |
-| **P0-B** | Accepted for initial feasibility | Four L4 baselines, CPU replay and separate wrapper diagnostic | L4 accepted as a documented deviation; wrapper removal is an opt-in diagnostic, not a retroactive rewrite; A100/large-sample/CDM remain open |
-| **P1-A** | Codex | Environment-independent data-prep functions, licensing checks, sharding and contamination tests | CPU tests, deterministic sample IDs, documented source rights |
-| **P1-B** | Colab agent + Russell (CPU); Codex reviews | 5k–10k pilot records, distribution estimates and representative samples | Real token/tile percentiles, especially olmOCR pages, and reviewed output samples |
-| **P2-A** | Codex | nanoVLM/SmolLM2 wiring, checkpoint/token resizing, A100-compatible training core, budget guard, resume tests | Integration tests, no accidental Modal H100 dispatch; `max_samples` semantics explicit |
-| **P2-B** | Colab agent + Russell (after GPU approval); Codex reviews | A100-40GB stage-1/projector pilot, optional 360M micro-run and 2k-example smoke study | Observable convergence/overfit, no hidden OOM, checkpoint/resume and actual A100 timings; note incomplete gates |
-| **Later, not authorized** | Russell decides after review | 15–20 min Modal H100 probe and subsequent training plan | Measured H100 USD/1M samples, revised full-budget decision |
+## Why the next PR is data engineering, not training
 
-Sequence and detailed deliverables: [preparation plan](../docs/PHASE_0_2_PREPARATION_PLAN.md). Tasks can be subdivided into PRs; **do not merge code or publish a baseline without Russell's review**.
+`configs/stage1.yaml` plans **1M** synthetic lines to align a vision/text projector. `configs/stage2.yaml` proposes **500k synthetic blocks + 100k olmOCR pages + 400k PubTabNet tables + 400k UniMER formulas = 1.4M unique examples**, trained for two epochs (**2.8M example-passes**). These are *proposed quantities*, not available/approved prepared records. `docs/training-cost.md` uses unmeasured image tile and target length assumptions, particularly **~3,000 tokens for an olmOCR page**. Phase 1 exists to measure them and prevent wasted H100 spend.
 
-## Required run evidence and handoff payload
+## Codex Phase 1A implementation assignment — exact scope
 
-For any Colab study use the **exact SHA of merged `main`** targeted by the notebook (not this planning snapshot), plus:
-- date and operator, agent contribution, resource authorization, Colab tier/actual GPU/VRAM, framework/CUDA versions, observed CU/resource usage and cleanup status;
-- source/model/dataset revisions; exact commands/config, seeds, manifest hash, sample counts and holdout boundaries;
-- raw per-sample predictions, converted scores, units and conversion errors; visible logs, deviations, failures and no silent replacements;
-- local weights/datasets under `/content`; only small timestamped artifacts in `MyDrive/smolocr_runs/`; a hash/manifest for every archived artifact;
-- an original executed notebook and, if needed, a separately identified reviewed edition.
+**Create a review-only implementation PR** from an up-to-date merged main. All reusable code belongs under `src/smolocr/data/`, with CPU-only CLIs/scripts and test fixtures. The full schema, source registry and test contract are in [Phase 1A specification](../docs/PHASE_1A_DATA_ENGINEERING.md); the requirements below are mandatory:
 
-Codex compares the recorded run with the **approved merged plan**, verifies offline computations and opens a results PR. ChatGPT interprets the checked results for the next decision; Russell accepts/rejects them.
+| Component | Deliverable and evidence |
+| --- | --- |
+| Source adapters | Local-path, revision-pinned readers/renderers for `synthetic_lines`, `synthetic_blocks`, `olmocr_pages`, `pubtabnet`, `unimer`. Implement offline fixtures first; missing revision/rights **fail closed** |
+| Record schema | Stable SHA-derived `sample_id`; source+revision+native ID; task/split/target; raw/emitted image hashes, source file hash; dimensions; target hash; relative payload paths; license record, transform versions and schema/build IDs |
+| Validators | Decodability, nonempty targets, task-conformant markup, image dimensions, crop bounds when applicable, source-asset alignment, malformed input rejection and **counted** skip/failure reasons |
+| Decontamination | Exact IDs, file/pixel hashes and group-level train/val/held-out checks; fixed OmniDocBench v1.5 **entire benchmark** excluded from training; configurable perceptual-hash *candidate review* with source and threshold recorded |
+| Storage | Deterministically ordered Parquet metadata + efficiently packed image archive/payload; bounded shard sizes; atomic `.partial` writes, versioned manifest, SHA-256 list, no overwrite of immutable builds, offline `verify`, safe resume after crash |
+| CLI | Explicit `prepare / verify / summarize / --dry-run`, `--source --input --output --seed --max-examples --split --license-ledger`; no implicit network, Drive, GPU or Modal calls |
+| Tests | Synthetic local fixtures: fixed seed/order independence, source failure, corrupt image, invalid HTML, duplicate ID/image, split leakage, candidate pHash collision, partial-write recovery, changed input/config refusal, artifact tampering |
+| Evidence | `uv sync --locked --group dev --extra data` (refresh `uv.lock` if necessary), `uv run --locked --extra data pytest -q`, `uv run --locked ruff check .`; include actual outputs and tiny verified sample build, counts, hashes and known gaps |
 
-## Current gates and blockers
+**No Phase 1A success claim from stubs alone.** `modal_apps/data_prep.py` is an unimplemented Modal entrypoint, not a safe CPU shortcut. Keep `src/smolocr/eval/` and Phase 0 outputs intact; do not download/commit unknown-rights images. The candidate dataset ledger [here](../docs/DATA_SOURCE_LEDGER.md) has **unverified** permissions by default—Codex documents its findings and Russell separately decides on any actual retrieval or Drive copy.
 
-- **Phase 0 initial feasibility: ACCEPTED WITH LIMITATIONS.** The scoring replay passed. Russell accepted the L4 substitution as recorded evidence, not as A100 performance, and the strict wrapper removal as a **separate diagnostic**. Default raw-run scores are unchanged. Full scale benchmark readiness and CDM remain open.
-- **Phase 1: NOT PASSED.** No sampled real token/tile distributions or checked data licenses.
-- **Phase 2: NOT PASSED.** No integration, projector pilot or smoke evidence.
-- **H100 economic gate: NOT MEASURED.** A100 validation cannot prove the projected H100 ceiling of `≤ USD 55 / 1M sample-passes`. The quoted `USD 4.75/H100-hour` is a December planning assumption, not a live quote. Verify current pricing and actual throughput at the separately approved H100 probe.
+### Next source review and pilot after implementation (not authorized now)
 
-## Next handoff instructions
+Russell + Gemini-powered Colab agent select **exact source revisions**, validate licenses and origin of images, choose a bound of **5,000–10,000 actual examples** across authorized sources, and run a **CPU** pilot. Record counts per source/task, image width and height, tiling and visual-vector counts, target-token lengths, p50/p90/p95/p99/max, invalid and truncation rates, source/crop checksums, contamination candidates and **at least 200 inspected examples per task type** (or clearly mark the review incomplete). In particular test the unmeasured `olmocr_pages` token/cost assumption. Preserve original notebooks and archived logs. Codex replays/hashes evidence independently and opens a results PR. Do not escalate to GPU training based on unreviewed data.
 
-Russell has merged [results PR #14](https://github.com/xqzr2000/Russells_SmolOCR/pull/14) and accepted initial Phase 0 feasibility with stated limits. [The recruiter-facing project guide](../README.md), [results index](../results/README.md), and [visual learning guide](../notebooks/README.md) merged in [PR #15](https://github.com/xqzr2000/Russells_SmolOCR/pull/15). A follow-up PR rewrites the main README around Russell's motivation and the team of agents; no experiment or gate changes. Next: prepare **Phase 1A CPU data and licensing implementation** for review. No further downloads, Colab jobs or H100 runs are authorized by these results.
+## Drive workflow — durable approved preparation; local I/O on compute
+
+**Russell has Google Drive available.** Its purpose in this project is an **optional persistent cache** for *approved, reusable, license-cleared* prepared dataset shards, made on CPU **before** H100 rental. We have **not** created/uploaded any dataset or folder through this planning update.
+
+**Working location:** Codespaces/local CPU or Colab `/content` for source downloads (once approved), rendering, normalization and bundling. **Proposed persistent path** (not asserted to exist): `MyDrive/smolocr_data/phase1/<source>/<revision>/<build-id>/` with immutable `metadata/*.parquet`, `images/*.tar[.zst]`, `manifest.json`, `integrity.sha256`, `permissions.json`, `validation_summary.json`, plus a completion marker written **last** after verification. Save **small execution logs** under `MyDrive/smolocr_runs/<timestamp>_<short-sha>/`. No thousands of loose small image files on Drive.
+
+**Reuse:** copy archive bundles from Drive to local ephemeral disk first; verify each SHA-256 and unpack locally. Avoid reading a sample at a time from `drive.mount()` (official [Colab Drive guidance](https://research.google.com/colaboratory/faq.html)). **Modal H100 cannot be assumed to mount Drive:** later stage/transfer approved bundles to a Modal-accessible Volume/object store/worker disk in a **separate approved CPU-side transfer**, measure bytes and transfer time/cost, then validate hashes again. Storage costs, quotas and actual performance must be measured; savings are a hypothesis until tested. Never cache content whose usage/storage rights remain unclear.
+
+## A100-40GB versus L4 — no silent substitution
+
+| Work | Plan | If only L4 allocated |
+| --- | --- | --- |
+| **Phase 1A CPU pipeline** | Use CPU **without allocating GPU** | **Proceed on CPU**; there is no reason to spend L4 time |
+| **Phase 1B CPU data pilot** | Use Colab CPU and optional approved Drive staging | CPU continues; any GPU-dependent subprocess needs separate approval |
+| **Phase 2A limited model checks** | CPU tests then optionally narrowly approved model-load checks | L4 may be useful for **small** forward-only tests or 360M checks if actual headroom permits; report limits |
+| **Phase 2B projector/smoke pilot** | **A100-40GB preferred** after code/evidence approval | Request a **separate, smaller L4 scope** (e.g. connector-only/360M) *or wait for A100*; do not claim equivalent evidence |
+| **H100** | Separate later timing-probe PR and budget authorization | Not authorized, not replaced by L4/A100 results |
+
+The prior L4 had **22.03 GiB**. A full 2.1B training pipeline, activations and optimizer state may exceed L4 memory: never assume it fits. Any authorized GPU run must log exact device, VRAM, free RAM/disk, configuration, revisions, failure/OOM, wall-time/CU and shutdown; no hidden batch, resolution, precision or dataset changes. A100-80GB requires separate approval after measured memory evidence.
+
+## Current gates, risks and standing prohibitions
+
+- **0A, 0B:** Initial feasibility **accepted with limitations**. Original vs diagnostic results remain distinct.
+- **1A:** **NOT IMPLEMENTED / NOT PASSED.** Unknown data licenses, no deterministic real-source processing or local build evidence yet.
+- **1B:** **NOT EXECUTED.** No actual 5k–10k counts, token histograms, reviewed source rights or Drive cache.
+- **2A/2B:** **NOT IMPLEMENTED / NOT VERIFIED.** Current connector/Modal scripts are partial, and `modal_apps/train.py` raises `NotImplementedError`.
+- **H100 economic gate:** **NOT MEASURED**; USD 350 remains an envelope, not authorization. No direct Modal GPU launches.
+- **Benchmark leakage:** The 50-crop Phase 0 manifest is not the full benchmark exclusion universe. An incomplete cross-dataset comparison must be recorded as **uncleared**, not zero overlaps.
+- **Storage rights:** Separate rights for annotations, images, PDFs, derivatives and cloud storage. Unknown means blocked.
+
+**After implementation**, Codex reports exactly which adapters/rights and tests really work, which remain stubs, sample counts and artifact hashes, CPU commands, open failures and recommended Phase 1B operator actions. Update this file and [learning log](../docs/learning-log.md) in the same PR. Do **not merge**. Russell decides whether to accept the code, approve any real downloads, use Drive, or authorize Colab work.
+
+## Navigation
+
+- [Project vision — preserve its narrative](../README.md)
+- [Who We Are and collaboration process](README.md)
+- [Phase 1A engineering contract](../docs/PHASE_1A_DATA_ENGINEERING.md)
+- [Data-source license/authorization ledger](../docs/DATA_SOURCE_LEDGER.md)
+- [Phase 0–2 master readiness plan](../docs/PHASE_0_2_PREPARATION_PLAN.md)
+- [Phase 0 results](../results/README.md) and [original Colab notebooks](../notebooks/README.md)
+- [Budget assumptions](../docs/training-cost.md), [original historic proposal](../docs/handoff.md), [learning log](../docs/learning-log.md)
