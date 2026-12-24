@@ -110,6 +110,32 @@ CPU tools handled the initial evaluator and review. Russell and the Colab agent 
 
 Our rule is **evidence before expenditure**. The H100 training envelope remains **USD 350**, with **USD 0 in reported Modal spend**. The Phase 1/2 work will measure actual sample sizes, memory and throughput before any separately authorized H100 job.
 
+### Following one ticket through the data pipeline
+
+Imagine a tiny picture that says **Window seat 12A**. The picture is the input. The exact string `Window seat 12A` is the **target**, the answer we want the model to learn. Together they make one supervised example.
+
+Codex built a [five-line exercise](../tests/fixtures/data/lines.jsonl) on CPU. A renderer drew each usable string into a picture. Before reading the last column, try deciding which tickets to keep.
+
+| Ticket | Target | What happened with seed 0 |
+| --- | --- | --- |
+| 01 | Train 17 leaves at noon | Kept, 230 × 39 pixels |
+| 02 | Platform 4 | Kept, 117 × 40 pixels |
+| 03 | Window seat 12A | Kept, 182 × 39 pixels |
+| 04 | Platform 4 | Same picture and answer as 02, counted once |
+| 05 | A space | Rejected because there is no visible answer |
+
+**Why check more than the filename?** Tickets 02 and 04 have different names. They draw the same pixels. A hash is a compact fingerprint. We use one for the original file and another for its decoded pixels because changing PNG compression can change the file while leaving the picture identical. A *perceptual* hash asks a looser question about visual similarity. Two nearly uniform gray images in a test had the same perceptual hash even though their pixels differed. That earns a closer look.
+
+**What if a label says “Platform 7” under a picture of “Platform 4”?** A first attempt kept whichever label came first in a repeatable ordering. Changing the seed could change the answer. When identical pixels have conflicting labels, the pipeline now sets both aside. A human can compare the original records. A single consistently wrong label can still pass these checks.
+
+**Why keep whole pages together?** Suppose the training set contains one crop of a page and the test set contains an overlapping crop. A high score might come from memorizing the same words. This is *leakage*. A shared page or document ID lets us hold out the whole group. The 50 crops used for the first comparison cover only part of the benchmark, so training clearance remains open.
+
+**Where do the three pictures go?** A *shard* is a manageable piece of a larger dataset. This exercise limits each shard to two rows, so the three examples need two shards. Each has a Parquet file (a table with answers, IDs and sizes) and a tar file (the pictures packed together). A manifest lists the pieces and checksums. Reversing the input order produced exactly the same files. After a simulated crash, the tests checked the finished pieces before continuing.
+
+**A question for discussion with ChatGPT.** The middle ticket length was 15 characters. If a model has 4,096 positions, how many tickets fit? To answer, we still need the tokenizer's counts, the visual vectors, prompt and formatting tokens for each example. The [worked image example](#2-how-our-proposed-model-would-read-an-image) explains where those positions go. Phase 1B will measure them on approved real inputs.
+
+[Try the CPU exercise and inspect the evidence](../docs/phase1a-example/README.md)
+
 ## 6. What comes later: train the bridge, then the whole model
 
 This section is **the plan**, not a completed result.

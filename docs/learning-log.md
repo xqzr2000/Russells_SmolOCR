@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-24 · Phase 1A CPU implementation and fixture review
+
+- Codex implemented [offline preparation](phase1a-example/README.md) from [PR #17](https://github.com/xqzr2000/Russells_SmolOCR/pull/17). The five adapters were exercised with local fictional records. Real upstream packaging and usage rights are open.
+- **What went wrong** · One test gave identical pixels conflicting answers. Keeping whichever came first was repeatable only for a particular seed. The pipeline now checks the whole selected sample before writing and sets aside every contradictory copy.
+- **What ran** · [125 tests passed](phase1a-example/cpu-review.txt), including 46 data tests. One optional connector test skipped without Torch. Ruff passed. The demo accepted three of five lines, rejected a duplicate and a blank, and wrote two paired shards. Reversing the records preserved every byte. A separate copy verified all 12 checksums.
+- **What to discuss** · [Why a ticket needs several hashes](../notebooks/README.md#following-one-ticket-through-the-data-pipeline), which duplicate decisions need visual review and why character counts cannot price a token-based training run.
+- **Next** · Russell reviews the code. The next Colab step is a CPU fixture replay, then a separately approved Phase 1B plan and pilot. Complete benchmark image coverage, real token lengths and storage costs remain unknown. No external data, Drive, model, GPU, Colab or Modal usage in this implementation. USD 0 paid compute.
+
 ## 2026-12-24 · Phase 1A CPU data plan and long-lived staging decision
 
 - **Decided:** Phase 1A CPU data engineering is next; no separate educational-review milestone. We will improve the results and notebook explanations collaboratively during real milestones. The current recruiter-facing `README.md` tells Russell's story and should be preserved; only progress claims may be updated without an explicit request.
