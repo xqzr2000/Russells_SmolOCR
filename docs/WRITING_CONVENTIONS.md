@@ -14,7 +14,8 @@ Adapted from the [Qwen4 collaboration case study](https://github.com/xqzr2000/Qw
 
 **Do not claim the example actions above occurred; they illustrate intended phrasing only.**
 
-- `I` describes Russell's actual personal experience or words he reviews and adopts. AI agents must not fabricate reflections.
+- `I` describes Russell's actual personal experience or words he reviews and adopts. Agents must not fabricate reflections.
+- Introduce the team as **“Russell working with a team of agents”**, or name the agent. Do not write “me and AI”, “Russell and AI” or “AI collaborators”: the agents are teammates with clear responsibilities, not a tool.
 - `We` means meaningful collaboration, **not** equal authorship or that each agent executed the same experiment. Attribute significant contributions.
 - In personal reader-facing prose, keep the narrator consistent. Avoid an unexplained mix of first-person `I` and third-person `Russell`. Evidence logs may name Russell, with dates and operators, for audit clarity.
 - Differentiate **proposal, prediction, estimate, dry-run, CPU test, Colab measurement, H100 measurement, independently checked result**. Do not imply GPU experiments were run just because configuration files exist.

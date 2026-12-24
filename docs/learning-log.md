@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-24 · README rewritten around the ability to see
+
+- **Ran:** nothing on Colab or Modal.
+- **Why:** the recruiter version from earlier today was easy to scan, but it read like a text project and had lost my reason for starting.
+- **Done:** the README now opens on giving SmolLM2 eyes, with an animated example of the goal, and tells how the Mario Ops experiments led here. Claude drafted it from my answers.
+- **Decided:** the team is always "Russell working with a team of agents", never "Russell and AI". The rule is in the [writing convention](WRITING_CONVENTIONS.md).
+- **Next:** Phase 1 data work, unchanged.
+
 ## 2026-12-24 · Phase 0 acceptance and recruiter reading path
 
 - **Decided with Russell:** accept Phase 0A and the Phase 0B **initial feasibility** evidence, explicitly recording the Colab L4 substitution and treating strict wrapper removal as a separate diagnostic, not a change to the original results. A100 validation, larger-sample benchmarking and CDM remain unverified.

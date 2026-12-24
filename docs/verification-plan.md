@@ -256,7 +256,7 @@ The same spending rules as the main build: a hard `max_samples` and timeout on e
 - **A verifier release** with a CPU check that reproduces its real-test numbers, as the CS336 SST-5 release does.
 - **Companion notebook chapter 6,** with Predict cells written before the runs.
 
-Proposed layout, following the main build's ([README](../README.md#repository-layout)):
+Proposed layout, following the main build's ([project background](PROJECT_BACKGROUND.md#repository-layout)):
 
 ```text
 ├── configs/verify_*.yaml       # data mix, methods, grids

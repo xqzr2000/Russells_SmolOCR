@@ -4,7 +4,7 @@
 
 ## Who We Are
 
-We are Russell and a team of AI agents. The agents write most of the code, so this project is not a showcase of my coding. It shows how we put computing power to work that was out of my reach before. I choose the question, the machines and the budget, and I answer for the result.
+We are Russell working with a team of agents. The agents write most of the code, so this project is not a showcase of my coding. It shows how we put computing power to work that was out of my reach before. I choose the question, the machines and the budget, and I answer for the result.
 
 **December 24, 2026.** Russell ran the [Phase 0B external baselines](../results/phase0b/README.md) on a Colab L4. Codex independently verified the scores on CPU. SmolOCR training has yet to begin. Modal spend is USD 0.
 
@@ -37,7 +37,7 @@ The [devcontainer](../.devcontainer/devcontainer.json) describes the whole works
 
 ### Reading the commit history
 
-A GitHub commit may appear under Russell's account even when an AI agent drafted or reviewed the change. GitHub authorship alone does not settle the division of work. Keep meaningful contribution and review records beside the results.
+A GitHub commit may appear under Russell's account even when an agent drafted or reviewed the change. GitHub authorship alone does not settle the division of work. Keep meaningful contribution and review records beside the results.
 
 ## Voice and credit
 
