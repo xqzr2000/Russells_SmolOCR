@@ -22,7 +22,7 @@
 
 ## Phase 0B evidence
 
-- Russell operated Colab with the Gemini-powered Colab agent. The [original exports](../notebooks/README.md#phase-0b-execution-records) retain active download and GPU flags. Read them as evidence. Avoid Run all.
+- Russell operated Colab with the Gemini-powered Colab agent. The [original exports](../notebooks/README.md#original-executed-colab-notebooks) retain active download and GPU flags. Read them as evidence. Avoid Run all.
 - Codex verified both Drive exports (7 + 19 checksums), rebuilt the targets from the separately approved pinned annotation JSON and reproduced every saved score and error. See the [results and CPU replay commands](../results/phase0b/README.md) and [audit](../results/phase0b/audit.json).
 - Both Paddle models converted 17/17 tables. Both Pass A models originally converted 0/17. An opt-in diagnostic recovered 16 Qwen and 14 SmolDocling tables and all 16 tagged SmolDocling formulas. Four table failures remain. Formula scores use cleaned-LaTeX NED. CDM and aligned page scoring remain open.
 - The operator reports the planned A100 was unavailable. Actual hardware was L4, 22.03 GiB. Recorded intervals imply about 2.612 Colab CU including the duplicate run. Final billing is unknown. Modal H100 remains locked at USD 0 spent of USD 350.
@@ -61,4 +61,4 @@ Codex compares the recorded run with the **approved merged plan**, verifies offl
 
 ## Next handoff instructions
 
-Russell has merged [results PR #14](https://github.com/xqzr2000/Russells_SmolOCR/pull/14) and accepted initial Phase 0 feasibility with stated limits. [The recruiter-facing project guide](../README.md), [results index](../results/README.md), and [visual learning guide](../notebooks/README.md) are proposed in a separate documentation PR. Next: prepare **Phase 1A CPU data and licensing implementation** for review. No further downloads, Colab jobs or H100 runs are authorized by these results.
+Russell has merged [results PR #14](https://github.com/xqzr2000/Russells_SmolOCR/pull/14) and accepted initial Phase 0 feasibility with stated limits. [The recruiter-facing project guide](../README.md), [results index](../results/README.md), and [visual learning guide](../notebooks/README.md) merged in [PR #15](https://github.com/xqzr2000/Russells_SmolOCR/pull/15). A follow-up PR rewrites the main README around Russell's motivation and the team of agents; no experiment or gate changes. Next: prepare **Phase 1A CPU data and licensing implementation** for review. No further downloads, Colab jobs or H100 runs are authorized by these results.

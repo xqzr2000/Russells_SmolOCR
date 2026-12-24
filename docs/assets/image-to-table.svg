@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" aria-labelledby="t d">
+<title id="t">The goal: SmolOCR reads a picture of a table and writes it as HTML</title>
+<desc id="d">A picture of a small fruit table is split into patches. The patches pass through a pretrained vision encoder, SigLIP2, then a small adapter that we train, then a pretrained language model, SmolLM2-1.7B, which writes the same table as HTML. This is a drawn example of the goal, not output from a trained model.</desc>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #334155; font-size: 14px; }
+  .h { font-size: 17px; font-weight: 600; fill: #0f172a; }
+  .cap { font-size: 14px; font-weight: 600; fill: #475569; }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; fill: #e2e8f0; white-space: pre; }
+  .cell { font-size: 17px; fill: #1e293b; }
+  .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; }
+  .new { fill: #fff7ed; stroke: #ea580c; }
+  .line { stroke: #94a3b8; stroke-width: 2.5; fill: none; }
+  .grid { stroke: #2563eb; stroke-width: 1.2; opacity: .4; }
+  .dot { opacity: 0; }
+  .grid { animation: grid 12s linear infinite; }
+  .b1 { animation: glow 12s linear infinite; }
+  .b2 { animation: glowNew 12s linear 1.6s infinite; }
+  .b3 { animation: glow 12s linear 3.2s infinite; }
+  .d1 { animation: move 12s linear infinite; }
+  .d2 { animation: move 12s linear 1.6s infinite; }
+  .d3 { animation: move 12s linear 3.2s infinite; }
+  .d4 { animation: move 12s linear 4.8s infinite; }
+  .o { animation: write 12s linear infinite; }
+  .o1 { animation-name: w1; } .o2 { animation-name: w2; } .o3 { animation-name: w3; } .o4 { animation-name: w4; }
+  @keyframes grid { 0%, 4% { opacity: 0; } 12%, 92% { opacity: .4; } 100% { opacity: 0; } }
+  @keyframes move { 0%, 14% { opacity: 0; transform: translateX(0); } 15% { opacity: 1; transform: translateX(0); } 21% { opacity: 1; transform: translateX(26px); } 22%, 100% { opacity: 0; transform: translateX(26px); } }
+  @keyframes glow { 0%, 20% { stroke: #94a3b8; fill: #ffffff; } 23%, 28% { stroke: #2563eb; fill: #dbeafe; } 34%, 100% { stroke: #94a3b8; fill: #ffffff; } }
+  @keyframes glowNew { 0%, 20% { fill: #fff7ed; } 23%, 28% { fill: #fed7aa; } 34%, 100% { fill: #fff7ed; } }
+  @keyframes w1 { 0%, 60% { opacity: 0; } 62%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes w2 { 0%, 65% { opacity: 0; } 67%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes w3 { 0%, 70% { opacity: 0; } 72%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes w4 { 0%, 75% { opacity: 0; } 77%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="960" height="380" rx="14" fill="#f1f5f9"/>
+<text x="24" y="38" class="h">The goal: look at a picture of a table, write the table</text>
+
+<text x="114" y="80" text-anchor="middle" class="cap">Image in</text>
+<rect x="24" y="94" width="180" height="180" rx="4" fill="#fffdf5" stroke="#cbd5e1" stroke-width="1.5"/>
+<g stroke="#475569" stroke-width="1.8" fill="none">
+  <rect x="39" y="124" width="150" height="120"/><path d="M39 164H189M39 204H189M129 164V244"/>
+</g>
+<text x="114" y="150" text-anchor="middle" class="cell" font-weight="700">Fruit (kg)</text>
+<text x="50" y="190" class="cell">Apples</text><text x="159" y="190" text-anchor="middle" class="cell">12</text>
+<text x="50" y="230" class="cell">Pears</text><text x="159" y="230" text-anchor="middle" class="cell">7</text>
+<path class="grid" d="M54 94V274M84 94V274M114 94V274M144 94V274M174 94V274M24 124H204M24 154H204M24 184H204M24 214H204M24 244H204"/>
+<text x="114" y="298" text-anchor="middle">cut into patches</text>
+
+<path class="line" d="M208 184H238M370 184H400M514 184H544M676 184H706"/>
+<g fill="#94a3b8"><path d="M238 178l9 6-9 6zM400 178l9 6-9 6zM544 178l9 6-9 6zM706 178l9 6-9 6z"/></g>
+<g fill="#2563eb"><circle class="dot d1" cx="211" cy="184" r="6"/><circle class="dot d2" cx="373" cy="184" r="6"/></g>
+<g fill="#ea580c"><circle class="dot d3" cx="517" cy="184" r="6"/><circle class="dot d4" cx="679" cy="184" r="6"/></g>
+
+<text x="310" y="80" text-anchor="middle" class="cap">The eyes</text>
+<rect class="box b1" x="250" y="114" width="120" height="140" rx="10"/>
+<path d="M285 145q25-23 50 0q-25 23-50 0z" fill="none" stroke="#2563eb" stroke-width="2.5"/><circle cx="310" cy="145" r="6" fill="#2563eb"/>
+<text x="310" y="188" text-anchor="middle" class="h">SigLIP2</text>
+<text x="310" y="210" text-anchor="middle">vision encoder</text>
+<text x="310" y="238" text-anchor="middle">pretrained</text>
+
+<text x="463" y="80" text-anchor="middle" class="cap">The bridge</text>
+<rect class="box new b2" x="412" y="114" width="102" height="140" rx="10"/>
+<path d="M438 154q25-28 50 0M432 154H494M450 154v-10M463 154v-14M476 154v-10" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+<text x="463" y="188" text-anchor="middle" class="h">Adapter</text>
+<text x="463" y="210" text-anchor="middle">small MLP</text>
+<text x="463" y="238" text-anchor="middle" font-weight="700" style="fill:#c2410c">we train it</text>
+
+<text x="616" y="80" text-anchor="middle" class="cap">The writer</text>
+<rect class="box b3" x="556" y="114" width="120" height="140" rx="10"/>
+<path d="M592 137H640M592 146H640M592 155H622" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="616" y="188" text-anchor="middle" class="h">SmolLM2</text>
+<text x="616" y="210" text-anchor="middle">1.7B LLM</text>
+<text x="616" y="238" text-anchor="middle">pretrained</text>
+
+<text x="827" y="80" text-anchor="middle" class="cap">HTML out</text>
+<rect x="718" y="94" width="218" height="180" rx="8" fill="#0f172a"/>
+<g class="o o1"><text x="732" y="120" class="code">&lt;table&gt;</text><text x="732" y="140" class="code">&lt;tr&gt;&lt;th colspan="2"&gt;</text></g>
+<g class="o o2"><text x="748" y="160" class="code">Fruit (kg)&lt;/th&gt;&lt;/tr&gt;</text><text x="732" y="180" class="code">&lt;tr&gt;&lt;td&gt;Apples&lt;/td&gt;</text></g>
+<g class="o o3"><text x="748" y="200" class="code">&lt;td&gt;12&lt;/td&gt;&lt;/tr&gt;</text><text x="732" y="220" class="code">&lt;tr&gt;&lt;td&gt;Pears&lt;/td&gt;</text></g>
+<g class="o o4"><text x="748" y="240" class="code">&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;</text><text x="732" y="260" class="code">&lt;/table&gt;</text></g>
+<text x="827" y="298" text-anchor="middle">same words, same structure</text>
+
+<path d="M24 322H936" stroke="#cbd5e1"/>
+<text x="24" y="350">A drawn example of what we are building towards. SmolOCR is not trained yet, so this is not model output.</text>
+</svg>
