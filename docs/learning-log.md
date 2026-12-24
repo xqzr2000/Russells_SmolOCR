@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-24 · Phase 1A CPU data plan and long-lived staging decision
+
+- **Decided:** Phase 1A CPU data engineering is next; no separate educational-review milestone. We will improve the results and notebook explanations collaboratively during real milestones. The current recruiter-facing `README.md` tells Russell's story and should be preserved; only progress claims may be updated without an explicit request.
+- **Resource policy:** CPU fixtures/code first; Colab A100-40GB is preferred for later approved training pilots, but L4 is a realistic allocation. L4 is not automatically equivalent to A100; a narrower, separately authorized probe may be possible.
+- **Storage policy:** after rights and explicit approval, prepare reusable, versioned and hashed dataset shards on Colab CPU/local disk, then **cache approved bundled shards on Google Drive** to avoid repeating work during H100 rental. Train from staged local/approved Modal-accessible storage, not from a live mounted Drive folder.
+- **This PR:** plan/handoff/license ledger and standing-rule updates only. No code, dataset download, Drive folder/upload, Colab job or Modal spend.
+- **Next owner:** Codex implements CPU `src/smolocr/data/` and tests in a separate PR following [the current full handoff](../agent-handoff/HANDOFF.md) and [Phase 1A contract](PHASE_1A_DATA_ENGINEERING.md). Russell reviews before Phase 1B execution.
+
 ## 2026-12-24 · README rewritten around the ability to see
 
 - **Ran:** nothing on Colab or Modal.

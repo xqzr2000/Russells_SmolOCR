@@ -1,6 +1,6 @@
 # Working in Russells_SmolOCR
 
-Start with [the current handoff](agent-handoff/HANDOFF.md), [how we collaborate](agent-handoff/README.md), and [the approved Phase 0–2 preparation plan](docs/PHASE_0_2_PREPARATION_PLAN.md). Check live `main`, the working branch, and open PRs before using a handoff's recorded SHA. Do not overwrite uncommitted work.
+Start with [the current handoff](agent-handoff/HANDOFF.md) (complete next-agent assignment), [how we collaborate](agent-handoff/README.md), [Phase 1A implementation contract](docs/PHASE_1A_DATA_ENGINEERING.md), and [the approved Phase 0–2 preparation plan](docs/PHASE_0_2_PREPARATION_PLAN.md). Check live `main`, the working branch, and open PRs before using a handoff's recorded SHA. Do not overwrite uncommitted work.
 
 ## Authority and roles
 
@@ -16,7 +16,7 @@ All changes go through PRs; **never push directly to `main` or merge without Rus
 1. The current `main` commit and merged, milestone-specific plans govern experiments.
 2. This file holds standing rules; [`agent-handoff/HANDOFF.md`](agent-handoff/HANDOFF.md) is the **single mutable status/handoff**. Update it in the same PR when milestones change.
 3. [`docs/learning-log.md`](docs/learning-log.md) is the dated learning record; [`docs/training-cost.md`](docs/training-cost.md) holds the budget, estimates and actuals; [`docs/handoff.md`](docs/handoff.md) is the **original historical handoff** and must not be silently rewritten.
-4. See [writing/authorship convention](docs/WRITING_CONVENTIONS.md). Use `we` for real collaboration, `I` only for Russell's own adopted experience; identify agent-specific contributions and experimental operators.
+4. Preserve Russell's updated main README's personal narrative and its contrast between accessible open weights and scarce training compute; only update verified project progress unless Russell explicitly requests rewriting. The results and notebook learning guide are collaborative, continuously reviewed as work progresses. See [writing/authorship convention](docs/WRITING_CONVENTIONS.md). Use `we` for real collaboration, `I` only for Russell's own adopted experience; identify agent-specific contributions and experimental operators.
 
 ## Plan → execute → independent review → merge
 
@@ -29,9 +29,9 @@ All changes go through PRs; **never push directly to `main` or merge without Rus
 ## Compute, storage and safety
 
 - **H100 is locked.** No Modal H100 allocation or full-training launch in Phases 0–2. A **separately approved** 15–20 minute H100 pricing/throughput probe is considered only after Phase 0 baseline, Phase 1 data, and Phase 2 Colab smoke evidence have been reviewed and accepted. Full Stage 2 requires a further budget decision.
-- **CPU first; Colab A100-40GB only with Russell's approval**, then A100-80GB only if recorded memory/headroom establishes a need. Both A100 variants consume Colab resources. A100 timing cannot establish H100 dollars per million samples.
+- **CPU first** for Phase 1A/1B. **A100-40GB is preferred for approved Phase 2 training pilots**, but Colab allocation can be **L4 instead**. Record actual GPU and memory; on L4 proceed only with a smaller separately approved, memory-safe pilot (or remain CPU-only). Never silently substitute L4 measurements for A100/H100 or change batch/model/evaluation scope. A100-80GB requires memory evidence and separate approval. A100 timing cannot establish H100 dollars per million samples.
 - GPU/download cells must be explicitly gated; on CPU/prep copies they default to `False`. GPU notebooks must end with a guarded `CONFIRM_UNASSIGN = False` cell that can call `runtime.unassign()` when Russell opts in. Stop/unassign and report status; do not assume release succeeded.
-- In Colab, store weights and downloaded dataset shards **only on ephemeral `/content`**, not Drive. Store only small, timestamped logs, JSON/JSONL, manifest/hashes, metrics and example crops in `MyDrive/smolocr_runs/`. Never commit secrets, private tokens, proprietary/uncleared data or unlicensed crop images.
+- **Storage policy for Phase 1 onward:** preprocess **on CPU and local ephemeral disk** (`/content` in Colab); Google Drive is an **optional durable cache of explicitly approved, license-cleared, versioned prepared-data shards** under a proposed `MyDrive/smolocr_data/phase1/` path. Keep small hashed logs in `MyDrive/smolocr_runs/`. Drive is **not** the training hot path: copy bundles to local disk and verify checksums before use. No bulk Drive uploads, new dataset downloads, or source changes without Russell's separate approval. Do not treat a future Modal H100 as having direct Drive access; stage to a separately approved training-accessible store and measure transfer costs. No unlicensed or unclear-rights images/targets, private tokens or secrets in Git/Drive.
 - Do not invoke the currently H100-decorated `modal_apps/*.py` for a Colab or CPU smoke test. Extract reusable `src/smolocr/` implementations and keep Modal entrypoints thin, once the appropriate implementation PR merges.
 - A trained checkpoint, an inference baseline, a CPU assertion and a cost estimate are four different kinds of evidence. Label them correctly.
 
