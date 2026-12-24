@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-24 · Phase 0A CPU evaluation harness
+
+- Russell approved the v1.5 annotation JSON alone. Codex built the [CPU evaluator](PHASE_0A_EVALUATION.md) and [50-crop manifest](../results/phase0a-50.json) from the merged [PR #11](https://github.com/xqzr2000/Russells_SmolOCR/pull/11) base. No GPU use or Modal spend.
+- The dataset's default revision has advanced. On the pinned release, `text_english` differs from the card's `text_en`. Two English table references failed parsing before selection. Codex fixed 17 text, 17 table and 16 formula IDs across 48 pages, using seed 0.
+- Bare OTSL yielded no tables through Docling's document loader. Wrapped, validated OTSL worked. A changed letter reduces TEDS while TEDS-S stays perfect when the rows and spans match.
+- Codex ran `uv sync --group dev`, `uv run pytest` (58 passed, one optional Torch module skipped), and `uv run ruff check .` (passed). The release self-check passed 50 reference replays and 17 single-cell perturbations. Model quality remains unknown.
+- Russell reviews the implementation. Phase 0B needs separate download and A100 approval, real page verification and raw predictions. The [current handoff](../agent-handoff/HANDOFF.md) records the open gates.
+
 ## 2026-12-21 · Learning goal: how a VLM reads an image
 
 - **Ran:** nothing on Modal.

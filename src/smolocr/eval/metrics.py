@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
+
 
 def edit_distance(a: str, b: str) -> int:
     """Levenshtein distance, O(len(a) * len(b)) time, O(len(b)) memory."""
@@ -23,5 +25,42 @@ def normalized_edit_distance(pred: str, gt: str) -> float:
 
 
 def teds(pred_html: str, gt_html: str, structure_only: bool = False) -> float:
-    """TEDS (tree-edit-distance similarity) on HTML tables. Phase 0: wrap the reference code."""
-    raise NotImplementedError("Phase 0: TEDS / TEDS-S")
+    """Ordered tree similarity on canonical tables. Invalid input raises ValueError.
+
+    Unit insert/delete and tag/span changes. Otherwise cell rename costs normalized
+    edit distance (zero for TEDS-S). Normalize by the larger descendant count.
+    """
+    # Keep plain edit distance available without installing the evaluation extra.
+    from apted import APTED, Config
+    from apted.helpers import Tree
+    from lxml import etree
+
+    from smolocr.eval.tables import parse_table
+
+    # APTED tests node truthiness. Wrap lxml elements since leaves can test false.
+    def tree(node):
+        return Tree(node, *(tree(child) for child in node))
+
+    cell_distance = lru_cache(maxsize=32768)(normalized_edit_distance)
+
+    class TableCosts(Config):
+        valuecls = float
+
+        def rename(self, left, right):
+            left, right = left.name, right.name
+            if left.tag != right.tag or left.attrib != right.attrib:
+                return 1.0
+            if structure_only or left.text == right.text:
+                return 0.0
+            return cell_distance(left.text, right.text)
+
+    pred, gt = parse_table(pred_html), parse_table(gt_html)
+    if structure_only:
+        for table in (pred, gt):
+            for cell in table.iter("td"):
+                cell.text = ""
+    if etree.tostring(pred) == etree.tostring(gt):
+        return 1.0
+    size = max(sum(1 for _ in table.iterdescendants()) for table in (pred, gt))
+    cost = APTED(tree(pred), tree(gt), TableCosts()).compute_edit_distance()
+    return max(0.0, 1 - cost / size)

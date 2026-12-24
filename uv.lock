@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
@@ -3286,6 +3286,7 @@ eval = [
     { name = "apted" },
     { name = "docling-core" },
     { name = "lxml" },
+    { name = "pillow" },
 ]
 train = [
     { name = "datasets" },
@@ -3299,17 +3300,19 @@ train = [
 dev = [
     { name = "pytest" },
     { name = "ruff" },
+    { name = "smolocr", extra = ["eval"] },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "apted", marker = "extra == 'eval'", specifier = ">=1.0" },
     { name = "datasets", marker = "extra == 'train'", specifier = ">=3.0" },
-    { name = "docling-core", marker = "extra == 'eval'", specifier = ">=2.0" },
+    { name = "docling-core", marker = "extra == 'eval'", specifier = ">=2.109,<3" },
     { name = "imagehash", marker = "extra == 'data'", specifier = ">=4.3" },
     { name = "lxml", marker = "extra == 'eval'", specifier = ">=5.0" },
     { name = "modal", specifier = ">=1.0" },
     { name = "pillow", marker = "extra == 'data'", specifier = ">=10.0" },
+    { name = "pillow", marker = "extra == 'eval'", specifier = ">=10.0" },
     { name = "pillow", marker = "extra == 'train'", specifier = ">=10.0" },
     { name = "pyarrow", marker = "extra == 'data'", specifier = ">=17.0" },
     { name = "pyarrow", marker = "extra == 'train'", specifier = ">=17.0" },
@@ -3324,6 +3327,7 @@ provides-extras = ["train", "eval", "data"]
 dev = [
     { name = "pytest", specifier = ">=8.0" },
     { name = "ruff", specifier = ">=0.6" },
+    { name = "smolocr", extras = ["eval"] },
 ]
 
 [[package]]
