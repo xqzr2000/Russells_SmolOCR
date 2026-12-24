@@ -51,6 +51,8 @@ packages = ["src/smolocr"]
 testpaths = ["tests"]
 
 [tool.ruff]
+# Executed Colab evidence is preserved byte-for-byte and checked by SHA-256.
+extend-exclude = ["notebooks/phase0b/*.ipynb"]
 line-length = 100
 target-version = "py311"
 

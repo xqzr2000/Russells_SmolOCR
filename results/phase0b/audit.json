@@ -1,0 +1,915 @@
+{
+  "inference_commit": "2259a75653cf73296e7581aac14e358dea38dcb9",
+  "diagnostic_version": "unwrap_v1",
+  "runs": {
+    "paddleocr_vl": {
+      "model_revision": "967022274027de13da6925a6ea615ac60c298aa8",
+      "prompts": {
+        "text_block": "OCR:",
+        "table": "Table Recognition:",
+        "formula": "Formula Recognition:"
+      },
+      "decoding": {
+        "do_sample": false,
+        "max_new_tokens": 2048,
+        "dtype": "bfloat16"
+      },
+      "timing_and_memory": {
+        "load_seconds": 5.28,
+        "infer_seconds": 811.43,
+        "elapsed_seconds": 816.71,
+        "peak_vram_allocated_gib": 2.56,
+        "peak_vram_reserved_gib": 21.16
+      }
+    },
+    "paddleocr_vl_1_6": {
+      "model_revision": "806a2faf97cd343d5b5072a34f38bcb8dc3fe2be",
+      "prompts": {
+        "text_block": "OCR:",
+        "table": "Table Recognition:",
+        "formula": "Formula Recognition:"
+      },
+      "decoding": {
+        "do_sample": false,
+        "max_new_tokens": 2048,
+        "dtype": "bfloat16"
+      },
+      "timing_and_memory": {
+        "load_seconds": 18.75,
+        "infer_seconds": 661.59,
+        "elapsed_seconds": 680.34,
+        "peak_vram_allocated_gib": 2.25,
+        "peak_vram_reserved_gib": 21.54
+      }
+    },
+    "qwen3_5_0_8b": {
+      "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "prompts": {
+        "text_block": "Transcribe all visible text in this image accurately. Output only the plain text.",
+        "table": "Transcribe this table as a single valid HTML <table>...</table> with no extra prose.",
+        "formula": "Transcribe this mathematical equation as LaTeX. Output only the LaTeX expression."
+      },
+      "decoding": {
+        "do_sample": false,
+        "max_new_tokens": 2048,
+        "dtype": "bfloat16"
+      },
+      "timing_and_memory": {
+        "load_seconds": 18.19,
+        "infer_seconds": 558.14,
+        "elapsed_seconds": 576.32,
+        "peak_vram_allocated_gib": 2.02,
+        "peak_vram_reserved_gib": 2.27
+      }
+    },
+    "smoldocling_256m_crop": {
+      "model_revision": "015d2764e7052ac745834ae1e303a9aad99ee1f0",
+      "prompts": {
+        "text_block": "OCR the text in this image.",
+        "table": "Convert table to OTSL.",
+        "formula": "Convert formula to LaTeX."
+      },
+      "decoding": {
+        "do_sample": false,
+        "max_new_tokens": 2048,
+        "dtype": "bfloat16"
+      },
+      "timing_and_memory": {
+        "load_seconds": 15.26,
+        "infer_seconds": 429.48,
+        "elapsed_seconds": 444.75,
+        "peak_vram_allocated_gib": 2.13,
+        "peak_vram_reserved_gib": 2.22
+      }
+    }
+  },
+  "manifest_sha256": "d56752e4f1c47742ae9994d8daf4250da9f7d2a070a95143bfe89092eda708ad",
+  "original": {
+    "paddleocr_vl": {
+      "model_key": "paddleocr_vl",
+      "model_id": "PaddlePaddle/PaddleOCR-VL",
+      "model_revision": "967022274027",
+      "transformers_version": "4.57.6",
+      "input_mode": "crop",
+      "text_valid": 17,
+      "text_failed": 0,
+      "text_ned_lower_better": 0.03758170688757473,
+      "table_valid": 17,
+      "table_failed": 0,
+      "table_conversion_rate": 1.0,
+      "table_teds_higher_better": 0.7873271754240255,
+      "table_teds_s_higher_better": 0.9081168831168832,
+      "formula_valid": 16,
+      "formula_failed": 0,
+      "formula_latex_ned_fallback": 0.37165068411675684,
+      "elapsed_seconds": 816.71,
+      "peak_vram_alloc_gib": 2.56,
+      "estimated_cu": 0.6193
+    },
+    "paddleocr_vl_1_6": {
+      "model_key": "paddleocr_vl_1_6",
+      "model_id": "PaddlePaddle/PaddleOCR-VL-1.6",
+      "model_revision": "806a2faf97cd",
+      "transformers_version": "4.57.6",
+      "input_mode": "crop",
+      "text_valid": 17,
+      "text_failed": 0,
+      "text_ned_lower_better": 0.04012367908517344,
+      "table_valid": 17,
+      "table_failed": 0,
+      "table_conversion_rate": 1.0,
+      "table_teds_higher_better": 0.9438445871479523,
+      "table_teds_s_higher_better": 0.9978227654698244,
+      "formula_valid": 16,
+      "formula_failed": 0,
+      "formula_latex_ned_fallback": 0.29045409081062573,
+      "elapsed_seconds": 680.34,
+      "peak_vram_alloc_gib": 2.25,
+      "estimated_cu": 0.5159
+    },
+    "qwen3_5_0_8b": {
+      "model_key": "qwen3_5_0_8b",
+      "model_id": "Qwen/Qwen3.5-0.8B",
+      "model_revision": "2fc06364715b",
+      "transformers_version": "5.24.1",
+      "input_mode": "crop",
+      "text_valid": 17,
+      "text_failed": 0,
+      "text_ned_lower_better": 0.05512240676063698,
+      "table_valid": 0,
+      "table_failed": 17,
+      "table_conversion_rate": 0.0,
+      "table_teds_higher_better": null,
+      "table_teds_s_higher_better": null,
+      "formula_valid": 16,
+      "formula_failed": 0,
+      "formula_latex_ned_fallback": 0.4407525381059992,
+      "elapsed_seconds": 576.32,
+      "peak_vram_alloc_gib": 2.02,
+      "estimated_cu": null
+    },
+    "smoldocling_256m_crop": {
+      "model_key": "smoldocling_256m_crop",
+      "model_id": "docling-project/SmolDocling-256M-preview",
+      "model_revision": "015d2764e705",
+      "transformers_version": "5.24.1",
+      "input_mode": "crop",
+      "text_valid": 17,
+      "text_failed": 0,
+      "text_ned_lower_better": 0.4916462113321363,
+      "table_valid": 0,
+      "table_failed": 17,
+      "table_conversion_rate": 0.0,
+      "table_teds_higher_better": null,
+      "table_teds_s_higher_better": null,
+      "formula_valid": 0,
+      "formula_failed": 16,
+      "formula_latex_ned_fallback": null,
+      "elapsed_seconds": 444.75,
+      "peak_vram_alloc_gib": 2.13,
+      "estimated_cu": null
+    }
+  },
+  "diagnostic": {
+    "qwen3_5_0_8b": {
+      "table": {
+        "total": 17,
+        "valid": 16,
+        "failed": 1,
+        "mean": {
+          "teds": 0.7684878951431487,
+          "teds_s": 0.8731896527250229
+        },
+        "converted": 16,
+        "conversion_rate": 0.9411764705882353
+      }
+    },
+    "smoldocling_256m_crop": {
+      "table": {
+        "total": 17,
+        "valid": 14,
+        "failed": 3,
+        "mean": {
+          "teds": 0.728823266629999,
+          "teds_s": 0.8153739778739778
+        },
+        "converted": 14,
+        "conversion_rate": 0.8235294117647058
+      },
+      "formula": {
+        "total": 16,
+        "valid": 16,
+        "failed": 0,
+        "mean": {
+          "latex_normalized_edit_distance": 0.41955592262370933
+        }
+      }
+    }
+  },
+  "pass_a_details": [
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 18,
+      "id": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#34",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.3873867020769002,
+        "teds_s": 0.75
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 19,
+      "id": "color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_076.png#4",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.8,
+        "teds_s": 0.8
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 20,
+      "id": "docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg#8",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.8459770114942529,
+        "teds_s": 0.8620689655172413
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 21,
+      "id": "magazine_TheEconomist.2024.02.24_page_076.png#6",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.9861111111111112,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 22,
+      "id": "docstructbench_llm-raw-scihub-o.O-bf03175144.pdf_4.jpg#11",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.6377968877968878,
+        "teds_s": 0.9864864864864865
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 23,
+      "id": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png#1",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.9131210604375232,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 24,
+      "id": "scihub_iccwamtip51612.2020.9317329.pdf_4.jpg#4",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 1.0,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 25,
+      "id": "jiaocaineedrop_jiaocai_needrop_en_397.jpg#0",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.17500000000000004,
+        "teds_s": 0.17500000000000004
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 26,
+      "id": "notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg#2",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.8767078681552366,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 27,
+      "id": "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg#8",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 1.0,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 28,
+      "id": "docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg#13",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.4228933747412007,
+        "teds_s": 0.7
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 29,
+      "id": "newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png#31",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.96,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 30,
+      "id": "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg#17",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.6166443850267379,
+        "teds_s": 0.6974789915966386
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 31,
+      "id": "jiaocaineedrop_chap02.pdf_16.jpg#23",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 1.0,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 32,
+      "id": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#493",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.681996204278813,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 33,
+      "id": "jiaocaineedrop_jiaocai_needrop_en_854.jpg#2",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.9921717171717171,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "qwen3_5_0_8b",
+      "line": 34,
+      "id": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#482",
+      "task": "table",
+      "original_error": "Unsupported table format",
+      "wrapper_removed": true,
+      "diagnostic_error": "Text outside table cells",
+      "diagnostic_scores": null
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 18,
+      "id": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#34",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.9675685425685425,
+        "teds_s": 0.9761904761904762
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 19,
+      "id": "color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_076.png#4",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.25,
+        "teds_s": 0.4
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 20,
+      "id": "docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg#8",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.7640873015873015,
+        "teds_s": 0.8071428571428572
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 21,
+      "id": "magazine_TheEconomist.2024.02.24_page_076.png#6",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.5205128205128206,
+        "teds_s": 0.8
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 22,
+      "id": "docstructbench_llm-raw-scihub-o.O-bf03175144.pdf_4.jpg#11",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": "Ragged OTSL rows",
+      "diagnostic_scores": null
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 23,
+      "id": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png#1",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": false,
+      "diagnostic_error": "Expected one isolated <otsl> DocTags table",
+      "diagnostic_scores": null
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 24,
+      "id": "scihub_iccwamtip51612.2020.9317329.pdf_4.jpg#4",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 1.0,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 25,
+      "id": "jiaocaineedrop_jiaocai_needrop_en_397.jpg#0",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.32499999999999996,
+        "teds_s": 0.32499999999999996
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 26,
+      "id": "notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg#2",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.8643939393939394,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 27,
+      "id": "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg#8",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.9466666666666667,
+        "teds_s": 0.962962962962963
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 28,
+      "id": "docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg#13",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.47437865791903056,
+        "teds_s": 0.6666666666666667
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 29,
+      "id": "newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png#31",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.96,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 30,
+      "id": "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg#17",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.864174414600551,
+        "teds_s": 0.9772727272727273
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 31,
+      "id": "jiaocaineedrop_chap02.pdf_16.jpg#23",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": "Unsupported markup or invalid content after <fcel>",
+      "diagnostic_scores": null
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 32,
+      "id": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#493",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.32685532624557023,
+        "teds_s": 0.5
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 33,
+      "id": "jiaocaineedrop_jiaocai_needrop_en_854.jpg#2",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.9921717171717171,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 34,
+      "id": "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#482",
+      "task": "table",
+      "original_error": "Expected one isolated <otsl> DocTags table",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "teds": 0.9477163461538461,
+        "teds_s": 1.0
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 35,
+      "id": "jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.jpg#8",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.6136363636363636
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 36,
+      "id": "exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006.png#23",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.04065040650406504
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 37,
+      "id": "jiaocaineedrop_chem-203343.pdf_121.jpg#9",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.7586206896551724
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 38,
+      "id": "book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png#6",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.07894736842105263
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 39,
+      "id": "exam_paper_en-file-putnam-archive_2000_Solutions_2000s_page_003.png#4",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.13725490196078433
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 40,
+      "id": "exam_paper_en-file-putnam-archive_1999_Solutions_1999s_page_001.png#16",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.6272401433691757
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 41,
+      "id": "PPT_ch7_page_020.png#15",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.875
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 42,
+      "id": "book_en_国外数学教材-An Excursion through Elementary Mathematics（初等数学漫游）-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0242.png#6",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.4345146379044684
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 43,
+      "id": "exam_paper_en-file-putnam-archive_2004_Solutions_2004s_page_004.png#2",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.035398230088495575
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 44,
+      "id": "book_en_6.Complex.Analysis.-.Elias.M..Stein_page_205.png#15",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.381294964028777
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 45,
+      "id": "exam_paper_en-file-putnam-archive_1991_Problems_1991_page_001.png#23",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.3880597014925373
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 46,
+      "id": "book_zh_CNASGL0072018_extracted_page_48.png#11",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.4013605442176871
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 47,
+      "id": "yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.jpg#3",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.36363636363636365
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 48,
+      "id": "exam_paper_en-file-putnam-archive_1996_Solutions_1996s_page_002.png#15",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.44144144144144143
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 49,
+      "id": "exam_paper_en-file-putnam-archive_2009_Solutions_2009s_page_001.png#10",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.5229357798165137
+      }
+    },
+    {
+      "model": "smoldocling_256m_crop",
+      "line": 50,
+      "id": "exam_paper_en-file-putnam-archive_2014_Problems_2014_page_001.png#3",
+      "task": "formula",
+      "original_error": "Unsupported tagged output for formula",
+      "wrapper_removed": true,
+      "diagnostic_error": null,
+      "diagnostic_scores": {
+        "latex_normalized_edit_distance": 0.6129032258064516
+      }
+    }
+  ],
+  "common_tables_diagnostic": {
+    "count": 13,
+    "ids": [
+      "color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_076.png#4",
+      "docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg#13",
+      "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg#8",
+      "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg#17",
+      "docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg#8",
+      "jiaocaineedrop_jiaocai_needrop_en_397.jpg#0",
+      "jiaocaineedrop_jiaocai_needrop_en_854.jpg#2",
+      "magazine_TheEconomist.2024.02.24_page_076.png#6",
+      "newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png#31",
+      "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#34",
+      "newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#493",
+      "notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg#2",
+      "scihub_iccwamtip51612.2020.9317329.pdf_4.jpg#4"
+    ],
+    "means": {
+      "paddleocr_vl": {
+        "teds": 0.7761105855109692,
+        "teds_s": 0.8798451548451549
+      },
+      "paddleocr_vl_1_6": {
+        "teds": 0.9537053058517093,
+        "teds_s": 0.9971528471528471
+      },
+      "qwen3_5_0_8b": {
+        "teds": 0.7496067980043054,
+        "teds_s": 0.8449652274702986
+      },
+      "smoldocling_256m_crop": {
+        "teds": 0.7119853374358569,
+        "teds_s": 0.8011719761719761
+      }
+    }
+  },
+  "separate_page_probe": [
+    {
+      "id": "PPT_BaharMartonosi_page_007.png#6",
+      "crop_type": "text_block",
+      "tables": 0,
+      "formulas": 0
+    },
+    {
+      "id": "PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png#1",
+      "crop_type": "table",
+      "tables": 1,
+      "formulas": 0,
+      "isolated_region_converts": true,
+      "box_assuming_500": [
+        48.0,
+        99.0,
+        1936.0,
+        1383.0
+      ],
+      "manifest_box": [
+        34,
+        87,
+        1946,
+        1394
+      ],
+      "iou_assuming_500": 0.9700710368693837
+    },
+    {
+      "id": "PPT_ch7_page_020.png#15",
+      "crop_type": "formula",
+      "tables": 0,
+      "formulas": 0
+    },
+    {
+      "id": "book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png#6",
+      "crop_type": "formula",
+      "tables": 0,
+      "formulas": 1
+    },
+    {
+      "id": "book_en_6.Complex.Analysis.-.Elias.M..Stein_page_205.png#15",
+      "crop_type": "formula",
+      "tables": 0,
+      "formulas": 7
+    }
+  ]
+}

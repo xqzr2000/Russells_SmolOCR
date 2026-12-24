@@ -6,15 +6,15 @@
 
 We are Russell and a team of AI agents. The agents write most of the code, so this project is not a showcase of my coding. It shows how we put computing power to work that was out of my reach before. I choose the question, the machines and the budget, and I answer for the result.
 
-**In this project:** nothing trained yet. The CPU evaluation harness is built. No GPU has been used and nothing has been spent on Modal (December 24, 2026).
+**December 24, 2026.** Russell ran the [Phase 0B external baselines](../results/phase0b/README.md) on a Colab L4. Codex independently verified the scores on CPU. SmolOCR training has yet to begin. Modal spend is USD 0.
 
 | Contributor | Responsibility in this project | Boundary |
 | --- | --- | --- |
 | **Russell** | Human learner, project owner and final decision-maker. Defines the questions, approves changes and GPU spending, operates Colab, reviews the evidence and merges PRs | Does not claim to write every line of agent-produced code or prose |
 | **ChatGPT** | Milestone planner, reviewer, educator and documentation drafter | Does not run Colab/Modal experiments or substitute plans for measured results |
-| **Codex** | Built the Phase 0A CPU evaluator, its tests and the 50-crop manifest ([PR #12](https://github.com/xqzr2000/Russells_SmolOCR/pull/12)). Planned: further Python implementation, unit tests, independent evidence review and code/results PRs | Does not treat an offline test as a GPU reproduction |
+| **Codex** | Built the Phase 0A CPU evaluator, its tests and the 50-crop manifest ([PR #12](https://github.com/xqzr2000/Russells_SmolOCR/pull/12)). Replayed all four Phase 0B reports and tested strict wrapper removal | Does not treat an offline test as a GPU reproduction |
 | **Claude** | Set up the repository from December 5: the first README, plan documents, Python skeleton, configs, Modal app stubs and companion notebook. Later added the OCR survey, the verification plan and the notes on how a VLM reads an image | Has not run or reviewed any experiment here. No role is assigned for Phases 0–2 |
-| **Colab agent (powered by Gemini)** | Supplied the handoff behind the Phase 0–2 plan. Planned: Colab notebook construction, execution assistance and debugging with Russell | Does not independently sign off on its own run's evidence |
+| **Colab agent (powered by Gemini)** | Supplied the handoff behind the Phase 0–2 plan. Prepared the Phase 0B notebooks and assisted Russell with troubleshooting | Does not independently sign off on its own run's evidence |
 
 Work marked "planned" is a role assignment, **not a claim that it has already happened**. The Phase 0–2 collaboration plan was discussed with Russell and drafted by ChatGPT. A later record should name who actually performed each milestone.
 
@@ -30,7 +30,7 @@ Work marked "planned" is a role assignment, **not a claim that it has already ha
 | Platform | What we use it for | So far |
 | --- | --- | --- |
 | **GitHub Codespaces** | The control room: code, tests and cloud commands, with no GPU | Devcontainer set up |
-| **Google Colab** | Baselines and small pilots on one A100, each with Russell's approval | Nothing run yet |
+| **Google Colab** | Baselines and small pilots with Russell's approval | CPU crop check and two L4 passes. A100 validation remains open |
 | **Modal** | The full training on H100s, up to USD 350 | Locked. Nothing run, USD 0 spent |
 
 The [devcontainer](../.devcontainer/devcontainer.json) describes the whole workspace in one file, so every new Codespace starts with the same setup on any computer with a browser. We write and test there without a GPU, and rent one only when the code is ready. Keys live in Codespaces secrets, not in the repo.

@@ -4,6 +4,13 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-24 · Phase 0B external baselines
+
+- Russell ran the Colab agent’s CPU and L4 notebooks. Codex verified all 26 artifact checksums and replayed the [four reports](../results/phase0b/README.md) on CPU.
+- A conversion failure tells us where scoring stopped. Qwen returned fenced HTML. SmolDocling appended a turn marker after its OTSL region. Removing complete wrappers let the same evaluator score 30 of 34 tables. One incomplete region, ragged rows, an empty full cell and text outside cells still failed.
+- Conversion alone says little about content. On one table, both models converted and scored below 0.33 TEDS. Record coverage and score together. Keep the five full-page attempts separate until regions can be matched.
+- PaddleOCR-VL-1.6 had the highest table similarity on this small set. Formula scores use cleaned-LaTeX edit distance. The L4 measurements leave A100 performance open. Modal spend remains USD 0.
+
 ## 2026-12-24 · Phase 0A CPU evaluation harness
 
 - Russell approved the v1.5 annotation JSON alone. Codex built the [CPU evaluator](PHASE_0A_EVALUATION.md) and [50-crop manifest](../results/phase0a-50.json) from the merged [PR #11](https://github.com/xqzr2000/Russells_SmolOCR/pull/11) base. No GPU use or Modal spend.

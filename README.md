@@ -2,9 +2,9 @@
 
 **An open, budget-limited recipe for a document OCR vision-language model:** SigLIP2 vision encoder + SmolLM2-1.7B, trained on Modal H100s for at most USD 350, and measured against PaddleOCR-VL on the same document crops.
 
-> Status: **Phase 0, setup.** No model has been trained yet. Every number below is a plan or an estimate until the Phase 2 smoke test measures real throughput.
+> **Phase 0B under review.** Russell ran four external baselines on 50 crops using a Colab L4. Codex reproduced all 200 scores and errors on CPU. [See the results and conversion failures](results/phase0b/README.md). SmolOCR training has yet to begin. Modal spend remains USD 0 of USD 350.
 
-**Current collaboration and pre-H100 plan:** [Who We Are and agent workflow](agent-handoff/README.md) · [current handoff](agent-handoff/HANDOFF.md) · [Phase 0–2 preparation and acceptance gates](docs/PHASE_0_2_PREPARATION_PLAN.md) · [companion notebook learning path](notebooks/README.md). We are doing CPU engineering and separately approved Colab A100 validation before considering any H100 spend. **The USD 350 Modal budget is still a planning envelope, not spending authorization.**
+**Current collaboration and pre-H100 plan:** [Who We Are and agent workflow](agent-handoff/README.md) · [current handoff](agent-handoff/HANDOFF.md) · [Phase 0–2 preparation and acceptance gates](docs/PHASE_0_2_PREPARATION_PLAN.md) · [companion notebook learning path](notebooks/README.md). **The USD 350 Modal budget is still a planning envelope, not spending authorization.**
 
 ## The question
 
