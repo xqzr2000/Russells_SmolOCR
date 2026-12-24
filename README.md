@@ -4,6 +4,8 @@
 
 > Status: **Phase 0, setup.** No model has been trained yet. Every number below is a plan or an estimate until the Phase 2 smoke test measures real throughput.
 
+**Current collaboration and pre-H100 plan:** [Who We Are and agent workflow](agent-handoff/README.md) · [current handoff](agent-handoff/HANDOFF.md) · [Phase 0–2 preparation and acceptance gates](docs/PHASE_0_2_PREPARATION_PLAN.md) · [companion notebook learning path](notebooks/README.md). We are doing CPU engineering and separately approved Colab A100 validation before considering any H100 spend. **The USD 350 Modal budget is still a planning envelope, not spending authorization.**
+
 ## The question
 
 We live in an unusual moment for AI: excellent models are open-weight and a download away, but the compute to train them is still scarce.
@@ -206,8 +208,12 @@ Every training function takes a hard `max_samples` and a timeout, set in code be
 ## Repository layout
 
 ```text
+├── AGENTS.md            # standing collaboration and experiment rules
+├── agent-handoff/       # contributor roles and single current handoff
 ├── configs/            # YAML run configs: model, stage 1, stage 2, ablation, eval
 ├── docs/
+│   ├── PHASE_0_2_PREPARATION_PLAN.md  # CPU/A100 readiness gates
+│   ├── WRITING_CONVENTIONS.md # narrative and authorship rules
 │   ├── handoff.md      # the original project plan, kept as written: how the reasoning started
 │   ├── training-cost.md# budget plan vs actual spend
 │   ├── modal-runbook.md# Modal setup, volumes, checkpoints, resume
