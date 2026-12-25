@@ -13,7 +13,7 @@
 
 ## First actions for Phase 1B
 
-1. **Russell and ChatGPT** review the Phase 1A evidence and agree on a bounded CPU pilot protocol. Confirm the results PR is merged. Prepare a separate plan PR covering the decisions below. Ask Russell about unresolved rights, quotas and resource choices. Never assume an approved source or dataset download.
+1. **Russell and ChatGPT** review the Phase 1A evidence and agree on a bounded CPU pilot protocol. Confirm [results PR #19](https://github.com/xqzr2000/Russells_SmolOCR/pull/19) is merged. Prepare a separate plan PR covering the decisions below. Ask Russell about unresolved rights, quotas and resource choices. Never assume an approved source or dataset download.
 2. **Codex** checks the proposal and prepares a separate measurement PR with offline tests once the scope is agreed. Verify release-specific conversions, pinned tokenizer asset hashes, prompt and special token handling, the exact tiling rule and sequence accounting. Use synthetic inputs until Russell approves specific assets. Preserve [the prior budget assumptions](../docs/training-cost.md) for comparison.
 3. **Russell and the Colab agent** operate only the approved CPU notebook at the exact merged SHA after the plan and tooling are ready. Use local `/content` for processing. A fixture-only check may run straight through after setup. Keep source and model retrieval, external writes and paid compute separate and explicit. Never run a historical notebook as the pilot.
 4. **Codex** independently replays the statistics and checks hashes, discrepancies and exclusions from the original notebook and logs. Submit a results PR for Russell. Continue the [learning log](../docs/learning-log.md) and [walkthrough](../notebooks/README.md) with measured findings.
