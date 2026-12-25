@@ -36,7 +36,7 @@ Building the app taught us two things about marimo itself. A button needs a live
 
 ## What a review looks like
 
-Russell took these two screenshots of the app. Each card shows the image on top and the label under "Does this match the image?". The counter shows how many cards are judged.
+Russell took these two screenshots during his [iPhone check](../results/phase1b-review/README.md#russells-iphone-check) on December 24, 2026. Each card shows the image on top and the label under "Does this match the image?". The counter shows how many cards are judged.
 
 <table>
   <tr>

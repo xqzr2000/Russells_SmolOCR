@@ -1,6 +1,6 @@
 # Phase 1B · Can we fix a label without losing its history?
 
-**December 25, 2026 UTC.** Codex built and tested the [fictional review app](../../marimo/01_labeling.py) on CPU following [PR #22](https://github.com/xqzr2000/Russells_SmolOCR/pull/22), merged at [50b7d6c](https://github.com/xqzr2000/Russells_SmolOCR/commit/50b7d6cb88ff136e42dcf4b6818fa0804287b9c0). Russell and ChatGPT chose this workflow in the [Phase 1B plan](../../docs/PHASE_1B_RESEARCH_PLAN.md). Russell’s physical iPhone and Windows/WSL2 checks are pending.
+**December 25, 2026 UTC.** Codex built and tested the [fictional review app](../../marimo/01_labeling.py) on CPU following [PR #22](https://github.com/xqzr2000/Russells_SmolOCR/pull/22), merged at [50b7d6c](https://github.com/xqzr2000/Russells_SmolOCR/commit/50b7d6cb88ff136e42dcf4b6818fa0804287b9c0). Russell and ChatGPT chose this workflow in the [Phase 1B plan](../../docs/PHASE_1B_RESEARCH_PLAN.md). Russell ran [the iPhone check](#russells-iphone-check) on December 24, 2026, Pacific time.
 
 [Try it locally](../../marimo/README.md) · [Worked example](../../notebooks/README.md#why-keep-a-wrong-answer) · [Queue and transactions](../../src/smolocr/review/store.py) · [UI](../../src/smolocr/review/ui.py) · [Checksums](checksums.sha256)
 
@@ -55,4 +55,24 @@ We used Python 3.12.14 on Debian 13 x86-64, uv 0.13.9, marimo 0.26.1, SQLite 3.5
 
 All exited 0. We measured wall time with Python's monotonic clock and collected CPU time and max RSS via Linux `wait4`. Max RSS represents the largest individual process. Peak combined memory, peak temporary disk and local CPU billing were unmeasured. No real source or model assets, Colab, Drive or GPU use. Additional H100 spend **USD 0**.
 
-**Next check.** Russell can [test iPhone Safari over trusted home Wi-Fi](../../marimo/README.md#try-iphone-safari-after-merge) after merge. Browser emulation leaves device behavior, WSL networking and real human feedback unverified.
+## Russell's iPhone check
+
+**December 24, 2026, Pacific time (December 25, 04:25 to 04:42 UTC).** Russell reviewed the 20 fictional cards on his iPhone over home Wi-Fi. He shared the app's backup export, which stays outside Git because it holds reviewer history. Two of [his screenshots](../../marimo/README.md#what-a-review-looks-like) are in the marimo guide.
+
+The [fixture generator](../../src/smolocr/review/fixtures.py) makes the label wrong by one on two of each source's four cards, so every card has a known answer. Claude scored the export against that answer.
+
+| What the export shows | Count |
+| --- | ---: |
+| Original judgments, no skips or undos | 20 |
+| Matched the known answer | 19 |
+| Wrong labels caught | 9 of 10 |
+| Correct labels marked Incorrect | 0 of 10 |
+| Blind repeats that agreed with the first pass | 2 of 2 |
+| Proposed corrections, each giving the number in the image | 9 of 9 |
+| Proposals confirmed in a Verification pass | 1 of 9 |
+
+**The one miss** was the tilted table card `pubtabnet-2`. The image shows 81 pens and the label says 82. It was marked Correct two seconds after the previous card. Neither blind repeat drew this card, so the repeat could not catch it.
+
+**What else the export shows.** The first 20 judgments took about six and a half minutes. The judgments, both repeats and the first proposal came from one session recorded as `local-reviewer`. The other eight proposals came from a second session recorded as `Russell`, so `SMOLOCR_REVIEWER` was set only for the second. Every event stayed quarantined with `training_cleared` false.
+
+This is one reviewer on fictional cards with an answer key, so it checks that the workflow runs on a real phone. It does not measure real label quality or agreement between people. The device model, iOS version and whether the second session ran on WSL2 were not recorded. Eight proposals still wait for a Verification pass.
