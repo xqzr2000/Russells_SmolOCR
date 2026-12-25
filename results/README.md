@@ -134,7 +134,7 @@ The first table said **34 pens** in the picture and **35** in the label. Codex r
 
 We checked both the screen and the database. An early button looked ready but saved nothing. After fixing the callback, the browser test checked the event count after every original decision. **26 logged actions covered 20 unique cards**, including two blind repeats. The clicks were scripted. They tell us nothing about human agreement or the quality of a real dataset.
 
-[Why keep a wrong answer?](../notebooks/README.md#why-keep-a-wrong-answer) · [App](../apps/review.py) · [Backend tests](../tests/test_review.py)
+[Why keep a wrong answer?](../notebooks/README.md#why-keep-a-wrong-answer) · [App](../marimo/01_labeling.py) · [Backend tests](../tests/test_review.py)
 
 ## Where the evidence lives
 

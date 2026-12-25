@@ -137,7 +137,7 @@ def main():
                 ".venv/bin/marimo",
                 "-q",
                 "run",
-                "apps/review.py",
+                "marimo/01_labeling.py",
                 "--headless",
                 "--host",
                 "127.0.0.1",

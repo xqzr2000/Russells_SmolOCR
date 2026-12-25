@@ -216,7 +216,7 @@ The [SQLite code](../src/smolocr/review/store.py) keeps an ordered history. A mi
 
 **Why did 26 events count as 20 examples?** The [browser exercise](../scripts/check_review_browser.py) recorded a tap and undo, 20 judgments, two blind repeats, a proposal and its confirmation. The repeats ask the same reviewer to judge a card again without seeing the earlier choice. A disagreement can reveal an ambiguous question. Counting that card twice would exaggerate our coverage. In a real study we would also separate difficult cases from randomly sampled ones.
 
-[Try the fictional exercise](../docs/review-app.md) · [Inspect the browser results](../results/phase1b-review/README.md) · [Test the failure cases](../tests/test_review.py)
+[Try the fictional exercise](../marimo/README.md) · [Inspect the browser results](../results/phase1b-review/README.md) · [Test the failure cases](../tests/test_review.py)
 
 ## 7. Why train the projector first?
 

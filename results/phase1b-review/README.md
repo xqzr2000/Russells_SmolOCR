@@ -1,6 +1,6 @@
 # Phase 1B · Can we fix a label without losing its history?
 
-**December 25, 2026 UTC.** Codex built and tested the [fictional review app](../../apps/review.py) on CPU following [PR #22](https://github.com/xqzr2000/Russells_SmolOCR/pull/22), merged at [50b7d6c](https://github.com/xqzr2000/Russells_SmolOCR/commit/50b7d6cb88ff136e42dcf4b6818fa0804287b9c0). Russell and ChatGPT chose this workflow in the [Phase 1B plan](../../docs/PHASE_1B_RESEARCH_PLAN.md). Russell’s physical iPhone and Windows/WSL2 checks are pending.
+**December 25, 2026 UTC.** Codex built and tested the [fictional review app](../../marimo/01_labeling.py) on CPU following [PR #22](https://github.com/xqzr2000/Russells_SmolOCR/pull/22), merged at [50b7d6c](https://github.com/xqzr2000/Russells_SmolOCR/commit/50b7d6cb88ff136e42dcf4b6818fa0804287b9c0). Russell and ChatGPT chose this workflow in the [Phase 1B plan](../../docs/PHASE_1B_RESEARCH_PLAN.md). Russell’s physical iPhone and Windows/WSL2 checks are pending.
 
 [Try it locally](../../docs/review-app.md) · [Worked example](../../notebooks/README.md#why-keep-a-wrong-answer) · [Queue and transactions](../../src/smolocr/review/store.py) · [UI](../../src/smolocr/review/ui.py) · [Checksums](checksums.sha256)
 
@@ -31,6 +31,8 @@ An early button rendered but the click left no event. The marimo registry keeps 
 A storage test also uncovered an empty sandbox `.git` directory above temporary storage. We now check for a repository HEAD or worktree pointer. The [18 tests](../../tests/test_review.py) include permissions, deterministic order, skips and blind repeats, undo across sessions, conflicting edits, restricted markup and backup integrity. A changed event hash late in a restore rolls back earlier inserts. Neither confirmed proposals nor backups confer training rights.
 
 ## Reproduce
+
+The [original manifest at the PR #23 merge](https://github.com/xqzr2000/Russells_SmolOCR/blob/f06c1c95623a050e02a4581c5ec94e36067fc99a/results/phase1b-review/checksums.sha256) records the earlier paths. The current manifest tracks the relocated notebook and stylesheet and the browser script’s updated launch path. The notebook, stylesheet, backend and screenshots retain their original hashes.
 
 Use Linux with uv, Python 3.12, a local Chromium executable and Playwright's Python package. Run from the repository root with port 2719 free. The browser script uses the checkout's `.venv/bin/marimo` and an isolated temporary directory. It creates a random password, starts the app on 127.0.0.1 and stops it afterward. Use an empty output directory for fresh screenshots. The saved PNGs record this run and may differ across browsers.
 
