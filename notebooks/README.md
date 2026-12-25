@@ -15,6 +15,7 @@ You can follow the examples with basic programming knowledge. The numbers below 
 | [1A · Preparation](../results/phase1a/README.md) | Make it possible to rebuild the same examples | CPU replay checked in two Python environments |
 | [1B · Counting positions](../results/phase1b-fixtures/README.md) | Check what uses space before cutting an answer short | CPU simulation on eight fictional examples |
 | [1B · Human review](../results/phase1b-review/README.md) | Catch a wrong label without losing the original | Fictional browser flow tested, iPhone check pending |
+| [1B · Source review](../results/phase1b-readiness/README.md) | Trace rights and protect the test set | Five candidates reviewed, none cleared |
 | [1B and 2 · Pilot and rehearsal](../agent-handoff/HANDOFF.md) | Find out what fits in memory and what training might cost | Real data and model tests await approval |
 
 ## 1. What are we trying to read?
@@ -218,13 +219,32 @@ The [SQLite code](../src/smolocr/review/store.py) keeps an ordered history. A mi
 
 [Try the fictional exercise](../marimo/README.md) · [Inspect the browser results](../results/phase1b-review/README.md) · [Test the failure cases](../tests/test_review.py)
 
+### Could the model have seen the answer before?
+
+Imagine using the same invoice twice. We train on a full page and later test the model on just the total. The two image files have different bytes and different dimensions. A perfect score might tell us that the model remembers this invoice. We want to know whether it can read a new one.
+
+We need several checks because each answers a different question.
+
+| If we change the invoice… | What can still connect the copies? |
+| --- | --- |
+| Rename the file | A SHA-256 digest of the file bytes |
+| Save it with different lossless compression | A digest of the decoded RGB pixels and dimensions |
+| Resize it slightly | A perceptual hash can flag a similar appearance for a person to inspect |
+| Crop out just the total | A shared document ID, a known crop or a link back to the parent page |
+
+A **perceptual hash** is a short description of appearance. Our [comparison code](../src/smolocr/data/dedupe.py) counts how many of 64 bits differ. Four or fewer differences put the pair on a review list. Lookalike forms may collide, and a tight crop may escape the test. That is why we also trace the document family.
+
+**Try four pictures.** Compare A with B, C and D. Compare B with C and D. Only C with D remains. That gives 3 + 2 + 1 = 6 comparisons. For 142 pictures the same rule gives 142 × 141 ÷ 2 = **10,011**. We forced every fictional pair to match in a [CPU exercise](../scripts/probe_review_pairs.py). The review file stopped at 10,000. Even if we cleared every visible pair, 11 would remain unknown. The [regression test](../tests/test_source_readiness.py) checks that count.
+
+**A different kind of evidence matters before training.** A source may allow us to use a database while the author of an individual work retains rights to its contents. Even a locally rendered line can reproduce someone’s writing. We record permission for the text, the font and the intended use separately. [See the source decisions](../docs/DATA_SOURCE_LEDGER.md) and [how we plan to cover the entire benchmark](../results/phase1b-readiness/README.md).
+
 ## 7. Why train the projector first?
 
 The proposed first stage freezes the vision encoder and language model. Their weights stay fixed while training updates the projector. That keeps the first learning question narrow. Can the new connector teach the language model to use the image features?
 
 In the proposed second stage, training would update all three parts, using a smaller learning rate for the vision encoder. This gives the system more flexibility to adapt to tables and formulas. It also requires memory for more gradients and optimizer state. A small pilot will need to check memory, training progress, checkpoint recovery and whether answers improve on held-out examples.
 
-Next we’ll [check source permissions and how to keep evaluation pages out of training](../agent-handoff/HANDOFF.md). Real input permissions, benchmark overlap and sequence lengths are still open. No SmolOCR weights have been trained.
+The [next tool](../agent-handoff/HANDOFF.md) will enforce limits on a CPU pilot. Real source permissions, benchmark isolation and sequence lengths remain open. No SmolOCR weights have been trained.
 
 [Detailed execution gates](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Historical full proposal and budget assumptions](../docs/PROJECT_BACKGROUND.md).
 
