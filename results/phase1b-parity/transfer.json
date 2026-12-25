@@ -1,0 +1,262 @@
+{
+  "dependencies": {
+    "ImageHash-4.3.2-py2.py3-none-any.whl": {
+      "bytes": 296657,
+      "sha256": "02b0f965f8c77cd813f61d7d39031ea27d4780e7ebcad56c6cd6a709acc06e5f"
+    },
+    "apted-1.0.3-py3-none-any.whl": {
+      "bytes": 40566,
+      "sha256": "74193369d023649d335269e67c4df07f922959e5ac2597de1b79af4e694150e8"
+    },
+    "charset_normalizer-3.5.3-py3-none-any.whl": {
+      "bytes": 68878,
+      "sha256": "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132"
+    },
+    "defusedxml-0.7.1-py2.py3-none-any.whl": {
+      "bytes": 25604,
+      "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61"
+    },
+    "doclang-0.10.1-py3-none-any.whl": {
+      "bytes": 114110,
+      "sha256": "8c5c0b2d892fd01bb05dc9e1158720cc5a652b56592681523c590ceff94faeee"
+    },
+    "docling_core-2.109.0-py3-none-any.whl": {
+      "bytes": 367986,
+      "sha256": "b1dcf44a288561f1d66d8d79fcbbd88c5e35ba51acaff1844cc5be185e4b1782"
+    },
+    "einops-0.8.1-py3-none-any.whl": {
+      "bytes": 64359,
+      "sha256": "919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737"
+    },
+    "filelock-3.18.0-py3-none-any.whl": {
+      "bytes": 16215,
+      "sha256": "c401f4f8377c4464e6db25fff06205fd89bdd83b65eb0488ed1b160f780e21de"
+    },
+    "fsspec-2026.9.0-py3-none-any.whl": {
+      "bytes": 221738,
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+    },
+    "huggingface_hub-0.30.2-py3-none-any.whl": {
+      "bytes": 481433,
+      "sha256": "68ff05969927058cfa41df4f2155d4bb48f5f54f719dd0390103eefa9b191e28"
+    },
+    "iniconfig-2.3.1-py3-none-any.whl": {
+      "bytes": 7552,
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+    },
+    "jsonref-1.1.0-py3-none-any.whl": {
+      "bytes": 9425,
+      "sha256": "590dc7773df6c21cbf948b5dac07a72a251db28b0238ceecce0a2abfa8ec30a9"
+    },
+    "latex2mathml-3.81.1-py3-none-any.whl": {
+      "bytes": 79159,
+      "sha256": "c337668441b71c819b6733905a8058ba9a9d767bae11a0c5fdacb3aff31361bd"
+    },
+    "libcpp-httplib0.18_0.18.7-1+deb13u1_amd64.deb": {
+      "bytes": 205744,
+      "sha256": "95a041660218215f15d18491a49adb2975131985f8c12742e69aaef966be14fe"
+    },
+    "libgloo0_0.0~git20231202.5354032-3+b2_amd64.deb": {
+      "bytes": 201468,
+      "sha256": "0c7da2bc5f59b3946ab4b969b3650a1917988fd2ce5fa31e1f35191e56eaf732"
+    },
+    "libhiredis1.1.0_1.2.0-6+b3_amd64.deb": {
+      "bytes": 50828,
+      "sha256": "dae3af5380cb0c12e170271f19d318529331cfa17b5fa47971837b3e2a49bb83"
+    },
+    "libsleef3_3.6.1-3_amd64.deb": {
+      "bytes": 700228,
+      "sha256": "1b28e503085fa3dd7e0bccc89888e49a576c8b549e31e45e7f1b0ad9aaf37160"
+    },
+    "libtensorpipe0_0.0~git20220513.bb1473a-5+b3_amd64.deb": {
+      "bytes": 568208,
+      "sha256": "e132cebd229fc26983e6271c7eed285e1a5a4fb41a88dd03796dd08962bd247f"
+    },
+    "libtorch2.6_2.6.0+dfsg-7_amd64.deb": {
+      "bytes": 58053636,
+      "sha256": "bfecd8ad54e9876c86c7072dde8ab7b5f58df45c009ac8b8e719ef4e15a5e6e8"
+    },
+    "libuv1t64_1.50.0-2_amd64.deb": {
+      "bytes": 153752,
+      "sha256": "5fec8035002e0c745b64d1c5b3e1dc42790d1a77574315b976cf3e4aab9ddc0a"
+    },
+    "markdown_it_py-4.3.0-py3-none-any.whl": {
+      "bytes": 96951,
+      "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa"
+    },
+    "mdurl-0.1.2-py3-none-any.whl": {
+      "bytes": 9979,
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    },
+    "pluggy-1.7.0-py3-none-any.whl": {
+      "bytes": 27082,
+      "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+    },
+    "pytest-9.2.0-py3-none-any.whl": {
+      "bytes": 411776,
+      "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588"
+    },
+    "python3-torch_2.6.0+dfsg-7_amd64.deb": {
+      "bytes": 11422444,
+      "sha256": "8f0e1272b923adcd0e98bbbc287e73b1826894ccebe52c5fb9f96cd94e89ff4a"
+    },
+    "python3-torchvision_0.21.0-3_amd64.deb": {
+      "bytes": 854100,
+      "sha256": "dc9f40f8d1f9b02908e9bd3e21e254f86b7e09003c2e011f18997b3e5152204b"
+    },
+    "regex-2026.12.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": {
+      "bytes": 821917,
+      "sha256": "6bcc7d206a1f28730167d7802f43408788c020281035cf15bec2f29289d64907"
+    },
+    "requests-2.34.2-py3-none-any.whl": {
+      "bytes": 73075,
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+    },
+    "rich-15.0.0-py3-none-any.whl": {
+      "bytes": 310654,
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb"
+    },
+    "safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+      "bytes": 516040,
+      "sha256": "fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774"
+    },
+    "shellingham-1.5.4-py2.py3-none-any.whl": {
+      "bytes": 9755,
+      "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686"
+    },
+    "tabulate-0.10.0-py3-none-any.whl": {
+      "bytes": 39814,
+      "sha256": "f0b0622e567335c8fabaaa659f1b33bcb6ddfe2e496071b743aa113f8774f2d3"
+    },
+    "tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+      "bytes": 3115426,
+      "sha256": "51b7eabb104f46c1c50b486520555715457ae833d5aee9ff6ae853d1130506ff"
+    },
+    "tqdm-4.70.1-py3-none-any.whl": {
+      "bytes": 80199,
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+    },
+    "transformers-4.50.3-py3-none-any.whl": {
+      "bytes": 10180411,
+      "sha256": "6111610a43dec24ef32c3df0632c6b25b07d9711c01d9e1077bdd2ff6b14a38c"
+    },
+    "typer-0.27.3-py3-none-any.whl": {
+      "bytes": 123312,
+      "sha256": "e50022f28b82a86313e54501317a1db64bf8f8d036ff8cfe5ca7e47675454aff"
+    },
+    "typing_extensions-4.16.0-py3-none-any.whl": {
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    "urllib3-2.8.0-py3-none-any.whl": {
+      "bytes": 135717,
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+    }
+  },
+  "limit_bytes": 100000000,
+  "metadata": {
+    "einops.json": {
+      "bytes": 16033,
+      "sha256": "559bfe1da90826055d079ce9b4cee83b01aa35e9c875a32984f19f148b7b0b04"
+    },
+    "filelock.json": {
+      "bytes": 104985,
+      "sha256": "cbb292248e383a6ed13ae8ef191c924117ae502ca21b5b293f3d60a8244c1cb7"
+    },
+    "huggingface-hub.json": {
+      "bytes": 14726,
+      "sha256": "a829a324827de605e0d2320c621624c5e2048679fbca83ef0d6cc65c0b9f3241"
+    },
+    "index.html": {
+      "bytes": 28740,
+      "sha256": "d7aa5cb716865bafd300cf8e5ce4e9f48bbec2aac81dadb2347ab508c196b794"
+    },
+    "libcpp-httplib0.18.detail": {
+      "bytes": 14106,
+      "sha256": "f65a84c8806db8c57e2295f8d721df8c5c74336e5a788d6c0f778a40f4483c1c"
+    },
+    "libcpp-httplib0.18.html": {
+      "bytes": 14002,
+      "sha256": "78c1b5f364532ae13f20173a66a5f8ef255d55f79c9700e60a985cecea94e794"
+    },
+    "libgloo0.detail": {
+      "bytes": 14616,
+      "sha256": "d28040cfbbbbcf2aa5d222a41c63fd56cdac864065f5f63b06bf7dca378f3eb4"
+    },
+    "libgloo0.html": {
+      "bytes": 13552,
+      "sha256": "d363c486a7d8795114b1b3e1bd1b21f5f29d90d21ca098a555dedbe1b61d3d40"
+    },
+    "libhiredis1.1.0.html": {
+      "bytes": 13368,
+      "sha256": "d2d9ae82b4d3065b200460604a6e317d87b4ab62fc3e7fe9e1a1eca9e7756fe8"
+    },
+    "libsleef3.detail": {
+      "bytes": 13446,
+      "sha256": "ecfa365e80fa47aa75b37510c577e1b8770a8aeb707fd3506601d1f834dd76da"
+    },
+    "libsleef3.html": {
+      "bytes": 12754,
+      "sha256": "cc3503f10d34c2d51b04d51a763f0f881f1fbc1278df08319d883eab3e1ce30e"
+    },
+    "libtensorpipe0.detail": {
+      "bytes": 15319,
+      "sha256": "6985c99f7aa98a6ad4ae4279bfca1f6ec1794ae333a027e97c32aeec80f4d51c"
+    },
+    "libtensorpipe0.html": {
+      "bytes": 14208,
+      "sha256": "740eb326e352f352879ea77808ef8d0256261e27b86f49ff0ca8fe719bb7e4c5"
+    },
+    "libtorch2.6.detail": {
+      "bytes": 20547,
+      "sha256": "4f1776646e28b3725f22f4175835a6940bb0bef44dd878fa4692d52e06087218"
+    },
+    "libtorch2.6.html": {
+      "bytes": 13144,
+      "sha256": "7bae17437c5c891dbf73d16d733906b59eb1ad5b8238635d565e87c8523c6879"
+    },
+    "libuv1t64.html": {
+      "bytes": 12917,
+      "sha256": "c2fd747ebe4d00616c22e26b84e1ad85584c6cd8afdde6888191a340ba6418a8"
+    },
+    "python3-torch.detail": {
+      "bytes": 20988,
+      "sha256": "d93012bcd2f771159c8af4ef377007e0ca5d1a7d659730714f5afa1857373c06"
+    },
+    "python3-torch.html": {
+      "bytes": 13320,
+      "sha256": "7211b887906733fc189c4252a00d64da3e9fb256c85e36cab3f8220d65f5e580"
+    },
+    "python3-torchvision.detail": {
+      "bytes": 17756,
+      "sha256": "7b44028e37a094b27bc576e7ec604831871a69fcf0b55c6ba57e88b526c0fcbb"
+    },
+    "python3-torchvision.html": {
+      "bytes": 13792,
+      "sha256": "c9cda00594dff01a5bc14f58330f797ef52e37f3bc80bc0567db2040e1d36f46"
+    },
+    "ruff.html": {
+      "bytes": 2316,
+      "sha256": "00864d13015b19374961c84a431279a8d501e22bd7353107d89537db2415fa72"
+    },
+    "tokenizers.json": {
+      "bytes": 20361,
+      "sha256": "6ec58ed1929fa72f6b91a6528175944c31d3f0712b8bb21848f009e4739d8f8d"
+    },
+    "transformers.json": {
+      "bytes": 69931,
+      "sha256": "de748af6e8e507e1e567e7d296cef8bf899104017292956dd9155f281dc9e301"
+    },
+    "vision.html": {
+      "bytes": 7737,
+      "sha256": "7ad9fe1793814d795ec9b74f9e8ea941720325ddbd77bb95446e38257a8e2852"
+    }
+  },
+  "payload_bytes": {
+    "assets": 2140703,
+    "dependencies": 90001769,
+    "metadata": 502664
+  },
+  "total_bytes": 92645136,
+  "weights_retrieved": false
+}

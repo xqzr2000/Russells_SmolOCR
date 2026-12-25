@@ -1,0 +1,62 @@
+{
+  "layout/data/collators.py": {
+    "bytes": 3516,
+    "git_blob": "78e60b27897f437cf5c855ee58dc6af889aa81ba",
+    "sha256": "6bfa714b3c2cf642985153cf869cde80b66d319c81a265bd50562809c7740649"
+  },
+  "layout/data/custom_transforms.py": {
+    "bytes": 4350,
+    "git_blob": "a0de3af63beb78a1390ec76f594ebd28d18c317c",
+    "sha256": "fb8d37778bb93c6449463c9ae712abcde26dca734b1019f47fcf568f6fb9d402"
+  },
+  "layout/data/processors.py": {
+    "bytes": 1935,
+    "git_blob": "ee3d86f54e069d8b5167e9d7df8ac56a19553f34",
+    "sha256": "725c28397a6efd1e9b98ee6f4b15a8e6cae0871f03f2294d3ca1bdd67ef0228d"
+  },
+  "layout/models/config.py": {
+    "bytes": 5489,
+    "git_blob": "749c9c1dc90938a42e276b9fb2bc725b0359d8c2",
+    "sha256": "d66fcb9246e408c5aabf9513a4f27fc228c06d73af38f2969c594012171df083"
+  },
+  "layout/models/modality_projector.py": {
+    "bytes": 1656,
+    "git_blob": "98e162f2c7c20fd8ed53ab7491b43aba1ca0a3b2",
+    "sha256": "b05b9b8d4561391e6920b538582beb2d9a7a8820a2007d8c570d26e55a42c272"
+  },
+  "layout/models/vision_language_model.py": {
+    "bytes": 13146,
+    "git_blob": "07687cfde2665671ac9c1b59bf2ce6c3ae408373",
+    "sha256": "2c6a0fd94bb305d605ab2f96efa018b5927e96e32d0186a5be5bc5182f8ed29d"
+  },
+  "tokenizer/config.json": {
+    "bytes": 635,
+    "git_blob": "fdd9cb3110ec94e0f9652f54a0fc48fe21595e78",
+    "sha256": "33397f6af8090f7290f27ce6fb1cd23a95fd0915a5c648dfd10b6002aaf7fc48"
+  },
+  "tokenizer/special_tokens_map.json": {
+    "bytes": 831,
+    "git_blob": "f6652f246cb895ca1edfb16d10b57917b266e335",
+    "sha256": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3"
+  },
+  "tokenizer/tokenizer.json": {
+    "bytes": 2104556,
+    "git_blob": "f922b1797f0c88e71addc8393787831f2477a4bd",
+    "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "tokenizer/tokenizer_config.json": {
+    "bytes": 3658,
+    "git_blob": "d45192775d58298087a1fedf5967fe5b63b091ab",
+    "sha256": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424"
+  },
+  "vision/config.json": {
+    "bytes": 537,
+    "git_blob": "ca41b5ba2790cee5baf06965e04f82a1c951157a",
+    "sha256": "048fd125a0ce9fdf98919bb3651c8596510488282cf76402eb838418a8029c79"
+  },
+  "vision/preprocessor_config.json": {
+    "bytes": 394,
+    "git_blob": "64b9bf1b69656ce79e8c6b34fd066d37b4edb534",
+    "sha256": "63ff380d3e424f93e6fbca5cc8e74eeed882e96fd6be2b7728aed308f3ad1513"
+  }
+}

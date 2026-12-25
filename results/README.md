@@ -17,6 +17,7 @@ That distinction matters for the [question behind SmolOCR](../README.md#the-ques
 | Will a 3,000-token page fit? | [Two simulated totals of 3,000 and 4,805](phase1b-fixtures/README.md) | Record answer length and complete sequence length separately. |
 | Can we resume review in another browser session? | [A fresh browser session reopened the same local ledger](phase1b-review/README.md) | Keep the original label and verify each proposal separately. |
 | Can we start collecting training examples? | [Five sources reviewed, zero cleared](phase1b-readiness/README.md) | Resolve rights, mapping and benchmark gaps before acquisition. |
+| Can a small picture fill the entire context? | [One square gave either 1 or 17 tiles](phase1b-parity/README.md) | Choose a resize policy before setting any length filter. |
 | Does a rejected example use up an attempt? | [A pause on a blank ninth example preserved all 25 attempts](phase1b-pilot/README.md) | Keep attempts, measured lengths and stored records separate. |
 
 Russell chose the research question and budget, operated Colab with the Gemini-powered Colab agent and reviewed the evidence. ChatGPT worked with Russell on the research plan. Codex implemented the evaluator and data pipeline, checked the saved outputs independently and wrote this analysis.
@@ -126,7 +127,7 @@ Codex ran [eight fictional examples](phase1b-fixtures/measurements.jsonl) on CPU
 
 On the same seven-tile page, a simulated 3,000-position **total** fit. A 3,000-position **answer** took the total to **4,805**, exceeding the limit by **709**. We preserved the full count. A blank label was rejected separately. Two runs produced identical files.
 
-**Decision.** Keep both lengths in each record. The [cost estimate](../docs/training-cost.md) uses a combined length. The longer answer is a deliberate stress test. We still need approved components and real examples to learn how often the two kinds of length coincide.
+**Decision.** Keep both lengths in each record. The [cost estimate](../docs/training-cost.md) uses a combined length. The longer answer is a deliberate stress test. The [next CPU check](phase1b-parity/README.md) replaces the byte count with token IDs. Real distributions remain unknown.
 
 [Work through the numbers](../notebooks/README.md#what-does-3000-count) · [Implementation](../src/smolocr/measurement.py) · [Tests](../tests/test_measurement.py)
 
@@ -156,6 +157,16 @@ We paused a second run just after the blank label. After resuming, **32 files ma
 
 [Reproduce the run](phase1b-pilot/README.md) · [Count the attempts](../notebooks/README.md#which-examples-count) · [CPU safeguards](../src/smolocr/pilot/runner.py) · [Tests](../tests/test_pilot.py)
 
+## Phase 1B · Can the image overflow before the first word?
+
+**Yes, under one combination of settings.** Codex passed the same fictional 512 × 512 square through two settings of the pinned nanoVLM image processor. The function default kept one tile. Enabling the configuration's resize-to-maximum flag produced a 2,048 square with 16 local tiles and one overview. With our proposed 256 placeholders plus a tag per tile, that consumes **4,369 positions**. The limit is 4,096. nanoVLM's own 64-placeholder setting uses 1,105.
+
+The [CPU check](phase1b-parity/README.md) verified both output shapes using numbered synthetic patches. It also found that the base SmolLM2 tokenizer split the image markers into pieces. All 66 became single IDs after registration. The old 3,000-letter answer took only **375 tokens**. A new answer constructed to have 3,000 tokens needed 4,804 total positions on seven tiles under explicit start and end rules. The pinned collator dropped the entire example.
+
+**Decision for review.** Settle resizing, pixel normalization, merge size and answer boundaries together before filtering examples. The [observations](phase1b-parity/diagnostic.json) cover fictional inputs and individual components. Pretrained image vectors, the final training sequence and real overflow rates remain unverified.
+
+[Work through the square](../notebooks/README.md#how-can-one-square-become-17-tiles) · [Implementation](../scripts/check_phase1b.py) · [Tests](../tests/test_phase1b_parity.py)
+
 ## Where the evidence lives
 
 | Item | Purpose |
@@ -168,6 +179,7 @@ We paused a second run just after the blank label. After resuming, **32 files ma
 | [Phase 1B simulation](phase1b-fixtures/README.md) | Counts by component, CPU resources, replay commands and limits on interpretation |
 | [Phase 1B review app](phase1b-review/README.md) | Mobile and desktop screenshots, audit checks and browser commands |
 | [Phase 1B source review](phase1b-readiness/README.md) | Published hashes, mapping gaps, full benchmark exclusion plan and fictional comparison costs |
+| [Phase 1B CPU components](phase1b-parity/README.md) | Pinned hashes, token IDs, tensor checksums, synthetic projector shapes and collator limits |
 | [Phase 1B guarded rehearsal](phase1b-pilot/README.md) | Fictional attempts, percentiles, CPU limits, resume receipts and full pair log |
 | [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records for inspection only |
 | [Learning log](../docs/learning-log.md) | What changed, what went wrong and what we learned |
@@ -175,4 +187,4 @@ We paused a second run just after the blank label. After resuming, **32 files ma
 
 ## What comes next
 
-The [next decision](../agent-handoff/HANDOFF.md) is whether any source can meet the requirements for a small real pilot. The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is an unexecuted fixture rehearsal. Russell [tried the fictional review app on his iPhone](phase1b-review/README.md#russells-iphone-check), and 19 of his 20 judgments matched the known answer. Each real source, model asset and transfer requires a separate decision. [The plan](../docs/PHASE_1B_RESEARCH_PLAN.md) caps the first pilot at 500 attempts, including rejections.
+After review, Russell and ChatGPT can [discuss the component choices](../agent-handoff/HANDOFF.md), then select one bounded source for a permission and mapping review. The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is an unexecuted fixture rehearsal. Russell [tried the fictional review app on his iPhone](phase1b-review/README.md#russells-iphone-check), and 19 of his 20 judgments matched the known answer. Each real source, model asset and transfer requires a separate decision. [The plan](../docs/PHASE_1B_RESEARCH_PLAN.md) caps the first pilot at 500 attempts, including rejections.

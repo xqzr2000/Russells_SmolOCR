@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · A resize setting used the entire context
+
+- After [PR #30](https://github.com/xqzr2000/Russells_SmolOCR/pull/30), Codex checked real tokenizer IDs and image preprocessing on fictional inputs. [CPU evidence and reproduction](../results/phase1b-parity/README.md) · [worked example](../notebooks/README.md#how-can-one-square-become-17-tiles).
+- The same square produced one tile or 17. At 256 placeholders per tile plus tags, 17 need 4,369 positions before any text. Both the upstream 64 and proposed 256 outputs held on synthetic patch tensors. The pretrained path remains open.
+- Three thousand letters A produced 375 IDs. A controlled 3,000-token answer on seven tiles gave 4,804 positions. The collator discarded it. Even joining the prompt and answer changed some IDs.
+- Two hash seeds reproduced the report. 44 focused tests passed. The broader environment passed 146 with five skips. Locked sync and Ruff remained blocked offline. Recorded files totaled 92,645,136 bytes plus the repository checkout. No weights, real data or paid compute.
+- **Next for Russell and ChatGPT.** Review resizing, normalization, grouping and answer boundaries before choosing a source to examine. No filter or training configuration changed.
+
 ## 2026-12-25 · The first review on a real phone
 
 - Russell reviewed the 20 fictional cards on his iPhone over home Wi-Fi on December 24, Pacific time. Claude scored his backup export against the fixture generator's known answers. [Results](../results/phase1b-review/README.md#russells-iphone-check).

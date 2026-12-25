@@ -13,6 +13,7 @@ You can follow the examples with basic programming knowledge. The numbers below 
 | [0A · Scoring](../docs/PHASE_0A_EVALUATION.md) | Give every model the same exam | Fixed 50 crops from 48 pages |
 | [0B · Baselines](../results/phase0b/README.md) | See what published models can already read | Four L4 runs, 200 predictions reviewed |
 | [1A · Preparation](../results/phase1a/README.md) | Make it possible to rebuild the same examples | CPU replay checked in two Python environments |
+| [1B · CPU components](../results/phase1b-parity/README.md) | Check what actually reaches the sequence | Token IDs, processed tiles and synthetic connector shapes verified on fictional inputs |
 | [1B · Counting positions](../results/phase1b-fixtures/README.md) | Check what uses space before cutting an answer short | CPU simulation on eight fictional examples |
 | [1B · Human review](../results/phase1b-review/README.md) | Catch a wrong label without losing the original | Fictional browser flow tested, Russell's iPhone check done |
 | [1B · Source review](../results/phase1b-readiness/README.md) | Trace rights and protect the test set | Five candidates reviewed, none cleared |
@@ -59,7 +60,7 @@ The proposed **vision encoder** turns pixels into features. Its vectors have a d
 
 #### Count the sequence positions by hand
 
-Each image vector or text token takes one place in a sequence. Our [proposed configuration](../configs/model.yaml) allows 4,096 places. For a **1,024 × 512** crop, the layout adds a small overview of the entire picture to two detailed local tiles. A tag identifies each tile. The overview adds context at the cost of space for the answer.
+Each image vector or text token takes one place in a sequence. Our [proposed configuration](../configs/model.yaml) allows 4,096 places. For a **1,024 × 512** crop that stays at its original size, the layout adds a small overview of the entire picture to two detailed local tiles. A tag identifies each tile. The overview adds context at the cost of space for the answer.
 
 | Part | Visual vectors | Text/tag positions |
 | --- | ---: | ---: |
@@ -90,7 +91,7 @@ Imagine a 1,024 × 1,536 page with six local tiles and an overview. Someone says
 
 The [cost table](../docs/training-cost.md) estimates 3,000 positions for the whole sequence. The [research plan](../docs/PHASE_1B_RESEARCH_PLAN.md) also considers a 3,000-token answer. We kept the picture fixed and built two fictional examples to see how that distinction affects the answer.
 
-A tokenizer turns text into pieces the model can look up. Our [CPU simulation](../src/smolocr/measurement.py) uses a deliberately simple rule that we can check by hand. Each UTF-8 byte counts once. The three letters and colon in `OCR:` take four positions. The single character `é` takes two bytes. A real tokenizer can combine several letters into one piece, so we still need to measure its output. We also reserve one fictional start and one end position.
+A tokenizer turns text into pieces the model can look up. Our [CPU simulation](../src/smolocr/measurement.py) uses a deliberately simple rule that we can check by hand. Each UTF-8 byte counts once. The three letters and colon in `OCR:` take four positions. The single character `é` takes two bytes. The [next experiment](#how-can-one-square-become-17-tiles) measures how the base tokenizer combines letters into pieces. We also reserve one fictional start and one end position.
 
 ```text
                          7 tiles × 257       OCR:       answer       end
@@ -104,6 +105,35 @@ The first case leaves **1,096** positions free. In the second, image and answer 
 **Try the edge case.** How many answer positions fit exactly on this page? Subtract 1,799, four and two from 4,096. That leaves **2,291**. One more answer position would overflow. The [tests](../tests/test_measurement.py) check this boundary on a smaller image. The [saved results](../results/phase1b-fixtures/README.md) show why we plan to measure picture and answer lengths together on each real example.
 
 [More on tensor shapes and position order](../docs/how-a-vlm-reads-an-image.md)
+
+### How can one square become 17 tiles?
+
+Start with a picture exactly 512 pixels wide and 512 high. That is already the size of one tile. Now read the word **maximum** two ways. Is 2,048 a ceiling, or a size we want every picture to reach? Codex tried both settings on CPU with the same picture.
+
+```text
+512 × 512  ── keep at 512 ──────────►  one tile serves as the overview
+
+           ┌─ enlarge to 2,048 ─────►  overview first, then locals in this order
+           │                            01  02  03  04
+512 × 512 ─┘                            05  06  07  08
+                                        09  10  11  12
+                                        13  14  15  16
+```
+
+The [processor](../scripts/check_phase1b.py) returned a tensor shaped `[17, 3, 512, 512]` on the second path. Read that as 17 pictures, three color channels, then height and width. A **patch** is smaller than a tile. A 512 square contains 32 × 32 patches of 16 pixels each. The connector groups neighboring patches. Change the group size and the same 17 pictures use very different amounts of space.
+
+| Group size | Groups along each side | Positions per tile with one tag | 17 tiles |
+| --- | ---: | ---: | ---: |
+| 4 × 4 upstream | 32 ÷ 4 = 8 | 8² + 1 = 65 | 1,105 |
+| 2 × 2 proposed | 32 ÷ 2 = 16 | 16² + 1 = 257 | 4,369 |
+
+The second choice already exceeds 4,096 by **273**. We checked the grouping by giving each patch a number. The first group of four was 0, 1, 32 and 33. The jump from 1 to 32 takes us to the next row. The [connector](../src/smolocr/model/connector.py) produced the predicted shape. Only a future evaluation could tell us whether keeping those extra positions helps read small print.
+
+**Try the one-pixel change again.** Even with enlargement to the maximum turned off, a 513 × 512 image grew to 1,024 × 1,024. The processor rounds the long side up to a tile boundary, scales the short side by the same factor, then rounds that side up too. The short side now needs two tiles. Four locals plus an overview explains why we measured five where the padding simulation predicted three.
+
+**Where does the answer start?** The old page label had 3,000 copies of A. The tokenizer often combined eight into one piece, leaving 375 IDs. Repeating a space followed by A gave us one ID per repetition. With seven tiles, the measured three IDs for `OCR:` and two deliberately added boundaries, the answer has **4,096 − 7 × 257 − 3 − 2 = 2,292** positions. The [collator tests](../tests/test_phase1b_parity.py) kept that case and dropped the entire example with one extra ID.
+
+Even an extra space can change what a token represents. Encoding `OCR: ` and `AB` separately ends in IDs 216 and 5431. Encoding `OCR: AB` at once replaces the two with 17683. A program that hides the prompt from the training score by counting its tokens separately could hide the answer too. That is why the [report](../results/phase1b-parity/README.md) keeps the assembled IDs, the label mask and the joining experiment together.
 
 ### What about position?
 
