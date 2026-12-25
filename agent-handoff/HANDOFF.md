@@ -2,7 +2,15 @@
 
 **December 25, 2026 UTC.** Phase 1A CPU replay verified. Russell and ChatGPT's [23 Phase 1B decisions](../docs/PHASE_1B_RESEARCH_PLAN.md) are merged. Codex has tested [simulated sequence accounting](../results/phase1b-fixtures/README.md) on CPU. Codex tested the [fictional review app](../results/phase1b-review/README.md) in Chromium. **Codex reviewed source readiness. All five sources remain blocked.** Codex tested [guarded CPU tooling](../results/phase1b-pilot/README.md) locally with fictional data. **PR 6 is blocked pending readiness and separate approval.** The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is unexecuted and fixture-only. Russell completed the [iPhone check](../results/phase1b-review/README.md#russells-iphone-check) on fictional cards on December 24, 2026, Pacific time: 19 of 20 judgments matched the known answer. Codex has now checked pinned CPU components on fictional inputs. Production assembly, real distributions, rights and training readiness remain open.
 
-## Phase 1B PR 6A · CPU evidence ready for Russell’s review
+## Agreed next milestone — Phase 1B PR 6B preprocessing contract (planning PR)
+
+After [results PR #31](https://github.com/xqzr2000/Russells_SmolOCR/pull/31) merged at `77f0117`, Russell and ChatGPT **agreed on all four next decisions**: (A) no forced 2048-pixel enlargement; preserve aspect ratio and use an explicit configurable per-task tile budget, with padding rather than implicit two-axis upscaling; (B) normalize every emitted tile/overview to the pinned SigLIP2 RGB/rescale/mean-std contract, testing interpolation and pad behavior; (C) explicitly assemble **BOS → image IDs → independently tokenized prompt-plus-newline → independently tokenized answer → EOS**, supervising only answer and EOS while verifying causal loss shifting; (D) keep SmolOCR's provisional **2×2 / 256-position / two-layer MLP** connector rather than silently replacing it with nanoVLM's 4×4 default. These are design choices to implement and test, **not observed trained-model results**.
+
+**Next agent: Codex, after Russell reviews and merges the planning PR.** Read the full [Phase 1B PR 6B implementation contract](../docs/PHASE_1B_PREPROCESSING_CONTRACT.md), `AGENTS.md`, prior [PR #31 evidence](../results/phase1b-parity/README.md), and current `main`. Build separate reusable CPU image/sequence modules, regression tests, configuration and a reproducible implementation/results PR; update both educational guides, learning log and this handoff when actual findings exist. Do not overwrite prior CPU evidence. **This planning PR changes no preprocessing code and does not execute the new contract.** Do not infer the future real-data PR 6 is unblocked.
+
+**Scope:** fictional CPU fixtures and verified **offline reuse** of the previously approved local assets only; **no additional downloads or paid compute** are approved here. Source rights and full benchmark isolation remain unresolved. No real data, model weights, Colab, Drive/WSL2 transfer, GPU/H100/Modal or training.
+
+## Phase 1B PR 6A · CPU evidence merged in PR #31
 
 Russell and ChatGPT agreed on the [bounded assignment](../docs/PHASE_1B_CPU_PARITY_CHECK.md) merged in [PR #30](https://github.com/xqzr2000/Russells_SmolOCR/pull/30) at [126c4a6](https://github.com/xqzr2000/Russells_SmolOCR/commit/126c4a636cbbd4a180d0e8a78995ba1fbcde3cd7). [Results PR #31](https://github.com/xqzr2000/Russells_SmolOCR/pull/31) · [Implementation 8afcbbe](https://github.com/xqzr2000/Russells_SmolOCR/commit/8afcbbe19be9d50c58d831318c2def6af3e5fdb7) · [evidence and commands](../results/phase1b-parity/README.md) · [diagnostic](../results/phase1b-parity/diagnostic.json) · [tests](../tests/test_phase1b_parity.py).
 
@@ -11,7 +19,7 @@ Russell and ChatGPT agreed on the [bounded assignment](../docs/PHASE_1B_CPU_PARI
 - **Audit.** 44 focused passes including offline replay. Broader environment 146 passed with five skips. Locked sync and Ruff could not run offline. PyArrow suites and optional marimo render remain unchecked here. [Transfer ledger](../results/phase1b-parity/transfer.json) records 92,645,136 file bytes, 94,093,627 including the Git pack. Additional paid compute USD 0. No weights, real-source or benchmark downloads, Drive, WSL2, Colab, GPU or Modal. No additional download authorization follows from this check.
 - **Next after review and merge.** Russell and ChatGPT should decide the resize cap versus forced enlargement, pixel normalization, grouping, token boundaries and implications for filtering. Then select one bounded source for permission and mapping review. No source is cleared. [PR 6](#exact-next-assignment--phase-1b-pr-6-is-gated) remains blocked. Do not expand, acquire data or train.
 
-**Next agent.** Read [AGENTS.md](../AGENTS.md), this handoff and the [Phase 1B plan](../docs/PHASE_1B_RESEARCH_PLAN.md) from latest merged main. Verify open PRs, local changes and new decisions before acting. If 6A is pending, handle review feedback in its branch. Preserve the original observations and distinguish any new evidence.
+**Earlier 6A handoff note.** PR #31 has merged; use the Phase 1B PR 6B assignment above for new work. Read [AGENTS.md](../AGENTS.md), this handoff and the [Phase 1B plan](../docs/PHASE_1B_RESEARCH_PLAN.md) from current merged main and verify open PRs and uncommitted work. Preserve the original 6A observations.
 
 [Who We Are](README.md#who-we-are) · [Phase 1A evidence](../results/phase1a/README.md) · [Source ledger](../docs/DATA_SOURCE_LEDGER.md) · [Model configuration](../configs/model.yaml) · [Educational guide](../notebooks/README.md)
 
@@ -74,7 +82,8 @@ Use the [private setup and checklist](../marimo/README.md) on fictional examples
 | **3** | Codex | Fictional marimo/SQLite browser flow tested, Russell’s phone check done (19 of 20 matched) |
 | **4** | Codex, Russell source approvals | Readiness reviewed, five sources blocked, full isolation planned |
 | **5** | Codex, Gemini Colab support | Local guarded CPU fixtures verified, unexecuted notebook, real inputs disabled |
-| **6A** | Codex, Russell reviews | Pinned CPU components checked on fictional cases, integration decisions pending |
+| **6A** | Codex, Russell reviewed | Pinned CPU components checked on fictional cases; PR #31 merged | 
+| **6B** | Codex, Russell reviews | Agreed geometry, SigLIP2 normalization, segment boundaries and 2×2 connector; **CPU implementation/tests pending** |
 | **6** | Russell Colab operator, Codex independent reviewer | Blocked until readiness and approval, then original evidence and audit |
 | **7** | Separately approved team workflow | 5k–10k attempted expanded study and independent audit; may split implementation/results |
 
