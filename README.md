@@ -80,7 +80,7 @@ What I take from it: **when a result looks surprising, check the measurement bef
 | **ChatGPT** | Plans milestones, explains concepts and reviews the evidence |
 | **Codex** | Builds and tests the scoring code, and independently checks the results |
 | **Colab agent** (powered by Gemini) | Prepares the Colab notebooks and helps troubleshoot them |
-| **Claude** | Set up the repository and its first plans, and writes documentation and study notes |
+| **Claude** | Reviews all the work once in a while. Set up the repository and its first plans, and writes documentation and study notes |
 
 Our work moves in one direction: **plan → approve → build → run → independent review → merge.** Whoever ran an experiment is never the only one to check it. [How we collaborate](agent-handoff/README.md) records who did what, what went wrong and what we changed.
 

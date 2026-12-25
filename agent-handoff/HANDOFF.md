@@ -55,7 +55,7 @@ Russell and ChatGPT agreed on the [bounded assignment](../docs/PHASE_1B_CPU_PARI
 
 ## Team and authorization
 
-**Russell** decides objectives, source-specific retrieval, cloud storage, WSL2 data transfer and compute; operates Colab; reviews/merges each PR. **ChatGPT** researches and plans with Russell and periodically reviews learning. **Codex** implements/tests and independently audits saved evidence, drafts technical and educational PRs. **Gemini-powered Colab agent** prepares/troubleshoots notebooks Russell operates. **Claude** contributed initial repository and earlier educational work. Follow [writing rules](../docs/WRITING_CONVENTIONS.md): natural `we` collaboration, named credit, `I` only for Russell's personal adopted reflections. No direct main pushes or agent-driven merges.
+**Russell** decides objectives, source-specific retrieval, cloud storage, WSL2 data transfer and compute; operates Colab; reviews/merges each PR. **ChatGPT** researches and plans with Russell and periodically reviews learning. **Codex** implements/tests and independently audits saved evidence, drafts technical and educational PRs. **Gemini-powered Colab agent** prepares/troubleshoots notebooks Russell operates. **Claude** reviews all the work once in a while and reports findings to Russell; contributed initial repository and earlier educational work. Follow [writing rules](../docs/WRITING_CONVENTIONS.md): natural `we` collaboration, named credit, `I` only for Russell's personal adopted reflections. No direct main pushes or agent-driven merges.
 
 ## Agreed Phase 1B facts for the next agent
 
