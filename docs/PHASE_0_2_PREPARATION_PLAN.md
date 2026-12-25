@@ -55,6 +55,9 @@ Use greedy decoding with explicitly recorded model-specific prompt/format and a 
 
 ## Phase 1 — CPU dataset engineering and 5k–10k pilot
 
+**Updated Phase 1B direction (December 25, 2026 UTC):** The staged [Phase 1B research plan](PHASE_1B_RESEARCH_PLAN.md) and [current complete handoff](../agent-handoff/HANDOFF.md) supersede the older general Phase 1B suggestions below. Russell and ChatGPT agreed on 23 choices: fictional CPU tokenizer/vision and marimo tests first; up to **500 attempted examples** (~100/source) with **60-minute CPU-preparation** and **10-GiB temporary disk** hard stops; full held-out benchmark safeguards; per-source rights and separate download approval; independent review before a separately authorized **5k–10k** expansion. The planning PR authorizes no data retrieval, Google Drive transfer or GPU. Source-specific training clearance is separate from completing research.
+
+
 **Updated operational scope (December 24, 2026):** [the detailed Phase 1A CPU contract](PHASE_1A_DATA_ENGINEERING.md), [source-permissions ledger](DATA_SOURCE_LEDGER.md) and [self-contained agent handoff](../agent-handoff/HANDOFF.md) supersede this section where more specific. Phase 1A starts on CPU using **generated/approved fixtures only**, and its implementation does not authorize real downloads, GPU, Drive upload or Modal. Russell can approve an immutable **license-cleared prepared-shard cache** in Google Drive for Phase 1B; Colab CPUs preprocess locally under `/content`, then upload bundled, hashed, versioned shards. Never read thousands of examples individually from Drive during GPU training. For future Modal H100 work, arrange an approved, measured transfer to locally accessible storage rather than assuming mounted Drive. A100-40GB remains the intended Phase 2 training pilot; if only L4 is available, continue Phase 1 on CPU or request a **narrower** Phase 2 micro-probe, not a silent A100 replacement.
 
 
