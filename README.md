@@ -6,7 +6,7 @@ This is my first multimodal project. The goal is a vision-language model (VLM) t
 
 ![Animated example of the goal: a picture of a small fruit table is cut into patches, passes through the SigLIP2 vision encoder, a small adapter and the SmolLM2 language model, and comes out as an HTML table.](docs/assets/image-to-table.svg)
 
-> **Where we are, December 24, 2026:** SmolOCR itself is not trained yet. We have built the scoring tools and tested four published OCR models on the same 50 images. The planned training budget is USD 350 of rented H100 time, and USD 0 of it is spent.
+> **Where we are, December 25, 2026:** SmolOCR itself is not trained yet. We have built the scoring tools, tested four published OCR models on the same 50 images and [verified the data pipeline on five synthetic examples](results/phase1a/README.md). The planned training budget is USD 350 of rented H100 time, and USD 0 of it is spent.
 
 **Short on time?** Read [why I started](#why-i-started-this) and [what we found](#what-we-have-done-so-far), about three minutes together. Then pick the part closest to your work:
 

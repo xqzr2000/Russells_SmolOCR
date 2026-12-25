@@ -4,9 +4,9 @@ Start with [the current handoff](agent-handoff/HANDOFF.md) (complete next-agent 
 
 ## Authority and roles
 
-- **Russell** chooses project goals, runs/authorizes Colab, approves compute and downloads, reviews and merges every PR, and decides whether to advance. Do not infer approval from a proposal, a notebook cell, or an existing Modal configuration.
-- **ChatGPT** is the planning, research, teaching, and review partner. Prepare milestone plans, explanations, handoffs, and evidence reviews. Do not claim to have operated Colab or Modal.
-- **Codex** implements and tests the Python harness, fixes code under review, checks executed evidence against the merged plan, and opens code/results PRs. Distinguish its independent CPU checks from GPU reruns.
+- **Russell** chooses project goals, runs/authorizes Colab, approves compute and downloads, makes final editorial decisions, reviews and merges every PR, and decides whether to advance. Do not infer approval from a proposal, a notebook cell, or an existing Modal configuration.
+- **ChatGPT** leads research and planning with Russell. After related PRs merge or a phase concludes, review the findings and lessons together. Edit the educational writing and update future plans as needed. Do not claim to have operated Colab or Modal.
+- **Codex** implements and tests the Python harness, fixes code under review, checks executed evidence against the merged plan, and opens code/results PRs. Codex is the primary technical writer for both educational READMEs, implementation notes, results reports and the learning log. Distinguish its independent CPU checks from GPU reruns.
 - **Colab agent (powered by Gemini)** prepares and troubleshoots Colab notebooks at an exact merged commit; Russell authorizes and operates the session. Preserve the original executed notebook, run outputs, deviations, and failures.
 
 All changes go through PRs; **never push directly to `main` or merge without Russell's review**. A planning PR is not approval to run code with paid GPUs.
@@ -16,7 +16,13 @@ All changes go through PRs; **never push directly to `main` or merge without Rus
 1. The current `main` commit and merged, milestone-specific plans govern experiments.
 2. This file holds standing rules; [`agent-handoff/HANDOFF.md`](agent-handoff/HANDOFF.md) is the **single mutable status/handoff**. Update it in the same PR when milestones change.
 3. [`docs/learning-log.md`](docs/learning-log.md) is the dated learning record; [`docs/training-cost.md`](docs/training-cost.md) holds the budget, estimates and actuals; [`docs/handoff.md`](docs/handoff.md) is the **original historical handoff** and must not be silently rewritten.
-4. Preserve Russell's updated main README's personal narrative and its contrast between accessible open weights and scarce training compute; only update verified project progress unless Russell explicitly requests rewriting. The results and notebook learning guide are collaborative, continuously reviewed as work progresses. See [writing/authorship convention](docs/WRITING_CONVENTIONS.md). Use `we` for real collaboration, `I` only for Russell's own adopted experience; identify agent-specific contributions and experimental operators.
+4. **Root `README.md` is progress-only.** Update verified status when it changes. Preserve Russell's voice, structure, personal story and motivation, including the contrast between accessible open weights and scarce training compute. Any other edit requires Russell's explicit request.
+
+## Educational writing in milestone PRs
+
+- When a milestone yields a meaningful discovery, Codex updates **both** [results](results/README.md) and the [learning guide](notebooks/README.md) in that PR. Show what the evidence supports in results. Teach how the idea works in the guide. Cross-link the evidence, implementation and tests.
+- Write for readers with basic programming skills and limited ML experience. Help employers and recruiters see Russell's learning through real decisions, trade-offs and checks. Credit the actual operator, implementer and reviewer. Follow the [writing conventions](docs/WRITING_CONVENTIONS.md).
+- Russell reviews and merges. Periodic editorial review with ChatGPT follows the merge. Routine PRs can proceed without waiting for that discussion. The agent completing a milestone updates the handoff with the evidence and the next unresolved question.
 
 ## Plan → execute → independent review → merge
 
