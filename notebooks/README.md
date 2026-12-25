@@ -14,6 +14,7 @@ You can follow the examples with basic programming knowledge. The numbers below 
 | [0B · Baselines](../results/phase0b/README.md) | See what published models can already read | Four L4 runs, 200 predictions reviewed |
 | [1A · Preparation](../results/phase1a/README.md) | Make it possible to rebuild the same examples | CPU replay checked in two Python environments |
 | [1B · Counting positions](../results/phase1b-fixtures/README.md) | Check what uses space before cutting an answer short | CPU simulation on eight fictional examples |
+| [1B · Human review](../results/phase1b-review/README.md) | Catch a wrong label without losing the original | Fictional browser flow tested, iPhone check pending |
 | [1B and 2 · Pilot and rehearsal](../agent-handoff/HANDOFF.md) | Find out what fits in memory and what training might cost | Real data and model tests await approval |
 
 ## 1. What are we trying to read?
@@ -203,13 +204,27 @@ Codex built a [five-line exercise](../tests/fixtures/data/lines.jsonl) on CPU. A
 
 [Try the CPU exercise and inspect the evidence](../docs/phase1a-example/README.md)
 
+### Why keep a wrong answer?
+
+A table in a picture says **34 pens**. The supplied answer says **35**. Both are valid numbers, and either one passes a basic HTML check. If we train with 35, we reward the model for copying the wrong number. If we immediately replace 35 with 34, how will we know whether the original source had a problem or a reviewer misread the image?
+
+![The fictional table reads 34. The locked label says 35. The proposed edit previews 34.](../results/phase1b-review/desk.png)
+
+We split the decision into three actions. On the phone, mark the label incorrect and choose a reason. On desktop, compare the original with a proposed correction. In a separate pass, look at the image again and confirm or return the proposal. **Quarantine** means even a confirmed change stays separate from training data until the remaining checks pass.
+
+The [SQLite code](../src/smolocr/review/store.py) keeps an ordered history. A mistaken tap and its undo leave two entries. To reconstruct the current answer, we follow the entries in order. If two open tabs try to save different edits, the second attempt gets a conflict record. We can still inspect both proposals.
+
+**Why did 26 events count as 20 examples?** The [browser exercise](../scripts/check_review_browser.py) recorded a tap and undo, 20 judgments, two blind repeats, a proposal and its confirmation. The repeats ask the same reviewer to judge a card again without seeing the earlier choice. A disagreement can reveal an ambiguous question. Counting that card twice would exaggerate our coverage. In a real study we would also separate difficult cases from randomly sampled ones.
+
+[Try the fictional exercise](../docs/review-app.md) · [Inspect the browser results](../results/phase1b-review/README.md) · [Test the failure cases](../tests/test_review.py)
+
 ## 7. Why train the projector first?
 
 The proposed first stage freezes the vision encoder and language model. Their weights stay fixed while training updates the projector. That keeps the first learning question narrow. Can the new connector teach the language model to use the image features?
 
 In the proposed second stage, training would update all three parts, using a smaller learning rate for the vision encoder. This gives the system more flexibility to adapt to tables and formulas. It also requires memory for more gradients and optimizer state. A small pilot will need to check memory, training progress, checkpoint recovery and whether answers improve on held-out examples.
 
-Next we’ll [test a human review app on fictional examples](../agent-handoff/HANDOFF.md). Real input permissions, benchmark overlap and sequence lengths are still open. No SmolOCR weights have been trained.
+Next we’ll [check source permissions and how to keep evaluation pages out of training](../agent-handoff/HANDOFF.md). Real input permissions, benchmark overlap and sequence lengths are still open. No SmolOCR weights have been trained.
 
 [Detailed execution gates](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Historical full proposal and budget assumptions](../docs/PROJECT_BACKGROUND.md).
 

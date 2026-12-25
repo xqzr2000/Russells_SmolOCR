@@ -1,6 +1,6 @@
 # SmolOCR — Current complete agent handoff
 
-**December 25, 2026 UTC.** Phase 1A CPU replay verified. Russell and ChatGPT's [23 Phase 1B decisions](../docs/PHASE_1B_RESEARCH_PLAN.md) are merged. Codex has tested [simulated sequence accounting](../results/phase1b-fixtures/README.md) on CPU. **Next assignment after Russell merges this work is the fictional human review app.** Real tokenizer and processor behavior, source rights and training readiness remain open. No model assets, real dataset retrieval, Drive cache, Colab, GPU or H100 spending is authorized here.
+**December 25, 2026 UTC.** Phase 1A CPU replay verified. Russell and ChatGPT's [23 Phase 1B decisions](../docs/PHASE_1B_RESEARCH_PLAN.md) are merged. Codex has tested [simulated sequence accounting](../results/phase1b-fixtures/README.md) on CPU. Codex tested the [fictional review app](../results/phase1b-review/README.md) in Chromium. **After merge, Russell tests iPhone Safari and Codex reviews source rights and benchmark isolation.** Real tokenizer and processor behavior, source rights and training readiness remain open. No model assets, real dataset retrieval, Drive cache, Colab, GPU or H100 spending is authorized here.
 
 **Next agent:** read [AGENTS.md](../AGENTS.md), this handoff and the [Phase 1B plan](../docs/PHASE_1B_RESEARCH_PLAN.md) from the **latest merged main**, check open PRs and uncommitted work, then follow the full assignment here. Russell should need to provide only the repository URL, not a separate pasted prompt.
 
@@ -8,6 +8,7 @@
 
 ## Verified history and limitations
 
+- Phase 1B PR 3 ([GitHub #23](https://github.com/xqzr2000/Russells_SmolOCR/pull/23)) · Based on [50b7d6c](https://github.com/xqzr2000/Russells_SmolOCR/commit/50b7d6cb88ff136e42dcf4b6818fa0804287b9c0), merge of [PR #22](https://github.com/xqzr2000/Russells_SmolOCR/pull/22). [App](../apps/review.py), [SQLite history](../src/smolocr/review/store.py), [browser evidence and commands](../results/phase1b-review/README.md). A 390 × 844 Chromium touch session plus a fresh desktop session produced 26 scripted events covering 20 fictional cards and two blind repeats. A confirmed correction stayed quarantined. Full suite 170 passed, one optional Torch skip. Ruff passed. No GPU spend. Human consistency, Windows/WSL2 and iPhone Safari remain unverified.
 - Base for the fixture work was [b29bd0f](https://github.com/xqzr2000/Russells_SmolOCR/commit/b29bd0f43d8c737572c4784a94c92f5f5a5d5a17), merge of [PR #21](https://github.com/xqzr2000/Russells_SmolOCR/pull/21) after [PR #20](https://github.com/xqzr2000/Russells_SmolOCR/pull/20). Verify the live merge SHA and open PRs before continuing.
 - Phase 1B PR 2 ([GitHub #22](https://github.com/xqzr2000/Russells_SmolOCR/pull/22)) · [Meter](../src/smolocr/measurement.py), [tests](../tests/test_measurement.py) and [CPU evidence](../results/phase1b-fixtures/README.md). Eight fictional records replayed byte for byte. Seven measured, one blank rejected. A 3,000-position answer on seven tiles took 4,805 simulated positions. The [cost table](../docs/training-cost.md) instead uses 3,000 for the combined length. Keep both cases separate. Full suite 152 passed, one optional Torch skip, Ruff passed. Additional H100 cost USD 0.
 - [Candidate revisions and Git blob IDs](../configs/phase1b-candidates.json) came from public metadata alone. Russell agreed to record nanoVLM `4e0c096` as a candidate and defer real image tags and start/end rules. The base SmolLM2 and SigLIP2 revisions are candidates too. Real byte hashes, intended fork, added vocabulary, token boundaries and resize/tiling parity require confirmation and separate asset approval. Preserve simulated labels.
@@ -32,18 +33,21 @@
 8. **Drive:** approved **prepared** Parquet/image archive bundles, manifest SHA256 and small logs may be cached after separate source/storage approval; no raw archive by default. Colab CPU prepares on `/content`; only rights-permitted bounded review data transferred to WSL2 after checksum verification. Drive isn't training hot path. Modal H100 cannot be assumed to read Drive; any later transfer and paid compute need new approval.
 9. **Evidence/acceptance:** research may be complete with explicitly blocked sources or negative findings; a source is **training-cleared only after separate verified rights, quality/edits, complete held-out exclusion and Russell's explicit decision**. Stage 2 GPU/A100/L4 and Modal H100 remain separately gated, not part of Phase 1B.
 
-## Exact next assignment — Codex PR 3
+## After merge · Russell’s device check
 
-Build a **fictional, CPU-only human review app** in a separate PR. Can Russell judge an OCR answer quickly on a phone and propose a correction later without losing the original evidence?
+Use the [private setup and checklist](../docs/review-app.md) on fictional examples only. Check login, portrait fit, zoom, reasons, undo, advancing, restart, hidden prior labels and desktop correction. Record device, iOS and issues. No LAN test was performed by Codex. Resolve issues before using real images. Keep local SQLite and credentials outside Git and Drive.
 
-1. Check latest merged main, open PRs and working tree. Read [AGENTS.md](../AGENTS.md), [Phase 1B plan §A](../docs/PHASE_1B_RESEARCH_PLAN.md), [Phase 1A schema](../src/smolocr/data/schema.py), [SideKick's labeling guide](https://github.com/xqzr2000/YouTube-SideKick/blob/main/docs/labeling-app-guide.md) and [WSL2 LAN setup](https://github.com/xqzr2000/YouTube-SideKick/blob/main/docs/setup-windows-wsl2.md#8-label-from-another-device-on-your-network-the-chromebook).
-2. Implement a testable Python queue and SQLite backend with a thin mobile-friendly marimo UI. Generate fictional image/target pairs for text, HTML tables and LaTeX. Use actual readable examples for judgments. The accounting fixtures above are geometry markers. Keep local SQLite outside Git and Drive.
-3. On mobile show image, zoom, target, one-tap correct/incorrect/uncertain/skip, reasons, progress and undo. Preserve source/stratum queues. Generate a reproducible 10% blind repeat queue, hide prior decisions and corrections, log repeats separately and exclude repeats from unique counts.
-4. On desktop compare original and proposed labels, preview HTML/LaTeX safely and support a separate confirmation pass. Never overwrite originals or training shards. Quarantine proposed corrections and record conflicts. Log each judgment/correction with source, revision, build and sample IDs, image and target digests, stratum, session, reviewer, timestamp, reason and state. A second pass by the same person measures consistency.
-5. Test queue stability, transactions, undo, restart, edits, conflicts, blind-mode privacy, escaping/XSS, permissions and import/export hashes. Run local browser and mobile viewport smoke checks on fictional items. Document password-protected Windows 11/WSL2 setup on proposed port 2719, trusted home Wi-Fi only, mirrored networking/firewall as needed. No public tunnels or port forwarding. HTTP is unencrypted. Russell personally tests iPhone Safari after merge, before real images.
-6. Record fresh pytest, Ruff and browser evidence, environment, failures, limitations and resources. Update this handoff and learning log, plus both educational READMEs for discoveries. Preserve Russell's root narrative. Open a PR for Russell and leave it unmerged. No real data, source permissions, storage or compute decisions in this PR.
+## Exact next assignment — Codex PR 4
 
-**Acceptance** requires reproducible CPU tests, a usable fictional review flow, intact audit history and documented limitations. Distinguish browser emulation from Russell's own device test. Next separate work is PR 4 source rights and benchmark exclusion.
+Review **source rights, native mappings and full benchmark isolation** in a separate PR. This is a readiness review. It grants no permission to retrieve or process real samples.
+
+1. Verify current main, open PRs and uncommitted work. Read [AGENTS.md](../AGENTS.md), [Phase 1B plan §B](../docs/PHASE_1B_RESEARCH_PLAN.md), [permissions ledger](../docs/DATA_SOURCE_LEDGER.md), [Phase 1A input contract](../docs/phase1a-example/README.md), [local adapters](../src/smolocr/data/sources.py) and [evaluation method](../docs/PHASE_0A_EVALUATION.md).
+2. Review public release metadata and terms for each planned source. Check FineWeb-Edu subset and renderer/font rights for lines and blocks, olmOCR-mix-1025 original PDF rights, page DPI and extraction, PubTabNet image rights and HTML alignment, UniMER-1M image rights and LaTeX fidelity. Exclude HME100K. Link primary evidence with dates. Record candidate revisions, available hashes, unresolved mappings and blockers. Never invent a file digest.
+3. Keep real sources at `needs_review` pending verified terms and Russell’s separate source-specific decisions. Distinguish local processing, training, derivatives, attribution, retention, Drive, review copies on WSL2 and publication. Ask one question at a time if needed. No dataset or model downloads, Drive actions, pilot or compute launches.
+4. Specify how to exclude **all OmniDocBench v1.5** using pinned annotations, original pages/crops, document families, raw and pixel hashes, cross-source/split checks and manual review of near-match candidates. Assess the cost of quadratic comparison with fictional CPU checks where useful. Missing coverage remains `benchmark_coverage=uncleared` and `training_cleared=false`.
+5. Report verified facts, blocked operations and next approval needs. Update this handoff and learning log, plus both educational guides for meaningful discoveries. Record fresh test/lint results for code and check links. Preserve the root narrative. Open a separate PR for Russell and leave it unmerged.
+
+**Acceptance** requires an evidence-backed disposition for each source, mapping gaps and a full isolation plan. Blocked sources stay blocked. PR 5 covers guarded CPU pilot tooling separately. Real preprocessing parity and actual retrieval still require approval.
 
 ## Remaining milestone PR sequence
 
@@ -51,7 +55,7 @@ Build a **fictional, CPU-only human review app** in a separate PR. Can Russell j
 | --- | --- | --- |
 | **1** | Russell + ChatGPT | Research plan and handoff merged in #21 |
 | **2** | Codex | Simulated CPU accounting and fixture evidence above |
-| **3** | Codex | marimo/SQLite human-review system, fictional app tests |
+| **3** | Codex | Fictional marimo/SQLite browser flow tested, Russell’s phone check pending |
 | **4** | Codex, Russell source approvals | Exact data/rights, native mappings and full benchmark isolation plan |
 | **5** | Codex, Gemini Colab support | Guarded, bounded CPU 500-attempt pilot tooling; no automatic run |
 | **6** | Russell Colab operator, Codex independent reviewer | Original CPU pilot evidence, hashes/statistics, blockers and expansion recommendation |
@@ -61,6 +65,6 @@ Codex maintains this one **self-contained handoff** after each milestone; Russel
 
 ## Reproducibility and safety reminders
 
-See the [Phase 1A checksums](../results/phase1a/README.md#reproduce-the-review) and [Phase 1B replay commands](../results/phase1b-fixtures/README.md#reproduce-locally). Codex should report actual `uv run --locked --extra data pytest -q` and `uv run --locked ruff check .` in new implementation PRs. Do not blindly re-execute archived Colab notebooks (they can trigger external files, Drive and GPU). All original experiment evidence remains unchanged.
+See the [Phase 1A checksums](../results/phase1a/README.md#reproduce-the-review) and [Phase 1B replay commands](../results/phase1b-fixtures/README.md#reproduce-locally). For the review app add `--extra review` to pytest. Codex should report actual `uv run --locked --extra data pytest -q` and `uv run --locked ruff check .` in new implementation PRs. Do not blindly re-execute archived Colab notebooks (they can trigger external files, Drive and GPU). All original experiment evidence remains unchanged.
 
 For Phase 2 GPU training: Colab **A100-40GB preferred** only with separate Russell authorization; L4 can support only separately approved memory-safe smaller work, never silently substitute; A100-80GB needs justification. **H100 remains locked** and `modal_apps/train.py` is unfinished. No model-performance claim is authorized by a Phase 1B CPU fixture test. Full phase gates and rights rules are in [the plan](../docs/PHASE_1B_RESEARCH_PLAN.md) and [AGENTS.md](../AGENTS.md).

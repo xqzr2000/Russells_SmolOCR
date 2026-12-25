@@ -32,3 +32,7 @@ wandb/
 # Track the CPU pipeline and its fictional inputs, keep dataset directories ignored.
 !src/smolocr/data/
 !tests/fixtures/data/
+
+# Local human review state and marimo caches
+*.sqlite3*
+__marimo__/
