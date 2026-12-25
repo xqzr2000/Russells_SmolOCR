@@ -17,6 +17,7 @@ That distinction matters for the [question behind SmolOCR](../README.md#the-ques
 | Will a 3,000-token page fit? | [Two simulated totals of 3,000 and 4,805](phase1b-fixtures/README.md) | Record answer length and complete sequence length separately. |
 | Can we resume review in another browser session? | [A fresh browser session reopened the same local ledger](phase1b-review/README.md) | Keep the original label and verify each proposal separately. |
 | Can we start collecting training examples? | [Five sources reviewed, zero cleared](phase1b-readiness/README.md) | Resolve rights, mapping and benchmark gaps before acquisition. |
+| Does a rejected example use up an attempt? | [A pause on a blank ninth example preserved all 25 attempts](phase1b-pilot/README.md) | Keep attempts, measured lengths and stored records separate. |
 
 Russell chose the research question and budget, operated Colab with the Gemini-powered Colab agent and reviewed the evidence. ChatGPT worked with Russell on the research plan. Codex implemented the evaluator and data pipeline, checked the saved outputs independently and wrote this analysis.
 
@@ -147,6 +148,14 @@ We also checked whether our original exam was protected. All 48 page hashes behi
 
 [Read the evidence](phase1b-readiness/README.md) · [Work through the comparison](../notebooks/README.md#could-the-model-have-seen-the-answer-before) · [CPU probe](../scripts/probe_review_pairs.py) · [Tests](../tests/test_source_readiness.py)
 
+## Phase 1B · Why did 25 attempts produce 23 lengths and 22 records?
+
+Codex ran a fictional CPU rehearsal. A blank label and malformed HTML failed before counting. A duplicate image passed the length check, then failed screening. A 4,805-position page exceeded the simulated limit and stayed intact for analysis. Dropping it would have hidden the only overflow.
+
+We paused a second run just after the blank label. After resuming, **32 files matched** the uninterrupted run, including the four shard files. The complete pair log also survived. The 66 similarity candidates still need judgment. No real sources entered either run.
+
+[Reproduce the run](phase1b-pilot/README.md) · [Count the attempts](../notebooks/README.md#which-examples-count) · [CPU safeguards](../src/smolocr/pilot/runner.py) · [Tests](../tests/test_pilot.py)
+
 ## Where the evidence lives
 
 | Item | Purpose |
@@ -159,10 +168,11 @@ We also checked whether our original exam was protected. All 48 page hashes behi
 | [Phase 1B simulation](phase1b-fixtures/README.md) | Counts by component, CPU resources, replay commands and limits on interpretation |
 | [Phase 1B review app](phase1b-review/README.md) | Mobile and desktop screenshots, audit checks and browser commands |
 | [Phase 1B source review](phase1b-readiness/README.md) | Published hashes, mapping gaps, full benchmark exclusion plan and fictional comparison costs |
+| [Phase 1B guarded rehearsal](phase1b-pilot/README.md) | Fictional attempts, percentiles, CPU limits, resume receipts and full pair log |
 | [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records for inspection only |
 | [Learning log](../docs/learning-log.md) | What changed, what went wrong and what we learned |
 | [Phase 0–2 plan](../docs/PHASE_0_2_PREPARATION_PLAN.md) | Future gates; planned activities are not results |
 
 ## What comes next
 
-The [next assignment](../agent-handoff/HANDOFF.md) is to build safeguards for a bounded CPU pilot. Russell still needs to [try the fictional review app on iPhone](../docs/review-app.md). Each real source, model asset and transfer requires a separate decision. [The plan](../docs/PHASE_1B_RESEARCH_PLAN.md) caps the first pilot at 500 attempts, including rejections.
+The [next decision](../agent-handoff/HANDOFF.md) is whether any source can meet the requirements for a small real pilot. The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is an unexecuted fixture rehearsal. Russell still needs to [try the fictional review app on iPhone](../docs/review-app.md). Each real source, model asset and transfer requires a separate decision. [The plan](../docs/PHASE_1B_RESEARCH_PLAN.md) caps the first pilot at 500 attempts, including rejections.
