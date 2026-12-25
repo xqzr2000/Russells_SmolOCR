@@ -2,19 +2,19 @@
 
 **December 25, 2026 UTC.** Phase 1A CPU replay verified. Russell and ChatGPT's [23 Phase 1B decisions](../docs/PHASE_1B_RESEARCH_PLAN.md) are merged. Codex has tested [simulated sequence accounting](../results/phase1b-fixtures/README.md) on CPU. Codex tested the [fictional review app](../results/phase1b-review/README.md) in Chromium. **Codex reviewed source readiness. All five sources remain blocked.** Codex tested [guarded CPU tooling](../results/phase1b-pilot/README.md) locally with fictional data. **PR 6 is blocked pending readiness and separate approval.** The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is unexecuted and fixture-only. Russell completed the [iPhone check](../results/phase1b-review/README.md#russells-iphone-check) on fictional cards on December 24, 2026, Pacific time: 19 of 20 judgments matched the known answer. Codex checked the proposed CPU preprocessing and loss path. Integrated model behavior, real distributions, rights and training readiness remain open.
 
-## Next step — Step 1 CPU model-connection plan pending Russell's merge
+## Next step — finish CPU checks before review
 
-**Planning review only.** Russell and ChatGPT settled model-connection decisions A and B on December 25, 2026. See the proposed [Step 1 CPU model-connection plan](../docs/PHASE_1B_CPU_MODEL_CONNECTION_PLAN.md) and [Claude's findings 1–4](reviews/2026-12-25-before-connecting-the-model.md). **This documentation-only plan is not implementation approval until Russell reviews and merges the PR.** Codex must not begin the assignment before the merge. The plan PR changes no runtime code or data.
+[PR #37](https://github.com/xqzr2000/Russells_SmolOCR/pull/37) merged at [3cc47be](https://github.com/xqzr2000/Russells_SmolOCR/commit/3cc47bef777cb8748e2c91077e75247a0f585746). Codex drafted the [Step 1 implementation and evidence](../results/phase1b-connection/README.md). Four checks passed. Five model tests, the locked suite and lint remain blocked by missing dependencies. A proposed Colab CPU review of draft f4e12d6 needs Russell's explicit exception to the local-only and merged-revision rules. Preserve all outputs and stop on any missing package or failure.
 
-**Approved design decisions to implement only after that merge:**
+**Approved design decisions from the [merged plan](../docs/PHASE_1B_CPU_MODEL_CONNECTION_PLAN.md)**
 
 - **A — Input-only spatial tags.** Initialize 65 distinct seeded tag rows at a scale comparable to base embeddings. Train the adapter and **only present tag rows**; retain original SmolLM2 base token embeddings and tied output head **frozen, untouched and 49,152-wide**, despite the tokenizer's 66 registered markers (49,218 IDs). Route all 65 tags through a separate **input-only** table; the remaining image marker is a visual placeholder. **No marker output classes** may be scored or generated. Text-loss gradients may reach present tag inputs *through the frozen decoder*, never through output-marker classes. Under the provisional four-local-tile cap, only nine distinct tag identities may arise across layouts; a one-tile image uses only the overview tag. Later adapter-training proposals must contain split images and report which tags actually trained.
 - **B — Normalized spatial features.** Use SigLIP2's final post-layer-normalized `last_hidden_state`, **never pooler output**. Add trainable `LayerNorm(1152)` **before** the existing 2×2 patch merge and MLP. A quality benefit has **not** been established.
 
 | Order | Work | Status and authorization |
 | --- | --- | --- |
-| **1-plan** | Russell reviews/merges the **documentation-only** CPU integration milestone plan | **Pending review.** No implementation authorization while unmerged |
-| **1-implement** | After plan merge, Codex fixes review findings 1–4 and tests connected small **random-weight** vision → adapter → decoder on local CPU, including gradients, visual/tile sensitivity, generation and adapter/tag checkpoint parity | **Blocked until plan merge.** No pretrained weights, new downloads or paid compute |
+| **1-plan** | Russell reviews/merges the **documentation-only** CPU integration milestone plan | Merged in #37 |
+| **1-implement** | After plan merge, Codex fixes review findings 1–4 and tests connected small **random-weight** vision → adapter → decoder on local CPU, including gradients, visual/tile sensitivity, generation and adapter/tag checkpoint parity | **Draft, model checks pending.** No pretrained weights, new downloads or paid compute |
 | **2** | Future pretrained-image check and memory measurement on L4 | **Not approved.** Separate exact download + compute approval, limits and merged Step 1 evidence required |
 | **3** | Future small adapter-plus-tag training on our own split/tiled images | **Not approved.** Must report observed/updated tag IDs and receive separate approval |
 | **4** | Future full fine-tuning rehearsal on A100-40GB | **Not approved** |

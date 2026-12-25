@@ -4,6 +4,10 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · Separating prompt construction from model execution
+
+Codex implemented Russell and ChatGPT’s input-only tag design after #37. Four [offline checks](../results/phase1b-connection/README.md) passed with fictional images. Missing Torch blocked the model tests. Moving the perceptual hashing import into its caller let text validation run independently. Both weight digests came from repository metadata. No model bytes or paid compute were used.
+
 ## 2026-12-25 · What would break when we connect the model
 
 - Russell asked Claude to review all the work before we connect SigLIP2, the adapter and SmolLM2. [Findings and evidence](../agent-handoff/reviews/2026-12-25-before-connecting-the-model.md). CPU only, with random weights and a stand-in tokenizer.

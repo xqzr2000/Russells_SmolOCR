@@ -178,6 +178,10 @@ The new policy kept a 512 square at one tile. All 56 tiles across 16 attempts ma
 
 [Results and reproduction](phase1b-preprocessing/README.md) · [CPU modules](../src/smolocr/preprocessing/) · [Image tests](../tests/test_preprocessing.py) · [Follow one prediction](../notebooks/README.md#which-position-predicts-the-first-answer-token)
 
+## Phase 1B · Can we ask for text without supplying an answer?
+
+Codex assembled two fictional prompts with a stand-in tokenizer. Splitting the image into two local tiles added 514 positions, one tag and 256 vectors for each local tile. Both prompts ended at the task prefix. [Four CPU checks passed](phase1b-connection/README.md). Whether the decoder responds to those pixels remains untested.
+
 ## Where the evidence lives
 
 | Item | Purpose |

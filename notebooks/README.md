@@ -325,6 +325,12 @@ The [CPU rehearsal](../results/phase1b-pilot/README.md) tested those limits on f
 
 [Detailed execution gates](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Historical full proposal and budget assumptions](../docs/PROJECT_BACKGROUND.md).
 
+### Why can a model read a tile tag but never write one?
+
+Think of the overview tag as a location cue. The [input code](../src/smolocr/model/connection.py) gives it a separate learned vector. The output layer still has exactly 49,152 choices, so none of the 66 image markers can appear in the answer. A prediction error can travel backward through frozen decoder operations to the tag that helped make the prediction.
+
+SigLIP2 keeps one vector per patch after its final normalization. Pooling would erase the grid. The adapter applies its own learned normalization before grouping four neighboring patches. At the line break after `OCR:`, the decoder predicts the first answer token. During training we score only the positions predicting the answer and its end. During generation we stop the prompt at that line break and ask for one prediction. [See which checks have run](../results/phase1b-connection/README.md).
+
 ## Original executed Colab notebooks
 
 **Read only — do not click “Run all.”** The December 24 Phase 0B exports have active download and GPU settings. One includes a protobuf workaround. The December 25 CPU replay installs dependencies, mounts Drive and writes logs by default. Preserve the original outputs. [Phase 0B hashes](../results/phase0b/notebooks.sha256) · [Phase 1A hashes](../results/phase1a/originals.sha256)
