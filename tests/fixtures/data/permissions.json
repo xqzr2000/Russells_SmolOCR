@@ -1,0 +1,19 @@
+{
+  "source_id": "synthetic_lines",
+  "source_revision": "fiction-v1",
+  "license_record_id": "demo-v1",
+  "index_sha256": "5b2b05055366ce69cb357dc9fa6ef276d9cb7afa71949bfd67ac88972e6fa954",
+  "splits": [
+    "train"
+  ],
+  "subset": "five fictional tickets",
+  "publisher": "SmolOCR",
+  "provenance": "Locally authored fixture and Pillow default font",
+  "terms": "Repository fixture for CPU tests",
+  "underlying_rights": "reviewed_local_processing_allowed",
+  "attribution": "SmolOCR fixture, Pillow default font",
+  "storage_limits": "Local demonstration only",
+  "reviewer": "Codex (fixture only)",
+  "reviewed_at": "2026-12-24",
+  "decision": "allowed_for_local_pilot"
+}

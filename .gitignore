@@ -28,3 +28,7 @@ wandb/
 .vscode/
 .idea/
 .DS_Store
+
+# Track the CPU pipeline and its fictional inputs, keep dataset directories ignored.
+!src/smolocr/data/
+!tests/fixtures/data/

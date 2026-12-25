@@ -3278,6 +3278,7 @@ dependencies = [
 [package.optional-dependencies]
 data = [
     { name = "imagehash" },
+    { name = "lxml" },
     { name = "pillow" },
     { name = "pyarrow" },
     { name = "pypdfium2" },
@@ -3309,6 +3310,7 @@ requires-dist = [
     { name = "datasets", marker = "extra == 'train'", specifier = ">=3.0" },
     { name = "docling-core", marker = "extra == 'eval'", specifier = ">=2.109,<3" },
     { name = "imagehash", marker = "extra == 'data'", specifier = ">=4.3" },
+    { name = "lxml", marker = "extra == 'data'", specifier = ">=5.0" },
     { name = "lxml", marker = "extra == 'eval'", specifier = ">=5.0" },
     { name = "modal", specifier = ">=1.0" },
     { name = "pillow", marker = "extra == 'data'", specifier = ">=10.0" },

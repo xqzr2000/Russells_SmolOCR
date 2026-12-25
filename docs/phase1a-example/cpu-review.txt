@@ -1,0 +1,50 @@
+$ date -u
+Thu Dec 24 22:09:54 UTC 2026
+exit 0
+$ git rev-parse HEAD
+72a2047648537ca81066b2d382aca8a55d92c447
+exit 0
+$ uv --version
+uv 0.13.9 (x86_64-unknown-linux-gnu)
+exit 0
+$ uv sync --locked --group dev --extra data
+Resolved 121 packages in 1ms
+Checked 70 packages in 0.83ms
+exit 0
+$ uv run --locked --extra data pytest -q
+........................................................................ [ 57%]
+.....................................................                    [100%]
+125 passed, 1 skipped in 3.44s
+exit 0
+$ uv run --locked --extra data pytest -q -rs tests/test_data_pipeline.py tests/test_connector.py
+..............................................                           [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_connector.py:3: could not import 'torch': No module named 'torch'
+46 passed, 1 skipped in 3.35s
+exit 0
+$ uv run --locked ruff check .
+All checks passed!
+exit 0
+$ bash scripts/check_phase1a.sh
+{"accepted": 3, "benchmark_coverage": "uncleared", "build_id": "1fdf69389da5e89cc6c2c9e812ebccec7fc07709cffa98f4555d6bee85dfe8df", "candidate_pairs": 0, "command": "dry-run", "other_split_errors": {}, "rejected": {"duplicate_image": 1, "empty_target": 1}, "sampled": 5, "shards": 0, "training_cleared": false, "unlisted_pairs": 0}
+{"accepted": 3, "benchmark_coverage": "uncleared", "build_id": "1fdf69389da5e89cc6c2c9e812ebccec7fc07709cffa98f4555d6bee85dfe8df", "candidate_pairs": 0, "command": "prepare", "other_split_errors": {}, "rejected": {"duplicate_image": 1, "empty_target": 1}, "sampled": 5, "shards": 2, "training_cleared": false, "unlisted_pairs": 0}
+{"accepted": 3, "benchmark_coverage": "uncleared", "build_id": "1fdf69389da5e89cc6c2c9e812ebccec7fc07709cffa98f4555d6bee85dfe8df", "candidate_pairs": 0, "command": "prepare", "other_split_errors": {}, "rejected": {"duplicate_image": 1, "empty_target": 1}, "sampled": 5, "shards": 2, "training_cleared": false, "unlisted_pairs": 0}
+Identical files after reversing the records
+{"accepted": 3, "benchmark_coverage": "uncleared", "build_id": "1fdf69389da5e89cc6c2c9e812ebccec7fc07709cffa98f4555d6bee85dfe8df", "candidate_pairs": 0, "command": "verify", "other_split_errors": {}, "rejected": {"duplicate_image": 1, "empty_target": 1}, "sampled": 5, "shards": 2, "training_cleared": false, "unlisted_pairs": 0}
+{"accepted": 3, "benchmark_coverage": "uncleared", "build_id": "1fdf69389da5e89cc6c2c9e812ebccec7fc07709cffa98f4555d6bee85dfe8df", "candidate_pairs": 0, "command": "summarize", "height_px": {"max": 40, "p50": 39, "p90": 40, "p95": 40, "p99": 40}, "other_split_errors": {}, "rejected": {"duplicate_image": 1, "empty_target": 1}, "sampled": 5, "shard_bytes": 41536, "shards": 2, "source": "synthetic_lines", "split": "train", "target_characters": {"max": 23, "p50": 15, "p90": 23, "p95": 23, "p99": 23}, "task": "text", "training_cleared": false, "unlisted_pairs": 0, "width_px": {"max": 230, "p50": 182, "p90": 230, "p95": 230, "p99": 230}}
+audit.json: OK
+build.json: OK
+candidates.json: OK
+images/part-00000.tar: OK
+images/part-00001.tar: OK
+manifest.json: OK
+metadata/part-00000.parquet: OK
+metadata/part-00001.parquet: OK
+part-00000.json: OK
+part-00001.json: OK
+permissions.json: OK
+validation_summary.json: OK
+b9e040dfbc3955ba93c3e5d8f330142ca81df904784c295330c7f06819d5b18d  manifest.json
+fcd7c348c1fe0c0691aafe401075df5d1ba2cc9573f7ab9be6776ef0f1e16142  integrity.sha256
+Local demo directory is /tmp/tmp.CNNTYPbcXD
+exit 0
