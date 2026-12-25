@@ -14,6 +14,7 @@ That distinction matters for the [question behind SmolOCR](../README.md#the-ques
 | Did two models really miss every table? | [30 of 34 predictions became scorable](#why-only-13-tables-were-comparable) | Report conversion counts alongside scores. Preserve the original results. |
 | Was another GPU run necessary? | [CPU replay reproduced all four saved reports](phase0b/README.md#evidence-and-limitations) | Russell accepted the L4 run for initial feasibility. A100 timing remains open. |
 | Did a different checksum mean the examples changed? | [Two Python versions, identical pictures and labels](#what-changed-between-builds) | Check the records and the build settings before deciding whether to accept a replay. |
+| Will a 3,000-token page fit? | [Two simulated totals of 3,000 and 4,805](phase1b-fixtures/README.md) | Record answer length and complete sequence length separately. |
 
 Russell chose the research question and budget, operated Colab with the Gemini-powered Colab agent and reviewed the evidence. ChatGPT worked with Russell on the research plan. Codex implemented the evaluator and data pipeline, checked the saved outputs independently and wrote this analysis.
 
@@ -116,6 +117,16 @@ Each local image archive matched its counterpart across builds, and all three ro
 
 **Decision.** Use a matching environment to reproduce exact bytes. When checking portability, compare the records themselves and investigate any remaining difference. This check covers a small synthetic example. The right to use real documents and the risk of overlap with the evaluation set remain unresolved.
 
+## Phase 1B · When one pixel costs 514 positions
+
+Codex ran [eight fictional examples](phase1b-fixtures/measurements.jsonl) on CPU. We kept the answer `AB` and height of 512 pixels fixed. At 512 pixels wide the simulated sequence used **265 positions**. At 513 pixels it needed **779**. Doubling the original width to 1,024 still gave **779**. Crossing the first tile boundary added a second local tile and an overview, each costing 257 positions.
+
+On the same seven-tile page, a simulated 3,000-position **total** fit. A 3,000-position **answer** took the total to **4,805**, exceeding the limit by **709**. We preserved the full count. A blank label was rejected separately. Two runs produced identical files.
+
+**Decision.** Keep both lengths in each record. The [cost estimate](../docs/training-cost.md) uses a combined length. The longer answer is a deliberate stress test. We still need approved components and real examples to learn how often the two kinds of length coincide.
+
+[Work through the numbers](../notebooks/README.md#what-does-3000-count) · [Implementation](../src/smolocr/measurement.py) · [Tests](../tests/test_measurement.py)
+
 ## Where the evidence lives
 
 | Item | Purpose |
@@ -125,12 +136,11 @@ Each local image archive matched its counterpart across builds, and all three ro
 | [Phase 0B independent review](phase0b/README.md) | Model revisions, timings, detailed failures, verification and replay commands |
 | [Phase 0B machine-readable audit](phase0b/audit.json) | Original reports and separated diagnostic findings |
 | [Phase 1A replay](phase1a/README.md) | Original ZIP, two CPU repeats, digest explanation and reproduction commands |
+| [Phase 1B simulation](phase1b-fixtures/README.md) | Counts by component, CPU resources, replay commands and limits on interpretation |
 | [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records for inspection only |
 | [Learning log](../docs/learning-log.md) | What changed, what went wrong and what we learned |
 | [Phase 0–2 plan](../docs/PHASE_0_2_PREPARATION_PLAN.md) | Future gates; planned activities are not results |
 
 ## What comes next
 
-The [budget estimate](../docs/training-cost.md) assumes roughly 3,000 answer tokens per olmOCR page. Under the [proposed image layout](../notebooks/README.md#count-the-sequence-positions-by-hand), just one extra tile can cost 257 positions. How often would an actual page exceed the model's 4,096-position limit?
-
-The [Phase 1B plan discussion](../agent-handoff/HANDOFF.md#first-actions-for-phase-1b) is the next step. A CPU pilot needs approved sources, a pinned tokenizer and a check for overlap with the held-out benchmark. Training and any H100 spending require separate decisions.
+The [Phase 1B plan](../docs/PHASE_1B_RESEARCH_PLAN.md) calls for a [human review app](../agent-handoff/HANDOFF.md) tested on fictional items. A label can fit the model and still be wrong. A real pilot needs source permissions, verified preprocessing and checks against the full held-out benchmark. Training and H100 spending require separate decisions.
