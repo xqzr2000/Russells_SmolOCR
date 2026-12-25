@@ -6,6 +6,13 @@
 
 We explain concepts **when we meet them during our actual project**. We have implemented the evaluation framework and run external model baselines, but **the proposed SmolOCR architecture has not yet been trained or tested end-to-end**. Throughout this guide, *measured* means backed by our saved experiments; *planned* means a design or future test.
 
+| Phase | Why we did it | Where it stands |
+| --- | --- | --- |
+| [0A · Scoring](../docs/PHASE_0A_EVALUATION.md) | Give every model the same exam | Fixed 50 crops from 48 pages |
+| [0B · Baselines](../results/phase0b/README.md) | See what published models can already read | Four L4 runs, 200 predictions reviewed |
+| [1A · Preparation](../results/phase1a/README.md) | Make it possible to rebuild the same examples | CPU replay checked in two Python environments |
+| [1B and 2 · Pilot and rehearsal](../agent-handoff/HANDOFF.md) | Find out what fits in memory and what training might cost | Real data and model tests await approval |
+
 ## 1. What are we trying to read?
 
 OCR stands for **optical character recognition**: turning photographed or scanned writing into text. For this project, we want three different output types:
@@ -40,7 +47,7 @@ Our design joins two pretrained systems: a **vision encoder** to understand pixe
 
 **Step E — Combine image vectors and text.** The language-model input contains places reserved for image information, alongside an instruction such as “OCR:”. The model's input embeddings at those reserved positions are replaced by the 256 projected vectors. They are **not** first translated into a textual description.
 
-**Step F — Generate an answer.** The LLM processes the combined sequence and predicts ordinary **text tokens**. The answer can be plain text, HTML, or LaTeX depending on the task. When generating later tokens, it can attend to the visual information from the prompt via its cached attention states.
+**Step F — Generate an answer.** The LLM processes the combined sequence and predicts ordinary **text tokens**. The answer can be plain text, HTML, or LaTeX depending on the task. The decoder saves key and value vectors for earlier positions in a **KV cache**. Each new token can consult those saved image and text features without recomputing them.
 
 #### Count the sequence positions by hand
 
@@ -62,7 +69,7 @@ For the exact position order and code pointers, see [How a VLM reads an image](.
 A language model must know whether one word comes before another. A vision encoder must also preserve which patch is above, below or beside another.
 
 - **Inside SigLIP2**, learned spatial position embeddings distinguish locations in the patch grid.
-- **Inside the proposed SmolLM2 language model**, regular **1D rotary positions (RoPE)** apply to the combined image/text sequence. The image representations already contain visual spatial context; ordinary tile-location tags can add coarse placement.
+- **Inside the proposed SmolLM2 language model**, **rotary position embeddings (RoPE)** rotate parts of each query and key vector by angles that depend on sequence position. Comparing them gives attention a cue about how far apart two positions are. Tile tags can add coarse spatial information.
 - Other models make different decisions: Qwen2-VL introduced multimodal position encoding, and PaddleOCR-VL uses 3D-RoPE for spatial information. This is a **design comparison**, not a result we measured.
 
 An important conceptual distinction: for this architecture, the vision encoder does **not** automatically write a caption and then hand it to a text-only LLM. Such a caption could omit a table cell or minus sign. Instead the model passes feature vectors onward and lets its language component attend to them.
@@ -71,13 +78,13 @@ An important conceptual distinction: for this architecture, the vision encoder d
 
 We needed a CPU evaluation system **before** training. Different target formats require different measurement rules.
 
-**Plain text: normalized edit distance (NED).** Imagine the reference is “CAT” and the prediction is “CUT”. They differ by a single substitution. After dividing by the reference length, the edit distance is 1/3. **Smaller is better.** Our evaluator has defined normalization and edge-case rules; this toy example explains the basic idea, not every implementation detail.
+**Plain text: normalized edit distance (NED).** Imagine the reference is “CAT” and the prediction is “CUT”. They differ by a single substitution. Divide by the length of the longer string. Both have three characters, so the distance is 1/3. **Smaller is better.** Our evaluator has defined normalization and edge-case rules; this toy example explains the basic idea, not every implementation detail.
 
 **HTML tables: tree-edit similarity (TEDS).** Imagine a two-column table where every value is correct, but both columns have been placed in one cell. Text matching may look encouraging; TEDS sees that the table's tree structure is wrong. **Higher is better, up to 1.0.**
 
 **Structure-only TEDS-S.** If the cells and spans match but one number is incorrect, structure-only similarity can remain high while content-sensitive TEDS decreases. The two scores answer different questions.
 
-**Formulas: cleaned-LaTeX NED.** We compared the characters of normalized LaTeX strings. Different LaTeX strings can express the same mathematical idea, so this is **not** a proof of mathematical equivalence. The intended CDM metric was not computed in Phase 0B.
+**Formulas: cleaned-LaTeX NED.** We compared the characters of normalized LaTeX strings. Different LaTeX strings can express the same mathematical idea, so this is **not** a proof of mathematical equivalence. A different metric, **Character Detection Matching (CDM)**, compares the characters and their positions in rendered formulas. Phase 0B used only the string comparison.
 
 Every score also has a **validity gate**: can the prediction be converted into the expected format? Report the number converted and the quality score separately. See the [actual metric conventions and results](../results/README.md).
 
@@ -90,6 +97,14 @@ That looked like both models had completely failed at tables. When we examined t
 1. **Qwen** had generated HTML **wrapped in Markdown fences**. The parser expected an HTML table at the beginning, so it rejected the wrapped output.
 2. **SmolDocling** returned specialized OTSL/DocTags regions with extra special tokens. Some of the content was valid after carefully removing the allowed outer wrappers.
 3. **Codex** replayed all saved predictions on CPU and built an **optional diagnostic**. We did **not** alter the original evaluator or change the raw model outputs.
+
+Here is a simplified example. The arrows show what reaches the parser after a complete wrapper is removed. The ellipses stand for unchanged table content.
+
+~~~~text
+Qwen          ```html\n<table>…</table>\n```  →  <table>…</table>
+SmolDocling   <otsl>…</otsl><end_of_utterance>  →  <otsl>…</otsl>
+Incomplete    <otsl>…                           →  still rejected
+~~~~
 
 After that diagnostic, **16/17 Qwen** and **14/17 SmolDocling** tables were scorable. **Four remained structurally invalid.** A successful parse is not necessarily correct OCR: some valid tables still had poor content scores.
 
@@ -106,9 +121,11 @@ A big model-training run is expensive. Several early questions cost almost nothi
 - Can we independently replay model outputs without loading their weights?
 - Does the planned sequence length have room for all the image vectors **and** the answer?
 
-CPU tools handled the initial evaluator and review. Russell and the Colab agent then ran the **external** models on an **L4** because the planned A100 was unavailable. That deviation was recorded, not relabeled. The saved GPU runs **cannot** measure A100 speed or predict H100 cost.
+On December 24, 2026, Russell and the Colab agent ran the external models on an **L4 with 22.03 GiB of VRAM**. The planned A100-40GB was unavailable. CPU checks let Codex replay the scoring without renting another GPU. A100 speed and H100 cost still need measurements on those machines.
 
 Our rule is **evidence before expenditure**. The H100 training envelope remains **USD 350**, with **USD 0 in reported Modal spend**. The Phase 1/2 work will measure actual sample sizes, memory and throughput before any separately authorized H100 job.
+
+## 6. How we prepare clean training data (Phase 1A)
 
 ### Following one ticket through the data pipeline
 
@@ -124,19 +141,25 @@ Codex built a [five-line exercise](../tests/fixtures/data/lines.jsonl) on CPU. A
 | 04 | Platform 4 | Same picture and answer as 02, counted once |
 | 05 | A space | Rejected because there is no visible answer |
 
-**Why check more than the filename?** Tickets 02 and 04 have different names. They draw the same pixels. A hash is a compact fingerprint. We use one for the original file and another for its decoded pixels because changing PNG compression can change the file while leaving the picture identical. A *perceptual* hash asks a looser question about visual similarity. Two nearly uniform gray images in a test had the same perceptual hash even though their pixels differed. That earns a closer look.
+**Why check more than the filename?** Tickets 02 and 04 have different names. They draw the same pixels. A hash is a compact fingerprint. Three checks answer different questions.
+
+- **File hash** · Are the saved bytes identical?
+- **Pixel hash** · Do the decoded pictures match even if the PNG compression changed?
+- **Perceptual hash** · Are they similar enough to inspect? Two gray pictures in a test had the same perceptual hash despite different pixels. They stayed in the review queue.
 
 **What if a label says “Platform 7” under a picture of “Platform 4”?** A first attempt kept whichever label came first in a repeatable ordering. Changing the seed could change the answer. When identical pixels have conflicting labels, the pipeline now sets both aside. A human can compare the original records. A single consistently wrong label can still pass these checks.
 
 **Why keep whole pages together?** Suppose the training set contains one crop of a page and the test set contains an overlapping crop. A high score might come from memorizing the same words. This is *leakage*. A shared page or document ID lets us hold out the whole group. The 50 crops used for the first comparison cover only part of the benchmark, so training clearance remains open.
 
-**Where do the three pictures go?** A *shard* is a manageable piece of a larger dataset. This exercise limits each shard to two rows, so the three examples need two shards. Each has a Parquet file (a table with answers, IDs and sizes) and a tar file (the pictures packed together). A manifest lists the pieces and checksums. Reversing the input order produced exactly the same files. After a simulated crash, the tests checked the finished pieces before continuing.
+**Where do the three pictures go?** A *shard* is a manageable piece of a larger dataset. This exercise limits each shard to two rows, so the three examples need two shards. Each has a Parquet file (a table with answers, IDs and sizes) and a tar file (the pictures packed together). A manifest lists the pieces and checksums. Reversing the five synthetic lines produced exactly the same files within each environment. After a simulated crash, the tests checked the finished pieces before continuing.
 
-**A question for discussion with ChatGPT.** The middle ticket length was 15 characters. If a model has 4,096 positions, how many tickets fit? To answer, we still need the tokenizer's counts, the visual vectors, prompt and formatting tokens for each example. The [worked image example](#2-how-our-proposed-model-would-read-an-image) explains where those positions go. Phase 1B will measure them on approved real inputs.
+**Why did Colab get a different checksum?** The project records the Python version in the build ID. Moving from 3.12.14 to 3.13.18 changed that ID in each table row. The two metadata files grew by four bytes in total. Codex rebuilt both versions and compared the pictures and labels directly. They matched. [See the two-environment check](../results/phase1a/README.md).
+
+**Try estimating the space needed.** The middle ticket length was 15 characters. If a model has 4,096 positions, how many tickets fit? To answer, we still need the tokenizer's counts, the visual vectors, prompt and formatting tokens for each example. The [worked image example](#2-how-our-proposed-model-would-read-an-image) explains where those positions go. Phase 1B will measure them on approved real inputs.
 
 [Try the CPU exercise and inspect the evidence](../docs/phase1a-example/README.md)
 
-## 6. What comes later: train the bridge, then the whole model
+## 7. What comes later: train the bridge, then the whole model
 
 This section is **the plan**, not a completed result.
 
@@ -150,15 +173,16 @@ Before either full stage, Phase 1 will check dataset permissions, hashes, duplic
 
 ## Original executed Colab notebooks
 
-**Read only — do not click “Run all.”** These are Russell's original exports from Phase 0B. They have **active download and GPU settings**; one pass has a protobuf version-check workaround, and re-execution may overwrite Drive artifacts. We preserve these notebooks unchanged as historical evidence and keep their [SHA-256 hashes](../results/phase0b/notebooks.sha256).
+**Read only — do not click “Run all.”** The December 24 Phase 0B exports have active download and GPU settings. One includes a protobuf workaround. The December 25 CPU replay installs dependencies, mounts Drive and writes logs by default. Preserve the original outputs. [Phase 0B hashes](../results/phase0b/notebooks.sha256) · [Phase 1A hashes](../results/phase1a/originals.sha256)
 
 | Executed record | What it shows |
 | --- | --- |
 | [CPU data verification and crop checks](phase0b/01_SmolOCR_Phase0B1_DataCheck_CPU.ipynb) | Real page file hashes, crops, dimensions and initial checks |
 | [L4 Pass A — Qwen and SmolDocling](phase0b/02_SmolOCR_Phase0B2_Baselines_L4_PassA.ipynb) | Original model outputs and the wrapper-format problem |
 | [L4 Pass B — PaddleOCR-VL baselines](phase0b/02_SmolOCR_Phase0B2_Baselines_L4_PassB.ipynb) | Two Paddle model runs and the recorded environment deviation |
+| [Phase 1A · CPU ticket replay](phase1a/03_SmolOCR_Phase1A_FixtureReplay_CPU.ipynb) | Five synthetic lines, two shards and the [checksum investigation](../results/phase1a/README.md) |
 
-The separately archived raw evidence is required for a full CPU replay. The notebook files alone are a useful record, not a replacement for the [audit and reproduction instructions](../results/phase0b/README.md#reproduction).
+The separately archived raw predictions are required for a full Phase 0B CPU replay. The notebook files alone are a useful record, not a replacement for the [audit and reproduction instructions](../results/phase0b/README.md#reproduction).
 
 ### Further reading
 
@@ -167,4 +191,4 @@ The separately archived raw evidence is required for a full CPU replay. The note
 - [What we learned session by session](../docs/learning-log.md)
 - [Who We Are — contributions, review and evidence rules](../agent-handoff/README.md#who-we-are)
 
-**Documentation note:** the former `companion.ipynb` was a planned educational placeholder, not an executed experiment. Its concepts are now taught here; the **three real experiment notebooks** are retained without modification.
+**Documentation note:** the former `companion.ipynb` was a planned educational placeholder, not an executed experiment. Its concepts are now taught here; the **four executed notebooks** are retained without modification.

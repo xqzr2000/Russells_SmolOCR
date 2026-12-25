@@ -85,6 +85,10 @@ This comparison uses the same 13 samples, **but excludes all failures by constru
 
 The original notebooks contain live download/GPU settings; **read, do not Run all**. Raw prediction archives, pages and annotation files remain outside GitHub because of evidence-size and source-rights constraints. The review script requires those original external archives for a full replay.
 
+## Phase 1A · Can another machine rebuild the same examples?
+
+Russell replayed five fictional tickets on Colab CPU. Three passed, one was blank and one duplicated another picture. Codex independently ran the fixture with Python 3.12.14 and 3.13.18. Each matched its own manifest and all 12 artifact hashes. Across versions the image archives and labels agreed. The changed build ID explains the four extra bytes in the Parquet metadata. [Read the replay review](phase1a/README.md).
+
 ## Where the evidence lives
 
 | Item | Purpose |
@@ -93,12 +97,13 @@ The original notebooks contain live download/GPU settings; **read, do not Run al
 | [Pinned 50-crop manifest](phase0a-50.json) | Immutable IDs, hashes and crop metadata |
 | [Phase 0B independent review](phase0b/README.md) | Model revisions, timings, detailed failures, verification and replay commands |
 | [Phase 0B machine-readable audit](phase0b/audit.json) | Original reports and separated diagnostic findings |
+| [Phase 1A replay](phase1a/README.md) | Original ZIP, two CPU repeats, digest explanation and reproduction commands |
 | [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records; do not re-execute casually |
 | [Learning log](../docs/learning-log.md) | What changed, what went wrong and what we learned |
 | [Phase 0–2 plan](../docs/PHASE_0_2_PREPARATION_PLAN.md) | Future gates; planned activities are not results |
 
 ## What comes next
 
-The accepted Phase 0 feasibility study gives us external reference points and a tested evaluator, **not** permission to train. Phase 1 will focus on dataset licensing, deterministic preparation, contamination checks and measured image/token distributions. Phase 2 will address full model wiring and bounded training smoke tests. An H100 probe still requires a separate decision.
+Phase 1B needs licensed source revisions, a full benchmark exclusion review and measured token and tile distributions from an approved pilot. Phase 2 will address full model wiring and bounded training smoke tests. An H100 probe still requires a separate decision.
 
 **Our guiding practice:** keep predictions separate from measured observations, diagnostics separate from original scores, and claims proportional to the evidence.

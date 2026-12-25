@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · Why a different checksum can still mean the same examples
+
+- Russell ran the [Phase 1A CPU notebook](../notebooks/phase1a/03_SmolOCR_Phase1A_FixtureReplay_CPU.ipynb) on [merged PR #18](https://github.com/xqzr2000/Russells_SmolOCR/pull/18). It found the same three usable tickets, but the manifest and integrity hashes differed from the first build.
+- A sample ID names a source item. A build ID records how it was prepared. The Python version enters the build ID, which is stored in every row. Each compressed metadata shard grew by two bytes. The two image archives matched exactly.
+- Codex checked all four files in the supplied ZIP, then independently repeated the CPU suite and fixture on Python 3.12.14 and 3.13.18. Each matched its own 12 hashes and passed 125 tests with one optional Torch skip. [The review](../results/phase1a/README.md) records the corrected checksum transcription, environment differences and limits.
+- The notebook wrote tiny logs to Drive. It left the runtime assigned at export. Final Colab billing is unknown. No GPU was needed. Reported Modal spend remains USD 0.
+- **Next discussion** · How many positions are left for an answer once we count image tiles, the prompt and tags? Phase 1B needs a pinned tokenizer, verified tiling, cleared sources and a bounded CPU protocol before collecting real evidence.
+
 ## 2026-12-24 · Phase 1A CPU implementation and fixture review
 
 - Codex implemented [offline preparation](phase1a-example/README.md) from [PR #17](https://github.com/xqzr2000/Russells_SmolOCR/pull/17). The five adapters were exercised with local fictional records. Real upstream packaging and usage rights are open.

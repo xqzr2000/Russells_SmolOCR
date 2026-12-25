@@ -2,7 +2,7 @@
 
 **All four saved reports reproduced exactly.** Both Pass A table results of 0/17 primarily reflect output formatting. Removing only complete wrappers made 30 of 34 tables scorable. Four predictions still violate the table grammar. The original scores remain the record of the Colab runs.
 
-**Decision for review.** Russell ran the [Colab agent’s notebooks](../../notebooks/README.md#phase-0b-execution-records) on December 24, 2026. Codex checked the exports and implemented [an opt-in diagnostic](../../src/smolocr/eval/phase0b.py) with [regression tests](../../tests/test_phase0b.py). The default evaluator is unchanged. Russell decides whether to accept the L4 deviation and adopt this preprocessing for future comparisons. No fresh GPU inference is needed for this review.
+**Decision.** Russell ran the [Colab agent’s notebooks](../../notebooks/README.md#original-executed-colab-notebooks) on December 24, 2026. Codex checked the exports and implemented [an opt-in diagnostic](../../src/smolocr/eval/phase0b.py) with [regression tests](../../tests/test_phase0b.py). The default evaluator is unchanged. Russell accepted the L4 results for initial feasibility. Future comparisons need an explicit decision on wrapper handling.
 
 ## Original scores reproduced from raw predictions
 
@@ -59,6 +59,14 @@ Both passes used Python 3.13.18, PyTorch 2.14.1+cu130 and CUDA 13.0. Times cover
 | SmolDocling-256M-preview, crops | A | `015d2764e705` | 444.75 | 2.13 | 2.22 |
 
 The separate page probe took 1.58 seconds to load and 90.41 seconds for inference. Peak allocated memory was 1.02 GiB.
+
+### Reading the original notebook records
+
+- **CPU data check.** The [CPU export](../../notebooks/phase0b/01_SmolOCR_Phase0B1_DataCheck_CPU.ipynb) reports 67.50 MiB for 48 verified images. The running kernel needed the checkout’s `src` directory on `sys.path` after the editable install. The crop loop explicitly checked RGB mode. [Pass A](../../notebooks/phase0b/02_SmolOCR_Phase0B2_Baselines_L4_PassA.ipynb) documents the import issue and refreshes the path.
+- **Hardware.** The L4 snapshots show 235.68 GiB total disk, with 235.57 GiB free for Pass A and 235.41 GiB for Pass B. The later handoff reports 53.0 GB host RAM. The saved hardware snapshots omit that figure, so it remains unverified.
+- **Warnings.** Qwen logged the `torch_dtype` deprecation and slower fallback kernels because `causal_conv1d` and `flash-linear-attention` were missing. Paddle logged the dtype deprecation and `smart_resize: height=26 < factor=28, reset height=factor`. The processor adjusted a short input. The logs do not isolate any effect on accuracy.
+- **Duplicate run.** In the [Pass B JSON](../../notebooks/phase0b/02_SmolOCR_Phase0B2_Baselines_L4_PassB.ipynb), zero-based cell 13 (execution 14) bypassed protobuf validation and directly called PaddleOCR-VL. Cell 14 (execution 15) ran the same model through the normal gate. The separate PaddleOCR-VL-1.6 run follows.
+- **Why some cost fields are empty.** Pass A recorded no CU/hour rate. Its two `estimated_cu` values remain `null` in the original [audit](audit.json). Pass B recorded 2.73 CU/hour and estimates of 0.6193 and 0.5159 CU. The combined estimate below applies the operator’s rate retrospectively. Missing estimates never count as zero.
 
 ## Evidence and limitations
 
