@@ -2,7 +2,7 @@
 
 **All real training sources still need review. OmniDocBench is held out.** An online description or code repository license does **not** establish unrestricted rights for every source file, image, generated crop, label or derivative. Do not download, bulk cache to Google Drive, publish, or use a source for training merely because it appears below. The implementing agent must verify precise releases and source terms, then Russell approves the relevant action. Keep the audit here; do not place licensed content in Git.
 
-[Detailed implementation contract](PHASE_1A_DATA_ENGINEERING.md) · [Current handoff](../agent-handoff/HANDOFF.md)
+[Detailed implementation contract](PHASE_1A_DATA_ENGINEERING.md) · [Phase 1B source-by-source rights review](PHASE_1B_RESEARCH_PLAN.md) · [Current handoff](../agent-handoff/HANDOFF.md)
 
 | ID | Intended task | Official source | Exact revision / subset | Data/image rights and attribution | Local pilot | Drive storage | Publication | Reviewer / date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Working in Russells_SmolOCR
 
-Start with [the current handoff](agent-handoff/HANDOFF.md) (complete next-agent assignment), [how we collaborate](agent-handoff/README.md), [CPU pipeline](docs/phase1a-example/README.md), [Colab replay review](results/phase1a/README.md), [Phase 1A implementation contract](docs/PHASE_1A_DATA_ENGINEERING.md), and [the approved Phase 0–2 preparation plan](docs/PHASE_0_2_PREPARATION_PLAN.md). Check live `main`, the working branch, and open PRs before using a handoff's recorded SHA. Do not overwrite uncommitted work.
+Start with [the Phase 1B research plan](docs/PHASE_1B_RESEARCH_PLAN.md) and [the current handoff](agent-handoff/HANDOFF.md) (complete next-agent assignment), [how we collaborate](agent-handoff/README.md), [CPU pipeline](docs/phase1a-example/README.md), [Colab replay review](results/phase1a/README.md), [Phase 1A implementation contract](docs/PHASE_1A_DATA_ENGINEERING.md), and [the approved Phase 0–2 preparation plan](docs/PHASE_0_2_PREPARATION_PLAN.md). Check live `main`, the working branch, and open PRs before using a handoff's recorded SHA. Do not overwrite uncommitted work.
 
 ## Authority and roles
 

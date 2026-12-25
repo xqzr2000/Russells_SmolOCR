@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · Staged Phase 1B research, marimo labeling and human review plan
+
+- Russell and ChatGPT reviewed merged Phase 1A CPU evidence (PRs #18–#20), the different Python-version hashes and educational writing. Russell chose **23 Phase 1B decisions**, documented in [the new research protocol](PHASE_1B_RESEARCH_PLAN.md). This planning discussion did **not** run new experiments.
+- Codex's next assignments are CPU fixture tokenizer/vision accounting and a **marimo/SQLite** OCR labeling app, reusing SideKick's pattern. Russell will judge images on iPhone over trusted home Wi-Fi, correct text/HTML/LaTeX on WSL2 desktop, preserve original labels and blind-repeat 10% of reviews.
+- Real sources remain individually blocked for licensing and retrieval approval. The initial CPU pilot is **up to 500 attempts** across five sources with **60-minute aggregate CPU processing** and **10-GiB temporary disk** ceilings; no silent image/target truncation or source substitution. Full benchmark exclusion remains essential.
+- After Codex independently reviews initial results, Russell may separately authorize 5k–10k stratified attempts; inspect ≥200 unique examples/task or record incomplete, track source-specific quality/rights/overflows/resources, and keep Stage 1 cost modeling apart from Stage 2 mixture weighting.
+- Seven proposed **review-only** milestone PRs with [a complete agent handoff](../agent-handoff/HANDOFF.md). Educational guides evolve when discoveries justify changes; root README story and original executed evidence are preserved. No new data, Google Drive upload, compute or training is authorized.
+
 ## 2026-12-25 · Teaching the decisions behind the scores
 
 - Russell set the [writing responsibilities](WRITING_CONVENTIONS.md). Codex writes both educational READMEs when a milestone yields a meaningful finding. Russell reviews and merges, then periodically discusses lessons and research plans with ChatGPT. Only verified progress changes on the main README.
