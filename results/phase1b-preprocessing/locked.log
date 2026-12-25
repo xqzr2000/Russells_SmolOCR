@@ -1,0 +1,12 @@
+$ uv run --locked --extra data pytest -q
+error: Failed to download `pillow==13.0.0`
+  cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+
+hint: `pillow` (v13.0.0) was included because `smolocr[eval]` (v0.1.0) depends on `pillow`
+exit 1
+$ uv run --locked ruff check .
+error: Failed to download `grpclib==0.4.9`
+  cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://files.pythonhosted.org/packages/5c/90/b0cbbd9efcc82816c58f31a34963071aa19fb792a212a5d9caf8e0fc3097/grpclib-0.4.9-py3-none-any.whl
+
+hint: `grpclib` (v0.4.9) was included because `smolocr` (v0.1.0) depends on `modal` (v1.7.0) which depends on `grpclib`
+exit 1

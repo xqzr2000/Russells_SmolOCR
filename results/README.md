@@ -18,6 +18,7 @@ That distinction matters for the [question behind SmolOCR](../README.md#the-ques
 | Can we resume review in another browser session? | [A fresh browser session reopened the same local ledger](phase1b-review/README.md) | Keep the original label and verify each proposal separately. |
 | Can we start collecting training examples? | [Five sources reviewed, zero cleared](phase1b-readiness/README.md) | Resolve rights, mapping and benchmark gaps before acquisition. |
 | Can a small picture fill the entire context? | [One square gave either 1 or 17 tiles](phase1b-parity/README.md) | Choose a resize policy before setting any length filter. |
+| Can a cap of four local tiles guarantee a fit? | [The page still exceeded the limit by 195 positions](phase1b-preprocessing/README.md) | Check the whole sequence after applying a documented policy. |
 | Does a rejected example use up an attempt? | [A pause on a blank ninth example preserved all 25 attempts](phase1b-pilot/README.md) | Keep attempts, measured lengths and stored records separate. |
 
 Russell chose the research question and budget, operated Colab with the Gemini-powered Colab agent and reviewed the evidence. ChatGPT worked with Russell on the research plan. Codex implemented the evaluator and data pipeline, checked the saved outputs independently and wrote this analysis.
@@ -163,9 +164,19 @@ We paused a second run just after the blank label. After resuming, **32 files ma
 
 The [CPU check](phase1b-parity/README.md) verified both output shapes using numbered synthetic patches. It also found that the base SmolLM2 tokenizer split the image markers into pieces. All 66 became single IDs after registration. The old 3,000-letter answer took only **375 tokens**. A new answer constructed to have 3,000 tokens needed 4,804 total positions on seven tiles under explicit start and end rules. The pinned collator dropped the entire example.
 
-**Decision for review.** Settle resizing, pixel normalization, merge size and answer boundaries together before filtering examples. The [observations](phase1b-parity/diagnostic.json) cover fictional inputs and individual components. Pretrained image vectors, the final training sequence and real overflow rates remain unverified.
+Russell and ChatGPT then [chose a common input contract](../docs/PHASE_1B_PREPROCESSING_CONTRACT.md) for resizing, pixel normalization, merge size and answer boundaries. The [observations](phase1b-parity/diagnostic.json) cover fictional inputs and individual components. Pretrained image vectors, the final training sequence and real overflow rates remain unverified.
 
 [Work through the square](../notebooks/README.md#how-can-one-square-become-17-tiles) · [Implementation](../scripts/check_phase1b.py) · [Tests](../tests/test_phase1b_parity.py)
+
+## Phase 1B · How much space did four local tiles save?
+
+Codex kept the same fictional portrait page and 3,000 answer tokens across three CPU checks. Six local tiles plus an overview took **4,805 positions** including the text. Limiting the page to four local tiles saved **514** positions. The resulting **4,291** still exceeded the limit. A separate two-tile setting fit at **3,777**, but reduced the page from 1,024 × 1,536 to 512 × 768. We have yet to measure whether small characters remain legible.
+
+The new policy kept a 512 square at one tile. All 56 tiles across 16 attempts matched the pinned processor's normalization within 0.000001. The [loss test](../tests/test_preprocessing_sequence.py) checked the first answer token, every following token and the end marker with padding on either side. Exactly 4,096 positions fit. At 4,097 we retained the full diagnostic and rejected the example before batching.
+
+**Keep four as a fixture setting.** The code never changes the image in response to answer length. Real filtering rules need evidence about both fit and legibility. These checks used generated pictures, the base tokenizer and synthetic tensors. They establish no OCR accuracy or source clearance.
+
+[Results and reproduction](phase1b-preprocessing/README.md) · [CPU modules](../src/smolocr/preprocessing/) · [Image tests](../tests/test_preprocessing.py) · [Follow one prediction](../notebooks/README.md#which-position-predicts-the-first-answer-token)
 
 ## Where the evidence lives
 
@@ -180,6 +191,7 @@ The [CPU check](phase1b-parity/README.md) verified both output shapes using numb
 | [Phase 1B review app](phase1b-review/README.md) | Mobile and desktop screenshots, audit checks and browser commands |
 | [Phase 1B source review](phase1b-readiness/README.md) | Published hashes, mapping gaps, full benchmark exclusion plan and fictional comparison costs |
 | [Phase 1B CPU components](phase1b-parity/README.md) | Pinned hashes, token IDs, tensor checksums, synthetic projector shapes and collator limits |
+| [Phase 1B input contract](phase1b-preprocessing/README.md) | Per-task cap comparisons, tile hashes, full answer counts, rejection reasons and next-token controls |
 | [Phase 1B guarded rehearsal](phase1b-pilot/README.md) | Fictional attempts, percentiles, CPU limits, resume receipts and full pair log |
 | [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records for inspection only |
 | [Learning log](../docs/learning-log.md) | What changed, what went wrong and what we learned |
@@ -187,4 +199,4 @@ The [CPU check](phase1b-parity/README.md) verified both output shapes using numb
 
 ## What comes next
 
-After review, Russell and ChatGPT can [discuss the component choices](../agent-handoff/HANDOFF.md), then select one bounded source for a permission and mapping review. The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is an unexecuted fixture rehearsal. Russell [tried the fictional review app on his iPhone](phase1b-review/README.md#russells-iphone-check), and 19 of his 20 judgments matched the known answer. Each real source, model asset and transfer requires a separate decision. [The plan](../docs/PHASE_1B_RESEARCH_PLAN.md) caps the first pilot at 500 attempts, including rejections.
+After review and merge, Russell and ChatGPT can [select one bounded source](../agent-handoff/HANDOFF.md) for a permission and mapping review. The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is an unexecuted fixture rehearsal. Russell [tried the fictional review app on his iPhone](phase1b-review/README.md#russells-iphone-check), and 19 of his 20 judgments matched the known answer. Each real source, model asset and transfer requires a separate decision. [The plan](../docs/PHASE_1B_RESEARCH_PLAN.md) caps the first pilot at 500 attempts, including rejections.
