@@ -13,6 +13,7 @@ You can follow the examples with basic programming knowledge. The numbers below 
 | [0A · Scoring](../docs/PHASE_0A_EVALUATION.md) | Give every model the same exam | Fixed 50 crops from 48 pages |
 | [0B · Baselines](../results/phase0b/README.md) | See what published models can already read | Four L4 runs, 200 predictions reviewed |
 | [1A · Preparation](../results/phase1a/README.md) | Make it possible to rebuild the same examples | CPU replay checked in two Python environments |
+| [1B · Input contract](../results/phase1b-preprocessing/README.md) | Test how an image and answer enter the loss calculation | Padding, normalized pixels and next-token alignment checked on CPU |
 | [1B · CPU components](../results/phase1b-parity/README.md) | Check what actually reaches the sequence | Token IDs, processed tiles and synthetic connector shapes verified on fictional inputs |
 | [1B · Counting positions](../results/phase1b-fixtures/README.md) | Check what uses space before cutting an answer short | CPU simulation on eight fictional examples |
 | [1B · Human review](../results/phase1b-review/README.md) | Catch a wrong label without losing the original | Fictional browser flow tested, Russell's iPhone check done |
@@ -134,6 +135,31 @@ The second choice already exceeds 4,096 by **273**. We checked the grouping by g
 **Where does the answer start?** The old page label had 3,000 copies of A. The tokenizer often combined eight into one piece, leaving 375 IDs. Repeating a space followed by A gave us one ID per repetition. With seven tiles, the measured three IDs for `OCR:` and two deliberately added boundaries, the answer has **4,096 − 7 × 257 − 3 − 2 = 2,292** positions. The [collator tests](../tests/test_phase1b_parity.py) kept that case and dropped the entire example with one extra ID.
 
 Even an extra space can change what a token represents. Encoding `OCR: ` and `AB` separately ends in IDs 216 and 5431. Encoding `OCR: AB` at once replaces the two with 17683. A program that hides the prompt from the training score by counting its tokens separately could hide the answer too. That is why the [report](../results/phase1b-parity/README.md) keeps the assembled IDs, the label mask and the joining experiment together.
+
+### Which position predicts the first answer token?
+
+Suppose the answer to a fictional crop is `1+2`. During training the answer appears in the input. How do we keep the model from getting credit for copying the character it can already see?
+
+Russell and ChatGPT chose a [fixed sequence](../configs/preprocessing.yaml). Start with one 512 square. We keep it at its original size. Smaller pictures get white padding on the right and bottom. Each color channel goes from a byte to a number near −1 for black or +1 for white. The proposed connector gives one tile 256 places in the sequence. A tag identifies the tile.
+
+The tokenizer gives `OCR:\n` four IDs. The fourth represents an actual newline. We encode that prefix and the answer separately. Here are the positions, starting at zero.
+
+```text
+position   0       1       2…257     258…260   261    262   263   264   265
+input      BOS     tag     image     OCR:       LF      1     +     2    EOS
+label      ignore  ignore  ignore    ignore    ignore   1     +     2    EOS
+predicts                                       1        +     2    EOS    —
+```
+
+The **label** row marks which tokens should count toward the score. The **predicts** row shows where to read the scores for them. The language model looks back at the input up to the current position. Its output at the newline, position 261, has to predict the first answer token at 262. At 264 it has seen the full answer and should predict the end. The [loss function](../src/smolocr/preprocessing/loss.py) makes this one-position shift exactly once.
+
+**Try breaking it.** Codex gave the expected next token a high score at each of those four positions and ran a second, shorter example beside it. Lower loss means the assigned scores agree better with the labels. With the intended alignment the loss was **0.0209**. Moving the high scores one position late gave **6.7336**. These are deliberately constructed scores. No model learned arithmetic here.
+
+**Why keep an attention mask?** The shorter example needs two extra positions in this batch. Padding, the beginning marker and the end marker all use ID 0. A rule that ignores every zero would also discard the end of the answer. Instead we keep the original lengths, ignore only the padded positions for attention, and supervise the answer and its final zero. The [tests](../tests/test_preprocessing_sequence.py) move the padding from one side to the other.
+
+**Why encode the answer separately?** If the answer starts with another newline followed by a space and A, joining the text first combines the two newlines into ID 1116. We need the first newline hidden from the loss and the second one scored. The [assembler](../src/smolocr/preprocessing/sequence.py) keeps them as two copies of ID 198 with different labels.
+
+**Try a larger image.** Four local tiles plus an overview use 5 × 257 = 1,285 positions. Subtract those, the four prefix tokens and two boundaries from 4,096. That leaves **2,805** answer positions. The [CPU experiment](../results/phase1b-preprocessing/README.md) shows exactly what happened when the answer needed 3,000. Shrinking the page further can make the numbers fit while losing fine detail.
 
 ### What about position?
 

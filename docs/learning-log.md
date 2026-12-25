@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · Predict the first digit from the newline
+
+- Russell and ChatGPT chose the [6B contract](PHASE_1B_PREPROCESSING_CONTRACT.md) after [PR #31](https://github.com/xqzr2000/Russells_SmolOCR/pull/31). Codex implemented it after [PR #32](https://github.com/xqzr2000/Russells_SmolOCR/pull/32) merged. [CPU evidence](../results/phase1b-preprocessing/README.md) · [prediction walkthrough](../notebooks/README.md#which-position-predicts-the-first-answer-token).
+- All 56 emitted tiles matched SigLIP2 normalization within 0.000001. On a fictional portrait page, a four-local-tile cap saved 514 positions but left the 3,000-token answer 195 over budget. The two-tile comparison fit at half the original width and height. Legibility is unknown.
+- Joining two newlines can collapse the prompt and answer boundary. Separate encoding kept both. The loss check predicted the first digit from the prefix and EOS from the last digit, with identical results for left and right padding.
+- The 75 focused tests included both offline replays. The broader run had 160 passes and six skips. Locked sync stopped before pytest and Ruff. Zero new asset or dependency downloads and USD 0 paid compute.
+- **After review and merge**, consider one bounded source for permissions and mapping. The real pilot, transfers and training remain blocked.
+
 ## 2026-12-25 · A resize setting used the entire context
 
 - After [PR #30](https://github.com/xqzr2000/Russells_SmolOCR/pull/30), Codex checked real tokenizer IDs and image preprocessing on fictional inputs. [CPU evidence and reproduction](../results/phase1b-parity/README.md) · [worked example](../notebooks/README.md#how-can-one-square-become-17-tiles).

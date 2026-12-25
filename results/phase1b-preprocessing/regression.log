@@ -1,0 +1,11 @@
+........................................................................ [ 44%]
+......................................s...............................s. [ 88%]
+..................                                                       [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_connector.py:3: could not import 'torch': No module named 'torch'
+SKIPPED [1] tests/test_data_pipeline.py:11: could not import 'pyarrow': No module named 'pyarrow'
+SKIPPED [1] tests/test_pilot.py:11: could not import 'pyarrow': No module named 'pyarrow'
+SKIPPED [1] tests/test_preprocessing_sequence.py:17: could not import 'torch': No module named 'torch'
+SKIPPED [1] tests/test_phase1b_parity.py:166: needs reviewed local files
+SKIPPED [1] tests/test_review.py:194: could not import 'marimo': No module named 'marimo'
+160 passed, 6 skipped in 6.02s
