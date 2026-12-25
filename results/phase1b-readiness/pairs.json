@@ -1,0 +1,51 @@
+{
+  "mode": "fictional_fingerprints",
+  "training_cleared": false,
+  "benchmark_coverage": "uncleared",
+  "max_pairs": 10000,
+  "cases": [
+    {
+      "inputs": 500,
+      "protected": 9074,
+      "collision": false,
+      "comparisons": 4661750,
+      "candidates": 0,
+      "retained": 0,
+      "unlisted": 0,
+      "seconds": 0.3384
+    },
+    {
+      "inputs": 5000,
+      "protected": 9074,
+      "collision": false,
+      "comparisons": 57867500,
+      "candidates": 0,
+      "retained": 0,
+      "unlisted": 0,
+      "seconds": 4.8431
+    },
+    {
+      "inputs": 10000,
+      "protected": 9074,
+      "collision": false,
+      "comparisons": 140735000,
+      "candidates": 0,
+      "retained": 0,
+      "unlisted": 0,
+      "seconds": 11.9769
+    },
+    {
+      "inputs": 142,
+      "protected": 0,
+      "collision": true,
+      "comparisons": 10011,
+      "candidates": 10011,
+      "retained": 10000,
+      "unlisted": 11,
+      "seconds": 0.0072
+    }
+  ],
+  "python": "3.12.14",
+  "platform": "linux",
+  "max_rss_native": 27736
+}

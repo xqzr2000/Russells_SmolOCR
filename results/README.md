@@ -16,6 +16,7 @@ That distinction matters for the [question behind SmolOCR](../README.md#the-ques
 | Did a different checksum mean the examples changed? | [Two Python versions, identical pictures and labels](#what-changed-between-builds) | Check the records and the build settings before deciding whether to accept a replay. |
 | Will a 3,000-token page fit? | [Two simulated totals of 3,000 and 4,805](phase1b-fixtures/README.md) | Record answer length and complete sequence length separately. |
 | Can we resume review in another browser session? | [A fresh browser session reopened the same local ledger](phase1b-review/README.md) | Keep the original label and verify each proposal separately. |
+| Can we start collecting training examples? | [Five sources reviewed, zero cleared](phase1b-readiness/README.md) | Resolve rights, mapping and benchmark gaps before acquisition. |
 
 Russell chose the research question and budget, operated Colab with the Gemini-powered Colab agent and reviewed the evidence. ChatGPT worked with Russell on the research plan. Codex implemented the evaluator and data pipeline, checked the saved outputs independently and wrote this analysis.
 
@@ -136,6 +137,16 @@ We checked both the screen and the database. An early button looked ready but sa
 
 [Why keep a wrong answer?](../notebooks/README.md#why-keep-a-wrong-answer) · [App](../marimo/01_labeling.py) · [Backend tests](../tests/test_review.py)
 
+## Phase 1B · What does a dataset license cover?
+
+Suppose we want a picture of a table and the HTML describing its cells. Who can authorize both? [IBM's PubTabNet license](https://github.com/ibm-aur-nlp/PubTabNet/blob/8ffde9024bd331f5a61c3c549fdf30dd3c3e43a5/LICENSE.md) covers the annotations and directs us to the original articles for image rights. Its linked archive also lists a different license for the data. Codex checked the public terms and metadata for all five intended sources. **All five remain on hold.** The [ledger](../docs/DATA_SOURCE_LEDGER.md) lists the evidence needed to change each decision.
+
+We also checked whether our original exam was protected. All 48 page hashes behind the 50 frozen crops matched the published listing of 1,355 pages. This checks the references we already had. The remaining 1,307 pages and the relationships between documents still need coverage.
+
+**A test of the review queue exposed a second risk.** With 142 fictional fingerprints deliberately set equal, our code found 10,011 pairs and saved details for 10,000. The count told us 11 were missing. We need all of them available for review before claiming the training set is clear.
+
+[Read the evidence](phase1b-readiness/README.md) · [Work through the comparison](../notebooks/README.md#could-the-model-have-seen-the-answer-before) · [CPU probe](../scripts/probe_review_pairs.py) · [Tests](../tests/test_source_readiness.py)
+
 ## Where the evidence lives
 
 | Item | Purpose |
@@ -147,10 +158,11 @@ We checked both the screen and the database. An early button looked ready but sa
 | [Phase 1A replay](phase1a/README.md) | Original ZIP, two CPU repeats, digest explanation and reproduction commands |
 | [Phase 1B simulation](phase1b-fixtures/README.md) | Counts by component, CPU resources, replay commands and limits on interpretation |
 | [Phase 1B review app](phase1b-review/README.md) | Mobile and desktop screenshots, audit checks and browser commands |
+| [Phase 1B source review](phase1b-readiness/README.md) | Published hashes, mapping gaps, full benchmark exclusion plan and fictional comparison costs |
 | [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records for inspection only |
 | [Learning log](../docs/learning-log.md) | What changed, what went wrong and what we learned |
 | [Phase 0–2 plan](../docs/PHASE_0_2_PREPARATION_PLAN.md) | Future gates; planned activities are not results |
 
 ## What comes next
 
-Russell will [try the fictional flow on iPhone Safari](../docs/review-app.md) after merge. The [next assignment](../agent-handoff/HANDOFF.md) covers source rights and exclusion of the full held-out benchmark. Actual preprocessing, a real pilot and any training require separate decisions under the [Phase 1B plan](../docs/PHASE_1B_RESEARCH_PLAN.md).
+The [next assignment](../agent-handoff/HANDOFF.md) is to build safeguards for a bounded CPU pilot. Russell still needs to [try the fictional review app on iPhone](../docs/review-app.md). Each real source, model asset and transfer requires a separate decision. [The plan](../docs/PHASE_1B_RESEARCH_PLAN.md) caps the first pilot at 500 attempts, including rejections.

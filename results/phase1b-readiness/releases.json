@@ -1,0 +1,373 @@
+{
+  "benchmark_coverage": "uncleared",
+  "releases": {
+    "bench": {
+      "groups": {
+        "OmniDocBench.json": {
+          "bytes": 65539013,
+          "files": 1,
+          "inventory_sha256": "8e2cb51f8bca5c0f243af2633da3eab51fb5b75a8136c9f74a86d8e068c89ff6",
+          "path_to_size_and_published_sha256": {
+            "OmniDocBench.json": [
+              65539013,
+              "90a4cf4628321cf53191bd20e0109b5935032feedc8c6e502a3fa46a9181a51c"
+            ]
+          }
+        },
+        "images/*": {
+          "bytes": 1190209678,
+          "files": 1355,
+          "frozen_pages_matching_metadata": 48,
+          "inventory_sha256": "c87eeb28c1a47d52a5ee4175ffdac64b1bba01be6f40e1df6c75872fc84dd837"
+        }
+      },
+      "license_tag": null,
+      "metadata_url": "https://huggingface.co/api/datasets/opendatalab/OmniDocBench/revision/91fe284bbfacfa687959ae3eb00846ca852aa907?blobs=true"
+    },
+    "fw": {
+      "groups": {
+        "sample/10BT/*.parquet": {
+          "bytes": 28518193415,
+          "files": 14,
+          "inventory_sha256": "14244b7808cb97846e1bb8cefd02015f4d33383ef55a59120277491c22d69906",
+          "path_to_size_and_published_sha256": {
+            "sample/10BT/000_00000.parquet": [
+              2152819114,
+              "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871"
+            ],
+            "sample/10BT/001_00000.parquet": [
+              2152222432,
+              "3fcf2dc69cd52503986276d3d2d26a8c356d0f2ea28a0de4fdbda8cf87755693"
+            ],
+            "sample/10BT/002_00000.parquet": [
+              2151796315,
+              "547ae182d132c9f06b6ce63149567208ea9f57630bfd9b1a2938e504f0c9ebd7"
+            ],
+            "sample/10BT/003_00000.parquet": [
+              2152437524,
+              "22184e6eb25759ddd97783751ffc73e1705dfa2542e630dae1f2a8bac8ee6ddb"
+            ],
+            "sample/10BT/004_00000.parquet": [
+              2152338550,
+              "33557ddd87a07a4ae6fcaf7a4789c7b484e5cc0c273ca12a65b74200e6d8748b"
+            ],
+            "sample/10BT/005_00000.parquet": [
+              2152189947,
+              "e08d79927ecb377786572cd854817c748ceb8880878b1a0eb91abf8c85d505ea"
+            ],
+            "sample/10BT/006_00000.parquet": [
+              2152689867,
+              "554fa2613c9261d6c9c396caab881de3160175794c6c3e1856bf28a0e9cb9b76"
+            ],
+            "sample/10BT/007_00000.parquet": [
+              2150686637,
+              "4b7d1f697d4afff7f5f65cb7aa4d83acc6db716da4d46ea23399d0c50608c6e3"
+            ],
+            "sample/10BT/008_00000.parquet": [
+              2151274846,
+              "a6d9dcc0c72ecd7c7f0173c2d06b3a4249a2ccaa94961469d1a522ca689bbf1a"
+            ],
+            "sample/10BT/009_00000.parquet": [
+              2151913277,
+              "f836cd3c70b95776699eb6c356b2dbf702816e25dcf39992f5c80a29029d23c3"
+            ],
+            "sample/10BT/010_00000.parquet": [
+              2152798864,
+              "e5a2eae25f057f0856a10bfae314c6ca8ea8bb08456d2131e9e89b2b8305e2f6"
+            ],
+            "sample/10BT/011_00000.parquet": [
+              2152323681,
+              "db71cf0425bb3d1813a09f12ff1acd6dabdfb91a2e4f141960254ee5a7f036e7"
+            ],
+            "sample/10BT/012_00000.parquet": [
+              2152069689,
+              "08b47a3e1c25161f796d2f8dbf99ccf60affdebdcea4910833d0d5783315551f"
+            ],
+            "sample/10BT/013_00000.parquet": [
+              540632672,
+              "b393f51fefab26cd6f4c8f65707c1924f6666c4961a0ebebe04bb57f7ec832de"
+            ]
+          }
+        }
+      },
+      "license_tag": "odc-by",
+      "metadata_url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-edu/revision/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9?blobs=true"
+    },
+    "om": {
+      "groups": {
+        "00_documents_train.parquet": {
+          "bytes": 338365419,
+          "files": 1,
+          "inventory_sha256": "2bc39eeb9222a6533286a84750d5434f88f215909560c9ff55db11645bac1d69",
+          "path_to_size_and_published_sha256": {
+            "00_documents_train.parquet": [
+              338365419,
+              "5e47fa4c8151123fab20277594c41dd2680ef6399cdd8019d6f2fd78acf551e4"
+            ]
+          }
+        },
+        "pdf_tarballs/00_documents_train_*.tar.gz": {
+          "bytes": 51030637421,
+          "files": 54,
+          "inventory_sha256": "aa7e599700d3d94b17ea2d84331256f85347afeffdd11ebbe3dba4fd78ad28e9",
+          "path_to_size_and_published_sha256": {
+            "pdf_tarballs/00_documents_train_00000.tar.gz": [
+              966925508,
+              "aaa9c5afbd375ea8928d8ea7a0f33b41b339ce560fb5002d96c05af8db7dc200"
+            ],
+            "pdf_tarballs/00_documents_train_00001.tar.gz": [
+              966503879,
+              "43f5697643c61cb25b96b387e4ee2c4d4a2a7cab4a790cbe25407dc049957466"
+            ],
+            "pdf_tarballs/00_documents_train_00002.tar.gz": [
+              980279368,
+              "1a5534f85a807561b36096ff74fc9cae1501021256993fb6af384b8d16b38088"
+            ],
+            "pdf_tarballs/00_documents_train_00003.tar.gz": [
+              961606821,
+              "1393fb31a10460501a6ba8d7aee4642fe3308ecfb77d663df064de6de5b09522"
+            ],
+            "pdf_tarballs/00_documents_train_00004.tar.gz": [
+              976991512,
+              "0322ba64f50e83c68976c73fd0d95c2f9ae9e657a7363cd653d4cdda415bb5f7"
+            ],
+            "pdf_tarballs/00_documents_train_00005.tar.gz": [
+              963659117,
+              "7754149855da8ee2c74c20a86fdc2f476a516306c3f0155ea08485fd2e0f1903"
+            ],
+            "pdf_tarballs/00_documents_train_00006.tar.gz": [
+              970769476,
+              "094763e94c2beeaffd19e5643f484800ee5b1123c8647057ed71c29108891762"
+            ],
+            "pdf_tarballs/00_documents_train_00007.tar.gz": [
+              937256518,
+              "437d70d30e9f49643b047e941c1023fb9efabe2133ad2e9f60f1599eae6b3cc0"
+            ],
+            "pdf_tarballs/00_documents_train_00008.tar.gz": [
+              969009213,
+              "110aa1989cf7d950324549a7dc066a31b275a683598753903507ba1947bf82cd"
+            ],
+            "pdf_tarballs/00_documents_train_00009.tar.gz": [
+              956216823,
+              "e1dae0fe603218f3a85e243f0cf221625dc56681f058d80a955d23581c54419a"
+            ],
+            "pdf_tarballs/00_documents_train_00010.tar.gz": [
+              973195841,
+              "7cbe47ac14e3a97f547317cfa7d0263ce7189a4cd37e4aabc0ece3edbe77964f"
+            ],
+            "pdf_tarballs/00_documents_train_00011.tar.gz": [
+              987310072,
+              "89262e4c7483ec548fb319eff83038ebaa01d341d80d1916b7ed49af8639aa28"
+            ],
+            "pdf_tarballs/00_documents_train_00012.tar.gz": [
+              972265819,
+              "f87518445d9ee4512248dcb812aebfb5a0e78e4ae82a8435458e26fb7d7b9374"
+            ],
+            "pdf_tarballs/00_documents_train_00013.tar.gz": [
+              942715527,
+              "e68e7bb15ad08e87ac4ce66ac63f8a7aadf721b70d25c47a191ee144b1fb4449"
+            ],
+            "pdf_tarballs/00_documents_train_00014.tar.gz": [
+              959202421,
+              "af273434630f27160f6f26ac3da9ca9cb70cb685cd6d2b8aea792ba13af3407a"
+            ],
+            "pdf_tarballs/00_documents_train_00015.tar.gz": [
+              959464166,
+              "70fd112d7e4df055d20787f327da02165eb681ba45f3fd6bf2490effc958eeef"
+            ],
+            "pdf_tarballs/00_documents_train_00016.tar.gz": [
+              960187085,
+              "b156b5c46ff39a5dea3df3263f1bc2fd1768d297ac9b4563a5982a5bea9982fc"
+            ],
+            "pdf_tarballs/00_documents_train_00017.tar.gz": [
+              923017051,
+              "6e58d5be63c364dde3ae1d302373710a8cb2ec45da981d4c092b1d0755891629"
+            ],
+            "pdf_tarballs/00_documents_train_00018.tar.gz": [
+              985725163,
+              "c51107b8f42e5d57d65d63a5de70bb663eb3cd89c6be944e884eac6202073a2e"
+            ],
+            "pdf_tarballs/00_documents_train_00019.tar.gz": [
+              961329532,
+              "2ffaadd4ad8a6850475bf78b45693c4c0de98b56ac62c501675720aabd8a4f11"
+            ],
+            "pdf_tarballs/00_documents_train_00020.tar.gz": [
+              976201377,
+              "371f726d5e046eda35021c3f7589526f4c23ee20dd17e1ac7eaa5d257b6c55c2"
+            ],
+            "pdf_tarballs/00_documents_train_00021.tar.gz": [
+              967887182,
+              "840ff84f6f568bd4103d7d4a8b44e295e20a54cd19df46f390b331ff9d421609"
+            ],
+            "pdf_tarballs/00_documents_train_00022.tar.gz": [
+              956843738,
+              "ccd89c374f53d60a3b20d6e3215f8b77e08f55db9abdaad695de3cc03e582cc5"
+            ],
+            "pdf_tarballs/00_documents_train_00023.tar.gz": [
+              963530333,
+              "a627b324268ce2a5d10106699322cd97307f1452dd57c237fb8ec8d93aef5655"
+            ],
+            "pdf_tarballs/00_documents_train_00024.tar.gz": [
+              965069514,
+              "decb0d69e498c5fc8945d90b84c43c0ad2323dfb1d89002bc40c9a25d9914221"
+            ],
+            "pdf_tarballs/00_documents_train_00025.tar.gz": [
+              971016788,
+              "e9aa20a8101a1ef70620fe7fdec67030de7f6366cbf6b8a71dc602561eb88260"
+            ],
+            "pdf_tarballs/00_documents_train_00026.tar.gz": [
+              972213790,
+              "9d398e1ceb0c17beeeae2eb1d21ce722f032947ee7fbcafce3c5bc042d610259"
+            ],
+            "pdf_tarballs/00_documents_train_00027.tar.gz": [
+              967795963,
+              "20ee677b813efc728b8ea83a533c2d254cebbaed42418e273432a1ce131fdd52"
+            ],
+            "pdf_tarballs/00_documents_train_00028.tar.gz": [
+              951444563,
+              "1647687ccafa044254e3fb841f3ff691cf8606bf01cb18a9324a3322f896c32d"
+            ],
+            "pdf_tarballs/00_documents_train_00029.tar.gz": [
+              975148895,
+              "4c3bc31337b0df17ef58ee6c9c8d889e4afbd4f5c3d8c9471174d8b1d407e14b"
+            ],
+            "pdf_tarballs/00_documents_train_00030.tar.gz": [
+              981702144,
+              "397633913985b9e6d0be5fb239003ea9c5f35372d38db597f4cccc7fb28b8a6a"
+            ],
+            "pdf_tarballs/00_documents_train_00031.tar.gz": [
+              973067048,
+              "9c3e8ccb29e62265f781779fefc243cc56c2e1de22f421f43f440768eab31f7c"
+            ],
+            "pdf_tarballs/00_documents_train_00032.tar.gz": [
+              982870012,
+              "45685561a1dc34119bb57bbde68b42524f6469fe7028cea9b78c31bf26f5b14a"
+            ],
+            "pdf_tarballs/00_documents_train_00033.tar.gz": [
+              980168138,
+              "e52321e7ac523e40a6f0ae6852630f85ba38f4a4aafa36590d8bfda7d0a05693"
+            ],
+            "pdf_tarballs/00_documents_train_00034.tar.gz": [
+              975401007,
+              "327296d23652d288cb2c362fcea9ec5b438645c863d3a71de6aefb5290ee4733"
+            ],
+            "pdf_tarballs/00_documents_train_00035.tar.gz": [
+              963881411,
+              "c79d7ff499bf8c67e35619b11b55ad587d012b92b43a3cc9efb3f7eddb1a36d2"
+            ],
+            "pdf_tarballs/00_documents_train_00036.tar.gz": [
+              974604399,
+              "67dec5daf4a931a785e4f2689ac22c20d8c47695ed05e387174ac8c784b411cd"
+            ],
+            "pdf_tarballs/00_documents_train_00037.tar.gz": [
+              959517888,
+              "56e60794995eb49aecc5b327fe2d618963c8f9de1ab702eccfe1a08a06619efe"
+            ],
+            "pdf_tarballs/00_documents_train_00038.tar.gz": [
+              949959161,
+              "27d1b345f8a8065909ccf7adda0383e50bad703ad3371ce124d116c728a816ad"
+            ],
+            "pdf_tarballs/00_documents_train_00039.tar.gz": [
+              976088206,
+              "031b3a3b3dad632f48588e409a7c7b61acc08e0444d834c5523dc3f4332136bd"
+            ],
+            "pdf_tarballs/00_documents_train_00040.tar.gz": [
+              974175773,
+              "045dfb129a6c8f8db7a3e3246b1a362f80ba924d4b1c23e19e32621f69229d62"
+            ],
+            "pdf_tarballs/00_documents_train_00041.tar.gz": [
+              961875510,
+              "12305e32f962da85b4ec5d8b0a28f00f957bf0c52398d5a8d18729a4bf9cb8ae"
+            ],
+            "pdf_tarballs/00_documents_train_00042.tar.gz": [
+              964976946,
+              "0f4c7cff2db9e9c2bcec5641da8c33687370ae662931ddbb940561ec07a140b3"
+            ],
+            "pdf_tarballs/00_documents_train_00043.tar.gz": [
+              988370295,
+              "7de567d30aba047afbf2b3319b1fba4d26df1ff1fa4110cccbfc2dad9ce930c6"
+            ],
+            "pdf_tarballs/00_documents_train_00044.tar.gz": [
+              980160294,
+              "4068c2c99fb609ed8118952ce38be4e6110f39a93f14847267270f5b474439f7"
+            ],
+            "pdf_tarballs/00_documents_train_00045.tar.gz": [
+              975068277,
+              "ac9d26851fc9ba03450b06621403212611f558292110aa2d36c261119fa40a84"
+            ],
+            "pdf_tarballs/00_documents_train_00046.tar.gz": [
+              960996632,
+              "dbf642536d3bb24cd6f64092ef6b3734e3bf1019a84250ce43d64c9b2cf98bef"
+            ],
+            "pdf_tarballs/00_documents_train_00047.tar.gz": [
+              969842287,
+              "dfe10ee05c0fa0b484a6a2c91fae7a1537060a599cfa48c00b940f60fe22ff32"
+            ],
+            "pdf_tarballs/00_documents_train_00048.tar.gz": [
+              967979742,
+              "0a743f2cae52432689cb850717dcf9a1e016aec80845d64ff0cc976f01d3d7b0"
+            ],
+            "pdf_tarballs/00_documents_train_00049.tar.gz": [
+              961779069,
+              "760eae7e4321ffee7b1ce7b9b846c2e8cd08310e335fb93e910b355acc6f858b"
+            ],
+            "pdf_tarballs/00_documents_train_00050.tar.gz": [
+              964407637,
+              "1063d6e63dc3124a568fdd5582894bd293a977f2fdf0a8f3b6daacf55f0906be"
+            ],
+            "pdf_tarballs/00_documents_train_00051.tar.gz": [
+              209647408,
+              "a0346b5e65340b3a2d8747b2337d36715b8c3166d1b5bfaaba5ae1e240147384"
+            ],
+            "pdf_tarballs/00_documents_train_00052.tar.gz": [
+              971354992,
+              "6890cc1406c1d726ee08a25b0095b7f5ceafa118bf2ea31bad4dba2f77c82778"
+            ],
+            "pdf_tarballs/00_documents_train_00053.tar.gz": [
+              521960090,
+              "7060f5fec55bb19ea2c5c20c7822da5e174a64299cbd5b446957bb89d7d6a024"
+            ]
+          }
+        }
+      },
+      "license_tag": "odc-by",
+      "metadata_url": "https://huggingface.co/api/datasets/allenai/olmOCR-mix-1025/revision/d3c045014fac170a5af53d953a6d72071a023c60?blobs=true"
+    },
+    "pubhf": {
+      "groups": {
+        "pubtabnet.tar.gz": {
+          "bytes": 11244059914,
+          "files": 1,
+          "inventory_sha256": "511e94d175864c02b2c47b78b620fdef07e754846283c07c7ebbbaea003189c4",
+          "path_to_size_and_published_sha256": {
+            "pubtabnet.tar.gz": [
+              11244059914,
+              "90c55e733c85c98edf6d350b77f1e4c23767577555fc932e44ad723674de8d3e"
+            ]
+          }
+        }
+      },
+      "license_tag": "cdla-sharing-1.0",
+      "metadata_url": "https://huggingface.co/api/datasets/ajimeno/PubTabNet/revision/06963b1af16203f4633c718e2c50109eb57ed658?blobs=true"
+    },
+    "uni": {
+      "groups": {
+        "UniMER-1M.zip": {
+          "bytes": 1983641138,
+          "files": 1,
+          "inventory_sha256": "069884d25fce3ba46a0177d38280155ac43c95bb33c5463f10dc47b806558e5a",
+          "path_to_size_and_published_sha256": {
+            "UniMER-1M.zip": [
+              1983641138,
+              "c2563aba157f470a9d7d2084aac58fb32607c58ce0992eb4a89d767d23be44dd"
+            ]
+          }
+        }
+      },
+      "license_tag": "apache-2.0",
+      "metadata_url": "https://huggingface.co/api/datasets/wanderkid/UniMER_Dataset/revision/2343ddd963290469da36ca83e3a56c66e068add9?blobs=true"
+    }
+  },
+  "status": "metadata_only",
+  "training_cleared": false
+}

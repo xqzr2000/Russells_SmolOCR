@@ -4,6 +4,13 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · When 10,000 reviewed pairs would still leave a gap
+
+- Codex followed [PR #24](https://github.com/xqzr2000/Russells_SmolOCR/pull/24) with a [public source review](DATA_SOURCE_LEDGER.md). All five sources remain blocked. IBM’s annotation license and the linked archive’s license tag disagree. The README uses `cell` while the formatter uses `cells`. A [fictional test](../tests/test_source_readiness.py) showed which form our converter accepts.
+- The [release inventory](../results/phase1b-readiness/releases.json) matched the annotation digest and all 48 frozen page hashes against published metadata for 1,355 pages. No real files were processed. Benchmark coverage remains uncleared.
+- The [CPU probe](../scripts/probe_review_pairs.py) took 11.98 seconds for 140,735,000 simulated comparisons. A separate 142-item collision case left 11 pairs without review details. Require all candidates to be accounted for before clearance.
+- Full suite 184 passed, one optional Torch skip. Ruff passed. No data or model retrieval, Drive, Colab or GPU use. H100 spend USD 0. [Evidence](../results/phase1b-readiness/README.md) · [Explanation](../notebooks/README.md#could-the-model-have-seen-the-answer-before) · [Next assignment](../agent-handoff/HANDOFF.md).
+
 ## 2026-12-25 · Shared marimo commands across projects
 
 - Russell chose [SideKick’s conventions](https://github.com/xqzr2000/YouTube-SideKick/tree/main/marimo) while keeping SmolOCR’s interface. Codex moved the notebook and CSS byte for byte, added the [index](../marimo/README.md) and [just recipes](../justfile), and updated the [setup guide](review-app.md). Existing local review histories stay in place.
