@@ -2,29 +2,29 @@
 
 **December 25, 2026 UTC.** Phase 1A CPU replay verified. Russell and ChatGPT's [23 Phase 1B decisions](../docs/PHASE_1B_RESEARCH_PLAN.md) are merged. Codex has tested [simulated sequence accounting](../results/phase1b-fixtures/README.md) on CPU. Codex tested the [fictional review app](../results/phase1b-review/README.md) in Chromium. **Codex reviewed source readiness. All five sources remain blocked.** Codex tested [guarded CPU tooling](../results/phase1b-pilot/README.md) locally with fictional data. **PR 6 is blocked pending readiness and separate approval.** The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is unexecuted and fixture-only. Russell completed the [iPhone check](../results/phase1b-review/README.md#russells-iphone-check) on fictional cards on December 24, 2026, Pacific time: 19 of 20 judgments matched the known answer. Codex checked the proposed CPU preprocessing and loss path. Integrated model behavior, real distributions, rights and training readiness remain open.
 
-## Next discussion with ChatGPT
+## Next step — Step 1 CPU model-connection plan pending Russell's merge
 
-**Next step: ChatGPT and Russell plan a CPU-only PR that connects SigLIP2, the adapter and SmolLM2.** On December 25, 2026, Russell chose to prepare on an L4 or A100 now and start H100 work when there is budget, expected in January 2027. He asked ChatGPT to review the repository and continue from [Claude's review](reviews/2026-12-25-before-connecting-the-model.md). This replaces the earlier recommendation to stay on Phase 1B CPU work.
+**Planning review only.** Russell and ChatGPT settled model-connection decisions A and B on December 25, 2026. See the proposed [Step 1 CPU model-connection plan](../docs/PHASE_1B_CPU_MODEL_CONNECTION_PLAN.md) and [Claude's findings 1–4](reviews/2026-12-25-before-connecting-the-model.md). **This documentation-only plan is not implementation approval until Russell reviews and merges the PR.** Codex must not begin the assignment before the merge. The plan PR changes no runtime code or data.
 
-| Order | Work | Where | Status |
-| --- | --- | --- | --- |
-| **1** | ChatGPT writes the milestone plan with Russell. Codex then fixes [findings 1 to 4](reviews/2026-12-25-before-connecting-the-model.md#fix-before-an-l4-session) and tests the joined model with small random weights | CPU | **Next.** Plan not written |
-| **2** | Pass our own fictional images through the pretrained model. Check vector placement, a finite loss and actual memory | Colab L4 | Not approved. Needs step 1 merged, plus approval of the download (about 8 GB) and Colab time |
-| **3** | Train only the adapter on a small set of images we make ourselves | L4 or A100-40GB | Not approved. Needs step 2 and decisions A and B |
-| **4** | Rehearse full fine-tuning, with saving and resuming | A100-40GB | Not approved. Needs step 3 |
-| **5** | Time a short H100 run, then decide on training | Modal H100 | **Locked.** Needs the [existing gates](../docs/PHASE_0_2_PREPARATION_PLAN.md#h100-gate-is-not-an-a100-gate) and budget |
+**Approved design decisions to implement only after that merge:**
 
-**Decisions for Russell and ChatGPT**, both explained in the [review](reviews/2026-12-25-before-connecting-the-model.md#decide-before-training-the-adapter):
+- **A — Input-only spatial tags.** Initialize 65 distinct seeded tag rows at a scale comparable to base embeddings. Train the adapter and **only present tag rows**; retain original SmolLM2 base token embeddings and tied output head **frozen, untouched and 49,152-wide**, despite the tokenizer's 66 registered markers (49,218 IDs). Route all 65 tags through a separate **input-only** table; the remaining image marker is a visual placeholder. **No marker output classes** may be scored or generated. Text-loss gradients may reach present tag inputs *through the frozen decoder*, never through output-marker classes. Under the provisional four-local-tile cap, only nine distinct tag identities may arise across layouts; a one-tile image uses only the overview tag. Later adapter-training proposals must contain split images and report which tags actually trained.
+- **B — Normalized spatial features.** Use SigLIP2's final post-layer-normalized `last_hidden_state`, **never pooler output**. Add trainable `LayerNorm(1152)` **before** the existing 2×2 patch merge and MLP. A quality benefit has **not** been established.
 
-- **A.** How should the 65 tile tags start, given that adapter-only training freezes them?
-- **B.** Should the adapter normalize its input, as PaddleOCR-VL's does, and which SigLIP2 output should feed it?
+| Order | Work | Status and authorization |
+| --- | --- | --- |
+| **1-plan** | Russell reviews/merges the **documentation-only** CPU integration milestone plan | **Pending review.** No implementation authorization while unmerged |
+| **1-implement** | After plan merge, Codex fixes review findings 1–4 and tests connected small **random-weight** vision → adapter → decoder on local CPU, including gradients, visual/tile sensitivity, generation and adapter/tag checkpoint parity | **Blocked until plan merge.** No pretrained weights, new downloads or paid compute |
+| **2** | Future pretrained-image check and memory measurement on L4 | **Not approved.** Separate exact download + compute approval, limits and merged Step 1 evidence required |
+| **3** | Future small adapter-plus-tag training on our own split/tiled images | **Not approved.** Must report observed/updated tag IDs and receive separate approval |
+| **4** | Future full fine-tuning rehearsal on A100-40GB | **Not approved** |
+| **5** | Future short H100 throughput/pricing probe, then separate training decision | **H100 locked**; original gates and budget apply |
 
-**The plan for step 1 should state** the scope, tests, exit criteria and what Codex must not do. Before any GPU session, a plan must also fix the exact model files, images and batch, download ceiling, memory, time and compute-unit limits, evidence, hard stops and release procedure. Stop on an unexpected GPU.
+**Step 1 exit conditions:** all five user-requested deterministic CPU proofs pass: (1) gradients only to adapter and present tags and original SmolLM2 weights bitwise unchanged after a step; (2) distinct, scale-matched seeded tags; (3) image and two-tile swap change the output scores; (4) prompt-only generation without an answer; (5) adapter/tag-only checkpoint save/reload score parity. Also resolve numerical dtype and causal-loss risks and record **metadata-only** expected pretrained weight filenames, sizes and SHA-256 without fetching files; missing expected hashes keep future downloads blocked. Codex must run/reconcile offline tests and lint, record deviations, update the evidence/learning guides, and submit a distinct PR for Russell to review. Do not claim OCR accuracy from random weights.
 
-**Still open on CPU, alongside this work.** Neither item blocks steps 1 to 4 while we use only our own images. Both matter before real training.
+**Strict prohibition:** No model-weight, tokenizer or package downloads, real data, Colab, GPU, Modal, spending, Drive transfers, training or new rights clearance are authorized. Do not activate the future L4/A100 stages or change original model output-head weights. Read `AGENTS.md` and the merged plan at the exact current commit before any implementation.
 
-- What detail is lost when a page shrinks to fit? Compare fictional text, table rules and formula subscripts at original size and at the four-tile and two-tile caps. Keep four provisional.
-- Which one source should get a permissions and format review first? Use the [ledger](../docs/DATA_SOURCE_LEDGER.md). All five remain blocked.
+**Still open alongside the CPU model connection:** fictional readability/legibility comparisons under downscaling and permissions/formats for all five blocked real data sources. Neither is approved for new source acquisition here. Phase 1B real-data PR 6 remains gated.
 
 ## Phase 1B PR 6B · CPU input contract merged in PR #33
 
