@@ -1,0 +1,27 @@
+{
+  "status": "metadata only, bytes unverified",
+  "download_gate": "BLOCKED pending separate approval",
+  "checked_utc": "2026-12-25",
+  "source_fields": "Hugging Face tree path, lfs.size and lfs.oid (SHA-256)",
+  "models": [
+    {
+      "repository": "HuggingFaceTB/SmolLM2-1.7B",
+      "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+      "source": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-1.7B/tree/effd688a12921b4cc83e3312b6feb579f70f9c71",
+      "path": "model.safetensors",
+      "expected_bytes": 3422777952,
+      "expected_sha256": "1193528982f4ac0c0b707ce36fd7dc03a0ef6f3e1a432deb886dce2e90c300c0",
+      "shard_index": null
+    },
+    {
+      "repository": "google/siglip2-so400m-patch16-512",
+      "revision": "ceea1cba8130d8271436da4828633198c176a775",
+      "source": "https://huggingface.co/api/models/google/siglip2-so400m-patch16-512/tree/ceea1cba8130d8271436da4828633198c176a775",
+      "path": "model.safetensors",
+      "expected_bytes": 4546331880,
+      "expected_sha256": "a621bd212e1b3329b428595f9693217e19587afe826adf3e5c241a16392e8973",
+      "shard_index": null
+    }
+  ],
+  "expected_bytes": 7969109832
+}

@@ -3,7 +3,6 @@
 import re
 from io import BytesIO
 
-import imagehash
 from PIL import Image, ImageDraw, ImageFont
 
 from smolocr.data.schema import MAX_IMAGE, Rejected, sha
@@ -124,4 +123,6 @@ def pixel_hash(image):
 
 
 def fingerprints(image):
+    import imagehash
+
     return pixel_hash(image), str(imagehash.phash(image, hash_size=8))

@@ -30,8 +30,8 @@ def image_layout(width: int, height: int, tile: int = 512, **kw) -> list[tuple[s
     Mirrors nanoVLM's `get_image_string`: a `<|global_image|>` tag and its 256 `<|image|>`
     placeholders, then one `<row_i_col_j>` tag and 256 placeholders per tile, row by row.
     A crop that fits one tile is its own global image, so it gets no row/col tags.
-    The placeholders are later overwritten with the connector's output vectors; the tags stay
-    ordinary text tokens, and they are the LLM's only explicit sign of where a tile sits.
+    The placeholders are later overwritten with the connector's output vectors; the tags use
+    a separate input table, and they are the LLM's only explicit sign of where a tile sits.
     See docs/how-a-vlm-reads-an-image.md.
     """
     per_tile = tokens_per_tile(tile, kw.get("patch", 16), kw.get("merge", 2))
