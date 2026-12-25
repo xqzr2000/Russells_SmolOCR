@@ -1,0 +1,2486 @@
+{
+  "asset_manifest_sha256": "36029a70951ed030741f16acc9131efcaadce7f26bcb4716d43bfcbd77e328f4",
+  "base_commit": "5c58f44c520bae28422095d8876dd6174cb98fca",
+  "benchmark_coverage": "uncleared",
+  "config_sha256": "0a251a8afb5570096e91367b7c0fa4f267542eaf4a5b681fa1ca86dad5969355",
+  "downloads_bytes": 0,
+  "inferred_configuration": {
+    "max_context": 4096,
+    "patch_size": 16,
+    "positions_per_tile": 256
+  },
+  "observed_cpu": {
+    "attempts": {
+      "edge-511": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            511,
+            512
+          ],
+          "downscale_reasons": [],
+          "emitted": 1,
+          "f32_sha256": "2f99d97f23b770aa63a2dd34b01632b59ad82834eea550dedf32c9d4bd492f17",
+          "grid_rc": [
+            1,
+            1
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [],
+          "local_cap": 4,
+          "local_count": 0,
+          "max_side": 2048,
+          "original_sha256": "f071dec9735ea86796d7a44782cfd6d4ab19e390577fd0ef3d3c7f04da50576a",
+          "original_wh": [
+            511,
+            512
+          ],
+          "overview_box": [
+            0,
+            0,
+            511,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "52ba5259bb6c3116688436e7f8f2c59ba4916b20cf7174d53c366d34063b182a",
+          "padded_wh": [
+            512,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "f071dec9735ea86796d7a44782cfd6d4ab19e390577fd0ef3d3c7f04da50576a",
+          "resized_wh": [
+            511,
+            512
+          ],
+          "rgb_sha256": [
+            "52ba5259bb6c3116688436e7f8f2c59ba4916b20cf7174d53c366d34063b182a"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            1,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": "AB",
+          "answer_start": 262,
+          "image_sha256": "2f99d97f23b770aa63a2dd34b01632b59ad82834eea550dedf32c9d4bd492f17",
+          "input_sha256": "7e72dccc4dccb42b1e74c7c5155593a182fd564f9a34726f1b15351c5eae05ff",
+          "labels_sha256": "1574b07cbdaaa9b5eeda0db0ee3746c67c3f498a64680219a1ca540785d3efcb",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 1,
+            "bos": 1,
+            "eos": 1,
+            "excess": 0,
+            "limit": 4096,
+            "placeholders": 256,
+            "prefix": 4,
+            "tags": 1,
+            "total": 264
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": null,
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            5431,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "edge-512": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "downscale_reasons": [],
+          "emitted": 1,
+          "f32_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "grid_rc": [
+            1,
+            1
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [],
+          "local_cap": 4,
+          "local_count": 0,
+          "max_side": 2048,
+          "original_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "original_wh": [
+            512,
+            512
+          ],
+          "overview_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "padded_wh": [
+            512,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "resized_wh": [
+            512,
+            512
+          ],
+          "rgb_sha256": [
+            "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            1,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": "AB",
+          "answer_start": 262,
+          "image_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "input_sha256": "7e72dccc4dccb42b1e74c7c5155593a182fd564f9a34726f1b15351c5eae05ff",
+          "labels_sha256": "1574b07cbdaaa9b5eeda0db0ee3746c67c3f498a64680219a1ca540785d3efcb",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 1,
+            "bos": 1,
+            "eos": 1,
+            "excess": 0,
+            "limit": 4096,
+            "placeholders": 256,
+            "prefix": 4,
+            "tags": 1,
+            "total": 264
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": null,
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            5431,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "edge-513": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            513,
+            512
+          ],
+          "downscale_reasons": [],
+          "emitted": 3,
+          "f32_sha256": "d83e5e351f543383a35b198e309436af0e771d1d8b8acc662bafaf8fab6a26a0",
+          "grid_rc": [
+            1,
+            2
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [
+            [
+              0,
+              0,
+              512,
+              512
+            ],
+            [
+              512,
+              0,
+              1024,
+              512
+            ]
+          ],
+          "local_cap": 4,
+          "local_count": 2,
+          "max_side": 2048,
+          "original_sha256": "e1593741a2639ee332872b3abd9d7278c0033ac2cc5367d3a71a35024b36307c",
+          "original_wh": [
+            513,
+            512
+          ],
+          "overview_box": [
+            0,
+            0,
+            512,
+            511
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "1325d762eabb076f0a39a2f665491eb8603c5c697f653e2727c816c703b3a2b2",
+          "padded_wh": [
+            1024,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            511,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "e1593741a2639ee332872b3abd9d7278c0033ac2cc5367d3a71a35024b36307c",
+          "resized_wh": [
+            513,
+            512
+          ],
+          "rgb_sha256": [
+            "b33c3ab9f4049a74a8fc904e0f0c494a9abdffedd4f306af7d33e0880dfee615",
+            "53f18140eb9d471b362cc28630c0729985498847c94eec0461239b8905d11cc4",
+            "118f06335576699cfea7830846eb914c37fde47d8b962fedc633d00a6ef3b053"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>",
+            "<row_1_col_1>",
+            "<row_1_col_2>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            3,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": "AB",
+          "answer_start": 776,
+          "image_sha256": "d83e5e351f543383a35b198e309436af0e771d1d8b8acc662bafaf8fab6a26a0",
+          "input_sha256": "1a71e0ccc53cd6b24b176d01bb2cc4ff3f9ade346d4ef6378247bb3be87930ad",
+          "labels_sha256": "4f7c03dd2a39307608bd9e3d8b5997b754f2bbf104da2b8ab41422def56df595",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 1,
+            "bos": 1,
+            "eos": 1,
+            "excess": 0,
+            "limit": 4096,
+            "placeholders": 768,
+            "prefix": 4,
+            "tags": 3,
+            "total": 778
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": null,
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            5431,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "empty": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "downscale_reasons": [],
+          "emitted": 1,
+          "f32_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "grid_rc": [
+            1,
+            1
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [],
+          "local_cap": 4,
+          "local_count": 0,
+          "max_side": 2048,
+          "original_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "original_wh": [
+            512,
+            512
+          ],
+          "overview_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "padded_wh": [
+            512,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "resized_wh": [
+            512,
+            512
+          ],
+          "rgb_sha256": [
+            "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            1,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": "",
+          "image_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": null,
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": "empty_target",
+          "task": "text"
+        },
+        "supervised_runs": []
+      },
+      "exact": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "downscale_reasons": [],
+          "emitted": 1,
+          "f32_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "grid_rc": [
+            1,
+            1
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [],
+          "local_cap": 4,
+          "local_count": 0,
+          "max_side": 2048,
+          "original_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "original_wh": [
+            512,
+            512
+          ],
+          "overview_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "padded_wh": [
+            512,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "resized_wh": [
+            512,
+            512
+          ],
+          "rgb_sha256": [
+            "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            1,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": " A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A",
+          "answer_start": 262,
+          "image_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "input_sha256": "6f0a06445a79742118a6b9211c6a11224d0fe22b26cf7777eaccffaf0cb9c42b",
+          "labels_sha256": "c454dcefa62f6f22cad07ae9ee55323b553fe432d315301e9e07cee351c4f92f",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 3833,
+            "bos": 1,
+            "eos": 1,
+            "excess": 0,
+            "limit": 4096,
+            "placeholders": 256,
+            "prefix": 4,
+            "tags": 1,
+            "total": 4096
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": null,
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            330,
+            3833
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "formula": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            280,
+            96
+          ],
+          "downscale_reasons": [],
+          "emitted": 1,
+          "f32_sha256": "fa2879bc50409cee4b02f3a4af42dfe17a671fd4b3fb33ddfef39e1918b66cf3",
+          "grid_rc": [
+            1,
+            1
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [],
+          "local_cap": 4,
+          "local_count": 0,
+          "max_side": 2048,
+          "original_sha256": "0cb238e97ff3ac42bc7b41f11543f8a58b2e836f62b98ebb835bc51c2d71aec7",
+          "original_wh": [
+            280,
+            96
+          ],
+          "overview_box": [
+            0,
+            0,
+            280,
+            96
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "c8fe90e4fb50432734103ea84bdbbcdb7ca5ac41b47cfbd7d79f46da8661ad7c",
+          "padded_wh": [
+            512,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            232,
+            416
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "0cb238e97ff3ac42bc7b41f11543f8a58b2e836f62b98ebb835bc51c2d71aec7",
+          "resized_wh": [
+            280,
+            96
+          ],
+          "rgb_sha256": [
+            "c8fe90e4fb50432734103ea84bdbbcdb7ca5ac41b47cfbd7d79f46da8661ad7c"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>"
+          ],
+          "task": "formula",
+          "tensor_shape": [
+            1,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": "\\frac{x^2}{2}",
+          "answer_start": 262,
+          "image_sha256": "fa2879bc50409cee4b02f3a4af42dfe17a671fd4b3fb33ddfef39e1918b66cf3",
+          "input_sha256": "622506f5caaa010ad51bd4b6e388e78a47e165fcf8cf73cbc7cae8982cf02189",
+          "labels_sha256": "42001cf1542132f1930606b86220a8de518b720b94c8d00f47048add0f752a6e",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 9,
+            "bos": 1,
+            "eos": 1,
+            "excess": 0,
+            "limit": 4096,
+            "placeholders": 256,
+            "prefix": 4,
+            "tags": 1,
+            "total": 272
+          },
+          "prefix_ids": [
+            8132,
+            3773,
+            42,
+            198
+          ],
+          "reason": null,
+          "task": "formula"
+        },
+        "supervised_runs": [
+          [
+            76,
+            1
+          ],
+          [
+            18169,
+            1
+          ],
+          [
+            107,
+            1
+          ],
+          [
+            104,
+            1
+          ],
+          [
+            78,
+            1
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            15009,
+            1
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            109,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "join": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "downscale_reasons": [],
+          "emitted": 1,
+          "f32_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "grid_rc": [
+            1,
+            1
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [],
+          "local_cap": 4,
+          "local_count": 0,
+          "max_side": 2048,
+          "original_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "original_wh": [
+            512,
+            512
+          ],
+          "overview_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "padded_wh": [
+            512,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "resized_wh": [
+            512,
+            512
+          ],
+          "rgb_sha256": [
+            "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            1,
+            3,
+            512,
+            512
+          ]
+        },
+        "joined_ids": [
+          7524,
+          66,
+          42,
+          1116,
+          330
+        ],
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "separate_ids": [
+          7524,
+          66,
+          42,
+          198,
+          198,
+          330
+        ],
+        "sequence": {
+          "answer": "\n A",
+          "answer_start": 262,
+          "image_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "input_sha256": "6f110d206861fd7f95fcfbf9c3a208adb767220fa3df25e693ad63e1ee434771",
+          "labels_sha256": "9f686dda1ffa1fc7600ef7693bb560c354dfee7dea30f068ac509fdb7c363702",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 2,
+            "bos": 1,
+            "eos": 1,
+            "excess": 0,
+            "limit": 4096,
+            "placeholders": 256,
+            "prefix": 4,
+            "tags": 1,
+            "total": 265
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": null,
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            198,
+            1
+          ],
+          [
+            330,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "line": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            2048,
+            16
+          ],
+          "downscale_reasons": [
+            "max_side"
+          ],
+          "emitted": 5,
+          "f32_sha256": "86d1d467265696dad3e756ab869e4c4bc579bbf96df9190ad3524dab1670eca1",
+          "grid_rc": [
+            1,
+            4
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": true,
+          "local_boxes": [
+            [
+              0,
+              0,
+              512,
+              512
+            ],
+            [
+              512,
+              0,
+              1024,
+              512
+            ],
+            [
+              1024,
+              0,
+              1536,
+              512
+            ],
+            [
+              1536,
+              0,
+              2048,
+              512
+            ]
+          ],
+          "local_cap": 4,
+          "local_count": 4,
+          "max_side": 2048,
+          "original_sha256": "23d98d0ece2c80fcfd06ae298cbcb627a78f7cb446a18eb90df3bc386141e486",
+          "original_wh": [
+            4096,
+            32
+          ],
+          "overview_box": [
+            0,
+            0,
+            512,
+            4
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "d01ed142eea6ba4322e8dfb194e8e7a5bccc72c6586a29b56093fe771ca7d407",
+          "padded_wh": [
+            2048,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            496
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "665a7af7081ee99a559b4cf319fd1fb8080cb3dd54f0311ee9522ebd44b5a091",
+          "resized_wh": [
+            2048,
+            16
+          ],
+          "rgb_sha256": [
+            "4a388d6bc1ef341db9dadb8378adcbb1a115bc98dc768489e967f3a013159ffb",
+            "31ce21cf34bdd50fea2bf53127f81f028a8ab76b3d8d1849c947e5d38ae16a8e",
+            "ac24664b472a0d22117616d504d7c55e88a3c54c6a9fb91e3f8744cfd48e430e",
+            "20d732510182c34cae9e6bdae1cd447ea9e604f98a6cadef91ae870abf47dad7",
+            "cbbcae015d606d4bfcc5aaf2c71cb0e5b41861a7206c56da0b7ddf0cce31d7d6"
+          ],
+          "scale": "1/2",
+          "tags": [
+            "<|global_image|>",
+            "<row_1_col_1>",
+            "<row_1_col_2>",
+            "<row_1_col_3>",
+            "<row_1_col_4>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            5,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": "Seat 12A",
+          "answer_start": 1290,
+          "image_sha256": "86d1d467265696dad3e756ab869e4c4bc579bbf96df9190ad3524dab1670eca1",
+          "input_sha256": "48d99bc4d9d25ac8cb8b905e0895c57efa38d4b9c3d6d00dc0cd7447f928bc17",
+          "labels_sha256": "7b74c9f1f32b1ddb6087a21c74709db75091d5900774b4f199f3bedf48a6eb16",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 6,
+            "bos": 1,
+            "eos": 1,
+            "excess": 0,
+            "limit": 4096,
+            "placeholders": 1280,
+            "prefix": 4,
+            "tags": 5,
+            "total": 1297
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": null,
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            4393,
+            1
+          ],
+          [
+            261,
+            1
+          ],
+          [
+            216,
+            1
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            49,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "over": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "downscale_reasons": [],
+          "emitted": 1,
+          "f32_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "grid_rc": [
+            1,
+            1
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [],
+          "local_cap": 4,
+          "local_count": 0,
+          "max_side": 2048,
+          "original_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "original_wh": [
+            512,
+            512
+          ],
+          "overview_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "padded_wh": [
+            512,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "resized_wh": [
+            512,
+            512
+          ],
+          "rgb_sha256": [
+            "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            1,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": " A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A",
+          "answer_start": 262,
+          "image_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "input_sha256": "abb73b273bdd4a9f6bda00ed66acebb03ff529f9efe41919d4d35f3bb3754b29",
+          "labels_sha256": "8f280f43d20e439d9e3841534f8e2d32838ab34b8da99f7478e995f46787c79d",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 3834,
+            "bos": 1,
+            "eos": 1,
+            "excess": 1,
+            "limit": 4096,
+            "placeholders": 256,
+            "prefix": 4,
+            "tags": 1,
+            "total": 4097
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": "context_overflow",
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            330,
+            3834
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "page-2": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            512,
+            768
+          ],
+          "downscale_reasons": [
+            "local_cap"
+          ],
+          "emitted": 3,
+          "f32_sha256": "ca5893f2085ff68f46d25a39955ab41756ac6e949473d889d33a36f9969a35a1",
+          "grid_rc": [
+            2,
+            1
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": true,
+          "local_boxes": [
+            [
+              0,
+              0,
+              512,
+              512
+            ],
+            [
+              0,
+              512,
+              512,
+              1024
+            ]
+          ],
+          "local_cap": 2,
+          "local_count": 2,
+          "max_side": 2048,
+          "original_sha256": "071c660a18799b529cfb865541afea30e286d89185e512cc4cc53523ba447672",
+          "original_wh": [
+            1024,
+            1536
+          ],
+          "overview_box": [
+            0,
+            0,
+            341,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "7da7060c692f95342783b54a0a9c2249a72bd50fadd7c2454994eb5d6a68785d",
+          "padded_wh": [
+            512,
+            1024
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            256
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "dec7e5f936c61bc93a489068e824968cc2a411b7e4bbfde407f1bd9c370ee2bf",
+          "resized_sha256": "573f68fd6caf1e707636137abff9350898a6ec8ffecddf7c11f2b922d855214e",
+          "resized_wh": [
+            512,
+            768
+          ],
+          "rgb_sha256": [
+            "5dca3c4d60cb976fdb1665f5624f09e055721e92b3f65c4790f8d89b8cfa9ca7",
+            "19e89d2be0ae251e3336abd148899b65a8646873d8ef666c32e218ddbd987417",
+            "84ba18acfe48057f933e2db390ebd92a446ac0f53bacd39d2f50df4416a8c986"
+          ],
+          "scale": "1/2",
+          "tags": [
+            "<|global_image|>",
+            "<row_1_col_1>",
+            "<row_2_col_1>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            3,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": " A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A",
+          "answer_start": 776,
+          "image_sha256": "ca5893f2085ff68f46d25a39955ab41756ac6e949473d889d33a36f9969a35a1",
+          "input_sha256": "aa6e0fd92f499e1a84fa17345a01868a4a0eb06ecc4ac5290b98274afff58680",
+          "labels_sha256": "ee322ae4534f3276b581ce0d179460da61d5efd35be72685404bdb8f7955edb0",
+          "policy_sha256": "dec7e5f936c61bc93a489068e824968cc2a411b7e4bbfde407f1bd9c370ee2bf",
+          "positions": {
+            "answer": 3000,
+            "bos": 1,
+            "eos": 1,
+            "excess": 0,
+            "limit": 4096,
+            "placeholders": 768,
+            "prefix": 4,
+            "tags": 3,
+            "total": 3777
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": null,
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            330,
+            3000
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "page-4": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            683,
+            1024
+          ],
+          "downscale_reasons": [
+            "local_cap"
+          ],
+          "emitted": 5,
+          "f32_sha256": "60c22eeb5fd25e011e313f1b3d759ad04cffdaafe2a48602eb16a0b335b87f59",
+          "grid_rc": [
+            2,
+            2
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": true,
+          "local_boxes": [
+            [
+              0,
+              0,
+              512,
+              512
+            ],
+            [
+              512,
+              0,
+              1024,
+              512
+            ],
+            [
+              0,
+              512,
+              512,
+              1024
+            ],
+            [
+              512,
+              512,
+              1024,
+              1024
+            ]
+          ],
+          "local_cap": 4,
+          "local_count": 4,
+          "max_side": 2048,
+          "original_sha256": "071c660a18799b529cfb865541afea30e286d89185e512cc4cc53523ba447672",
+          "original_wh": [
+            1024,
+            1536
+          ],
+          "overview_box": [
+            0,
+            0,
+            342,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "d8a7d75be9e59b630bc084c17d75feb20b61073bd072a4cd884c68bd9b5021b7",
+          "padded_wh": [
+            1024,
+            1024
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            341,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "c22035c6f9e96a3b9b4fb2cc6475f3d884fb944065999aff6ad7e7131fd6474c",
+          "resized_wh": [
+            683,
+            1024
+          ],
+          "rgb_sha256": [
+            "ffccb72483d1d0f056d242af10f21995eda9796673157d82940402c0bc394a48",
+            "3c721c038de17327e7d707813b3dc0550bb1686539040a90376703cd85ed244a",
+            "3b69d1ffbb684a4107571b71912e4daa6be3029ce3e3692c27dc096a6413d122",
+            "b24d04f0c1b31247c0941dd7c7e7ae305f92818d47324b483fad442061af09b0",
+            "0f1d8e0be121069936f7013490216bc46881a383c3a050f402a265fbdfc2957e"
+          ],
+          "scale": "2/3",
+          "tags": [
+            "<|global_image|>",
+            "<row_1_col_1>",
+            "<row_1_col_2>",
+            "<row_2_col_1>",
+            "<row_2_col_2>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            5,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": " A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A",
+          "answer_start": 1290,
+          "image_sha256": "60c22eeb5fd25e011e313f1b3d759ad04cffdaafe2a48602eb16a0b335b87f59",
+          "input_sha256": "afeff3c2bed26aebcff8e33c4a8c838872a71ca9a11215354dc3b76ea9bb59f1",
+          "labels_sha256": "3119c04589ac28d270cd5ec4e42381ada494b801fc3600a514e2f23dafd5581d",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 3000,
+            "bos": 1,
+            "eos": 1,
+            "excess": 195,
+            "limit": 4096,
+            "placeholders": 1280,
+            "prefix": 4,
+            "tags": 5,
+            "total": 4291
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": "context_overflow",
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            330,
+            3000
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "page-uncapped": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "downscale_reasons": [],
+          "emitted": 7,
+          "f32_sha256": "69cbbb30004b08cf0b6a32862c921e4b2144567e8920cfdab31595e7175bb1f7",
+          "grid_rc": [
+            3,
+            2
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [
+            [
+              0,
+              0,
+              512,
+              512
+            ],
+            [
+              512,
+              0,
+              1024,
+              512
+            ],
+            [
+              0,
+              512,
+              512,
+              1024
+            ],
+            [
+              512,
+              512,
+              1024,
+              1024
+            ],
+            [
+              0,
+              1024,
+              512,
+              1536
+            ],
+            [
+              512,
+              1024,
+              1024,
+              1536
+            ]
+          ],
+          "local_cap": null,
+          "local_count": 6,
+          "max_side": 2048,
+          "original_sha256": "071c660a18799b529cfb865541afea30e286d89185e512cc4cc53523ba447672",
+          "original_wh": [
+            1024,
+            1536
+          ],
+          "overview_box": [
+            0,
+            0,
+            341,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "071c660a18799b529cfb865541afea30e286d89185e512cc4cc53523ba447672",
+          "padded_wh": [
+            1024,
+            1536
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "b745010bd12b7b6fe43853557280b9c7f9fd8fd4a756b1d35ef6c81d144986d5",
+          "resized_sha256": "071c660a18799b529cfb865541afea30e286d89185e512cc4cc53523ba447672",
+          "resized_wh": [
+            1024,
+            1536
+          ],
+          "rgb_sha256": [
+            "ba5a520b94d534a4a583ab744b1d71ec8bd768dcdb75e1fc76048e8633fa933a",
+            "94c17786448fc98850907fd2bf65e2c7c8ab10d8fafea502afaeb4197ae3981a",
+            "36d06768fea0077c7ffe925a2ec6e509834010a2eb3c4a8b03ed44a85698f37d",
+            "e913a93e2f203c3700d397c1bfa8b88f101e092ba1b905e095beb127c862396e",
+            "3e30fac77c5451ae9b1d40d097bcd7c8a93ca1b4aaf9a2f6dfab5184edc7bc0c",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "e08fdb123c06ec929de2dec0e99a7db1bb5e570ffd46e594d41ada51a9b340a2"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>",
+            "<row_1_col_1>",
+            "<row_1_col_2>",
+            "<row_2_col_1>",
+            "<row_2_col_2>",
+            "<row_3_col_1>",
+            "<row_3_col_2>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            7,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": " A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A",
+          "answer_start": 1804,
+          "image_sha256": "69cbbb30004b08cf0b6a32862c921e4b2144567e8920cfdab31595e7175bb1f7",
+          "input_sha256": "099105d2726eade63b44c2734a27a957e41a24b9d6125d546084be511257766c",
+          "labels_sha256": "18e4e0c124a3c34a05086daf241610126a671c776658eb8cc5f7d49f3d6cb3cb",
+          "policy_sha256": "b745010bd12b7b6fe43853557280b9c7f9fd8fd4a756b1d35ef6c81d144986d5",
+          "positions": {
+            "answer": 3000,
+            "bos": 1,
+            "eos": 1,
+            "excess": 709,
+            "limit": 4096,
+            "placeholders": 1792,
+            "prefix": 4,
+            "tags": 7,
+            "total": 4805
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": "context_overflow",
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            330,
+            3000
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "reserved": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "downscale_reasons": [],
+          "emitted": 1,
+          "f32_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "grid_rc": [
+            1,
+            1
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [],
+          "local_cap": 4,
+          "local_count": 0,
+          "max_side": 2048,
+          "original_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "original_wh": [
+            512,
+            512
+          ],
+          "overview_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "padded_wh": [
+            512,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e",
+          "resized_wh": [
+            512,
+            512
+          ],
+          "rgb_sha256": [
+            "a15d866aab7f338bd98ded895003c9f4f44ac445ad8369962b40a472e6dbc30e"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            1,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": "<|image|>",
+          "image_sha256": "4c283eea8d12984be78b594dd57c6233c0dcb6c8b9dd56713ecccff2210f06b9",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": null,
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": "reserved_marker",
+          "task": "text"
+        },
+        "supervised_runs": []
+      },
+      "table": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            1024,
+            512
+          ],
+          "downscale_reasons": [],
+          "emitted": 3,
+          "f32_sha256": "39d1be2b7ee7ba74e9446b29a68f66c9aee452c522f1d934caa0d3e2e7171324",
+          "grid_rc": [
+            1,
+            2
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [
+            [
+              0,
+              0,
+              512,
+              512
+            ],
+            [
+              512,
+              0,
+              1024,
+              512
+            ]
+          ],
+          "local_cap": 4,
+          "local_count": 2,
+          "max_side": 2048,
+          "original_sha256": "e76c0f363b44a6b3b5f98802caa4598d646c5f3c2055af87deb1bcc4d1aef846",
+          "original_wh": [
+            1024,
+            512
+          ],
+          "overview_box": [
+            0,
+            0,
+            512,
+            256
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "e76c0f363b44a6b3b5f98802caa4598d646c5f3c2055af87deb1bcc4d1aef846",
+          "padded_wh": [
+            1024,
+            512
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "e76c0f363b44a6b3b5f98802caa4598d646c5f3c2055af87deb1bcc4d1aef846",
+          "resized_wh": [
+            1024,
+            512
+          ],
+          "rgb_sha256": [
+            "6a68f2a55755006185f5d6f886a6e373aa3422231750c6bf8c10319cc03afb97",
+            "87914545e5307d98208ad3e9347c9e287073e2dc53bbbb374c1e42e5022b1fe6",
+            "435b0bb0764a07f837ee4a32d1feee03fe9fa29b6f00cbd53128d29830500b3b"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>",
+            "<row_1_col_1>",
+            "<row_1_col_2>"
+          ],
+          "task": "table",
+          "tensor_shape": [
+            3,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": "<table><tr><td>7</td></tr></table>",
+          "answer_start": 775,
+          "image_sha256": "39d1be2b7ee7ba74e9446b29a68f66c9aee452c522f1d934caa0d3e2e7171324",
+          "input_sha256": "f6cd5c2ece47e02320dc4dcf1a31d5681fc786733b6ac79c53039a83460e4d6f",
+          "labels_sha256": "9b28b7a36230f866f792e98539951bf0413177471f4eb72fa6618d0c8183fe39",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 15,
+            "bos": 1,
+            "eos": 1,
+            "excess": 0,
+            "limit": 4096,
+            "placeholders": 768,
+            "prefix": 3,
+            "tags": 3,
+            "total": 791
+          },
+          "prefix_ids": [
+            8852,
+            42,
+            198
+          ],
+          "reason": null,
+          "task": "table"
+        },
+        "supervised_runs": [
+          [
+            44,
+            1
+          ],
+          [
+            6413,
+            1
+          ],
+          [
+            21198,
+            1
+          ],
+          [
+            8489,
+            1
+          ],
+          [
+            21198,
+            1
+          ],
+          [
+            11474,
+            1
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            9617,
+            1
+          ],
+          [
+            11474,
+            1
+          ],
+          [
+            29299,
+            1
+          ],
+          [
+            8489,
+            1
+          ],
+          [
+            29299,
+            1
+          ],
+          [
+            6413,
+            1
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "thin": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            1,
+            2048
+          ],
+          "downscale_reasons": [
+            "max_side"
+          ],
+          "emitted": 5,
+          "f32_sha256": "e7ceb071a38a78fc0a0d45d4b5876bbb9344683e03ebad6f9ec5c55003f33bf3",
+          "grid_rc": [
+            4,
+            1
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": true,
+          "local_boxes": [
+            [
+              0,
+              0,
+              512,
+              512
+            ],
+            [
+              0,
+              512,
+              512,
+              1024
+            ],
+            [
+              0,
+              1024,
+              512,
+              1536
+            ],
+            [
+              0,
+              1536,
+              512,
+              2048
+            ]
+          ],
+          "local_cap": 4,
+          "local_count": 4,
+          "max_side": 2048,
+          "original_sha256": "3784c38a0fb5bcdc09052934cf64ce25552f56d97106200100fead271cda03e0",
+          "original_wh": [
+            1,
+            4096
+          ],
+          "overview_box": [
+            0,
+            0,
+            1,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "f1b88d0674fc0bc16180851540c8b1ecb85b45dc8b93d78380bd6f3998ea4129",
+          "padded_wh": [
+            512,
+            2048
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            511,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "resized_sha256": "4dfb560611f50eb9d1d848ee0fbe87d43d05a04f02d26c9ed4f05bf342653c53",
+          "resized_wh": [
+            1,
+            2048
+          ],
+          "rgb_sha256": [
+            "fd5d4bbcda251bea277fba20102575f44456e00997d0cd19a6482ca6b7bcc7c3",
+            "babf5474580b18c5cde3dba09f09d3e1b369c1ea3a2ede337b202b899ae854fb",
+            "15f8e61454650a6966b5898611da505e090cd9c49fb6627b26bc1262a98aaf4f",
+            "15f8e61454650a6966b5898611da505e090cd9c49fb6627b26bc1262a98aaf4f",
+            "15f8e61454650a6966b5898611da505e090cd9c49fb6627b26bc1262a98aaf4f"
+          ],
+          "scale": "1/2",
+          "tags": [
+            "<|global_image|>",
+            "<row_1_col_1>",
+            "<row_2_col_1>",
+            "<row_3_col_1>",
+            "<row_4_col_1>"
+          ],
+          "task": "text",
+          "tensor_shape": [
+            5,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 5.960464477539063e-08,
+        "sequence": {
+          "answer": "I",
+          "answer_start": 1290,
+          "image_sha256": "e7ceb071a38a78fc0a0d45d4b5876bbb9344683e03ebad6f9ec5c55003f33bf3",
+          "input_sha256": "c357d7ca959bebf2b9150bf011b10cb57025e8523abc94f4dcdfc739e99415e0",
+          "labels_sha256": "b39cac8ab2b9b0718a5fb8b803df73693ef3c81cc54ac90f74fb3858629f1f1b",
+          "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+          "positions": {
+            "answer": 1,
+            "bos": 1,
+            "eos": 1,
+            "excess": 0,
+            "limit": 4096,
+            "placeholders": 1280,
+            "prefix": 4,
+            "tags": 5,
+            "total": 1292
+          },
+          "prefix_ids": [
+            7524,
+            66,
+            42,
+            198
+          ],
+          "reason": null,
+          "task": "text"
+        },
+        "supervised_runs": [
+          [
+            57,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "uncapped-square": {
+        "image": {
+          "content_box": [
+            0,
+            0,
+            2048,
+            2048
+          ],
+          "downscale_reasons": [],
+          "emitted": 17,
+          "f32_sha256": "ff894dede59ba6afdd8c62f6088891ae5b6e6395acabd10df12d339bcc5bebc2",
+          "grid_rc": [
+            4,
+            4
+          ],
+          "interpolation": "bilinear",
+          "legibility_risk": false,
+          "local_boxes": [
+            [
+              0,
+              0,
+              512,
+              512
+            ],
+            [
+              512,
+              0,
+              1024,
+              512
+            ],
+            [
+              1024,
+              0,
+              1536,
+              512
+            ],
+            [
+              1536,
+              0,
+              2048,
+              512
+            ],
+            [
+              0,
+              512,
+              512,
+              1024
+            ],
+            [
+              512,
+              512,
+              1024,
+              1024
+            ],
+            [
+              1024,
+              512,
+              1536,
+              1024
+            ],
+            [
+              1536,
+              512,
+              2048,
+              1024
+            ],
+            [
+              0,
+              1024,
+              512,
+              1536
+            ],
+            [
+              512,
+              1024,
+              1024,
+              1536
+            ],
+            [
+              1024,
+              1024,
+              1536,
+              1536
+            ],
+            [
+              1536,
+              1024,
+              2048,
+              1536
+            ],
+            [
+              0,
+              1536,
+              512,
+              2048
+            ],
+            [
+              512,
+              1536,
+              1024,
+              2048
+            ],
+            [
+              1024,
+              1536,
+              1536,
+              2048
+            ],
+            [
+              1536,
+              1536,
+              2048,
+              2048
+            ]
+          ],
+          "local_cap": null,
+          "local_count": 16,
+          "max_side": 2048,
+          "original_sha256": "948e31b881858131b59c0daceba0eae3026a2995c207c6da03afae0559dcae51",
+          "original_wh": [
+            2048,
+            2048
+          ],
+          "overview_box": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "overview_index": 0,
+          "pad_rgb": [
+            255,
+            255,
+            255
+          ],
+          "padded_sha256": "948e31b881858131b59c0daceba0eae3026a2995c207c6da03afae0559dcae51",
+          "padded_wh": [
+            2048,
+            2048
+          ],
+          "padding_ltrb": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "policy": "smolocr-input-v1",
+          "policy_sha256": "6cb817289c2bf402141e5b627d1f7cc1668cba0efce8e9ad11525da71263aa49",
+          "resized_sha256": "948e31b881858131b59c0daceba0eae3026a2995c207c6da03afae0559dcae51",
+          "resized_wh": [
+            2048,
+            2048
+          ],
+          "rgb_sha256": [
+            "54ecccbe6a5f923ff159878b214f42e47c2554360c1c613f763a0515ab4785f2",
+            "2a2df10caf5911d824ba2794a26c7ebf11a4ed8cc3f3fc73ffb5a6f788ed8f72",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "36d06768fea0077c7ffe925a2ec6e509834010a2eb3c4a8b03ed44a85698f37d",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "2a2df10caf5911d824ba2794a26c7ebf11a4ed8cc3f3fc73ffb5a6f788ed8f72",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "2a2df10caf5911d824ba2794a26c7ebf11a4ed8cc3f3fc73ffb5a6f788ed8f72",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "bc470cac45fb1208b871c7084b5ecb51d4a440caf2dd7002f8608da607318a40",
+            "2a2df10caf5911d824ba2794a26c7ebf11a4ed8cc3f3fc73ffb5a6f788ed8f72"
+          ],
+          "scale": "1",
+          "tags": [
+            "<|global_image|>",
+            "<row_1_col_1>",
+            "<row_1_col_2>",
+            "<row_1_col_3>",
+            "<row_1_col_4>",
+            "<row_2_col_1>",
+            "<row_2_col_2>",
+            "<row_2_col_3>",
+            "<row_2_col_4>",
+            "<row_3_col_1>",
+            "<row_3_col_2>",
+            "<row_3_col_3>",
+            "<row_3_col_4>",
+            "<row_4_col_1>",
+            "<row_4_col_2>",
+            "<row_4_col_3>",
+            "<row_4_col_4>"
+          ],
+          "task": "table",
+          "tensor_shape": [
+            17,
+            3,
+            512,
+            512
+          ]
+        },
+        "reference_max_abs_error": 1.1920928955078125e-07,
+        "sequence": {
+          "answer": "<table><tr><td>7</td></tr></table>",
+          "answer_start": 4373,
+          "image_sha256": "ff894dede59ba6afdd8c62f6088891ae5b6e6395acabd10df12d339bcc5bebc2",
+          "input_sha256": "9971af05a068bdb53fd434d85ab0657f017dce4697a2145646e609588ed45533",
+          "labels_sha256": "997231666fb349932c89f18c750d5247ad9984ae973641868eb42c18f2fc0162",
+          "policy_sha256": "6cb817289c2bf402141e5b627d1f7cc1668cba0efce8e9ad11525da71263aa49",
+          "positions": {
+            "answer": 15,
+            "bos": 1,
+            "eos": 1,
+            "excess": 293,
+            "limit": 4096,
+            "placeholders": 4352,
+            "prefix": 3,
+            "tags": 17,
+            "total": 4389
+          },
+          "prefix_ids": [
+            8852,
+            42,
+            198
+          ],
+          "reason": "context_overflow",
+          "task": "table"
+        },
+        "supervised_runs": [
+          [
+            44,
+            1
+          ],
+          [
+            6413,
+            1
+          ],
+          [
+            21198,
+            1
+          ],
+          [
+            8489,
+            1
+          ],
+          [
+            21198,
+            1
+          ],
+          [
+            11474,
+            1
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            9617,
+            1
+          ],
+          [
+            11474,
+            1
+          ],
+          [
+            29299,
+            1
+          ],
+          [
+            8489,
+            1
+          ],
+          [
+            29299,
+            1
+          ],
+          [
+            6413,
+            1
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "causal_loss": {
+      "left": {
+        "loss": 0.02091391198337078,
+        "one_position_late_loss": 6.733570098876953,
+        "row_logit_target": [
+          [
+            0,
+            261,
+            33
+          ],
+          [
+            0,
+            262,
+            27
+          ],
+          [
+            0,
+            263,
+            34
+          ],
+          [
+            0,
+            264,
+            0
+          ],
+          [
+            1,
+            263,
+            33
+          ],
+          [
+            1,
+            264,
+            0
+          ]
+        ]
+      },
+      "right": {
+        "loss": 0.02091391198337078,
+        "one_position_late_loss": 6.733570098876953,
+        "row_logit_target": [
+          [
+            0,
+            261,
+            33
+          ],
+          [
+            0,
+            262,
+            27
+          ],
+          [
+            0,
+            263,
+            34
+          ],
+          [
+            0,
+            264,
+            0
+          ],
+          [
+            1,
+            261,
+            33
+          ],
+          [
+            1,
+            262,
+            0
+          ]
+        ]
+      }
+    },
+    "order_control": {
+      "content_box": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "downscale_reasons": [],
+      "emitted": 5,
+      "f32_sha256": "04502a38b341355d236b252b6ba04f081607d998a69c424061b836be4f692469",
+      "grid_rc": [
+        2,
+        2
+      ],
+      "interpolation": "bilinear",
+      "legibility_risk": false,
+      "local_boxes": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          1024,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          1024
+        ],
+        [
+          512,
+          512,
+          1024,
+          1024
+        ]
+      ],
+      "local_cap": 4,
+      "local_count": 4,
+      "max_side": 2048,
+      "original_sha256": "cc5a9abf0605187eddfec3b89b4139cdb09bc6616dce848db553e9cf0d39ca0b",
+      "original_wh": [
+        1024,
+        1024
+      ],
+      "overview_box": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "overview_index": 0,
+      "pad_rgb": [
+        255,
+        255,
+        255
+      ],
+      "padded_sha256": "cc5a9abf0605187eddfec3b89b4139cdb09bc6616dce848db553e9cf0d39ca0b",
+      "padded_wh": [
+        1024,
+        1024
+      ],
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "policy": "smolocr-input-v1",
+      "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+      "resized_sha256": "cc5a9abf0605187eddfec3b89b4139cdb09bc6616dce848db553e9cf0d39ca0b",
+      "resized_wh": [
+        1024,
+        1024
+      ],
+      "rgb_sha256": [
+        "bbc86743080339740f38a1fe981d274e7a0bb6a4743384027325766701ba20b7",
+        "7d48ee66878ac4dcf98893f5d6436036c85d21e6148e7643721bb3095bed80ba",
+        "1e15522e8fdfb192ccf1f887c1f2d5f22d46888d727f97bc8e22cf1ec254e822",
+        "19097e42c4f53621e5fd0d62dabf86bb99110ac96af1fb934788c8ae5b5b2fa3",
+        "f71647c39d3731c316662a5147bbb1c7560333a04046e49c3694a979336537d2"
+      ],
+      "scale": "1",
+      "tags": [
+        "<|global_image|>",
+        "<row_1_col_1>",
+        "<row_1_col_2>",
+        "<row_2_col_1>",
+        "<row_2_col_2>"
+      ],
+      "task": "text",
+      "tensor_shape": [
+        5,
+        3,
+        512,
+        512
+      ]
+    },
+    "synthetic_projection": {
+      "first_group": [
+        0,
+        1,
+        32,
+        33
+      ],
+      "input": [
+        1,
+        1024,
+        1152
+      ],
+      "last_group": [
+        990,
+        991,
+        1022,
+        1023
+      ],
+      "layers": [
+        "Linear",
+        "GELU",
+        "Linear"
+      ],
+      "merged": [
+        1,
+        256,
+        4608
+      ],
+      "output": [
+        1,
+        256,
+        2048
+      ],
+      "placeholder_slice": [
+        2,
+        258
+      ]
+    }
+  },
+  "paid_compute_usd": 0,
+  "policy": "smolocr-input-v1",
+  "runtime": {
+    "ImageHash": "4.3.2",
+    "PyYAML": "6.0.2",
+    "huggingface-hub": "0.30.2",
+    "lxml": "5.4.0",
+    "numpy": "2.2.4",
+    "pillow": "11.1.0",
+    "python": "3.13.5",
+    "tokenizers": "0.21.4",
+    "torch": "2.6.0+debian",
+    "transformers": "4.50.3"
+  },
+  "training_cleared": false,
+  "unverified": [
+    "pretrained features",
+    "integrated VLM",
+    "legibility",
+    "real distributions"
+  ],
+  "weights_retrieved": false
+}
