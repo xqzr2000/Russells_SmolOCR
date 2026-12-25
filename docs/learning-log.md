@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · Keeping an audit trail for a wrong OCR label
+
+- Following [PR #22](https://github.com/xqzr2000/Russells_SmolOCR/pull/22), Codex built a [marimo app](../apps/review.py) with [SQLite event history](../src/smolocr/review/store.py) for 20 fictional cards. Russell and ChatGPT planned the mobile and desktop workflow. SideKick supplied the one-tap pattern.
+- Early browser taps exposed two problems. The rendered buttons needed live Python references and the page needed to refresh after its own callback. We now check the next card and saved events together.
+- [Automated Chromium replay](../results/phase1b-review/README.md) exercised phone-sized touch input and a fresh desktop session. 26 actions covered 20 originals. Two blind repeats added no unique examples. A proposed change from 35 to 34 stayed quarantined after confirmation.
+- [18 review tests](../tests/test_review.py) cover reversals, competing edits, private storage, preview safety and transactional restores. Full suite 170 passed, one optional Torch skip. Ruff passed. No GPU, real documents, model assets, Drive or Colab. H100 spend USD 0.
+- [Lesson](../notebooks/README.md#why-keep-a-wrong-answer) · [Results](../results/README.md) · [Russell’s iPhone check](review-app.md) pending after merge. [Next assignment](../agent-handoff/HANDOFF.md) covers rights and benchmark exclusion. Real label quality and human consistency are unknown.
+
 ## 2026-12-25 · What fits in 4,096 positions?
 
 - Following [PR #21](https://github.com/xqzr2000/Russells_SmolOCR/pull/21), Codex built an [offline meter](../src/smolocr/measurement.py) and [27 tests](../tests/test_measurement.py). Russell chose to record nanoVLM `4e0c096` as a candidate and defer real tag and boundary rules. Only public metadata was checked.

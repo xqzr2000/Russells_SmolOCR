@@ -33,6 +33,11 @@ data = [
     "imagehash>=4.3",
     "pypdfium2>=4.30",
 ]
+review = [
+    "lxml>=5",
+    "marimo>=0.26.1",
+    "pillow>=10.1",
+]
 
 [dependency-groups]
 dev = [

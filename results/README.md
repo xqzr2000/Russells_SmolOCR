@@ -15,6 +15,7 @@ That distinction matters for the [question behind SmolOCR](../README.md#the-ques
 | Was another GPU run necessary? | [CPU replay reproduced all four saved reports](phase0b/README.md#evidence-and-limitations) | Russell accepted the L4 run for initial feasibility. A100 timing remains open. |
 | Did a different checksum mean the examples changed? | [Two Python versions, identical pictures and labels](#what-changed-between-builds) | Check the records and the build settings before deciding whether to accept a replay. |
 | Will a 3,000-token page fit? | [Two simulated totals of 3,000 and 4,805](phase1b-fixtures/README.md) | Record answer length and complete sequence length separately. |
+| Can we resume review in another browser session? | [A fresh browser session reopened the same local ledger](phase1b-review/README.md) | Keep the original label and verify each proposal separately. |
 
 Russell chose the research question and budget, operated Colab with the Gemini-powered Colab agent and reviewed the evidence. ChatGPT worked with Russell on the research plan. Codex implemented the evaluator and data pipeline, checked the saved outputs independently and wrote this analysis.
 
@@ -127,6 +128,14 @@ On the same seven-tile page, a simulated 3,000-position **total** fit. A 3,000-p
 
 [Work through the numbers](../notebooks/README.md#what-does-3000-count) · [Implementation](../src/smolocr/measurement.py) · [Tests](../tests/test_measurement.py)
 
+## Phase 1B · Can we correct a label and still audit it?
+
+The first table said **34 pens** in the picture and **35** in the label. Codex ran an automated [browser exercise](phase1b-review/README.md) with 20 fictional cards. A touch-sized Chromium window saved judgments to SQLite. A fresh desktop session reopened the same history, proposed 34 and confirmed the change in a separate view. The original stayed at 35. The proposal stayed quarantined.
+
+We checked both the screen and the database. An early button looked ready but saved nothing. After fixing the callback, the browser test checked the event count after every original decision. **26 logged actions covered 20 unique cards**, including two blind repeats. The clicks were scripted. They tell us nothing about human agreement or the quality of a real dataset.
+
+[Why keep a wrong answer?](../notebooks/README.md#why-keep-a-wrong-answer) · [App](../apps/review.py) · [Backend tests](../tests/test_review.py)
+
 ## Where the evidence lives
 
 | Item | Purpose |
@@ -137,10 +146,11 @@ On the same seven-tile page, a simulated 3,000-position **total** fit. A 3,000-p
 | [Phase 0B machine-readable audit](phase0b/audit.json) | Original reports and separated diagnostic findings |
 | [Phase 1A replay](phase1a/README.md) | Original ZIP, two CPU repeats, digest explanation and reproduction commands |
 | [Phase 1B simulation](phase1b-fixtures/README.md) | Counts by component, CPU resources, replay commands and limits on interpretation |
+| [Phase 1B review app](phase1b-review/README.md) | Mobile and desktop screenshots, audit checks and browser commands |
 | [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records for inspection only |
 | [Learning log](../docs/learning-log.md) | What changed, what went wrong and what we learned |
 | [Phase 0–2 plan](../docs/PHASE_0_2_PREPARATION_PLAN.md) | Future gates; planned activities are not results |
 
 ## What comes next
 
-The [Phase 1B plan](../docs/PHASE_1B_RESEARCH_PLAN.md) calls for a [human review app](../agent-handoff/HANDOFF.md) tested on fictional items. A label can fit the model and still be wrong. A real pilot needs source permissions, verified preprocessing and checks against the full held-out benchmark. Training and H100 spending require separate decisions.
+Russell will [try the fictional flow on iPhone Safari](../docs/review-app.md) after merge. The [next assignment](../agent-handoff/HANDOFF.md) covers source rights and exclusion of the full held-out benchmark. Actual preprocessing, a real pilot and any training require separate decisions under the [Phase 1B plan](../docs/PHASE_1B_RESEARCH_PLAN.md).
