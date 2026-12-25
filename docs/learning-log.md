@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · What fits in 4,096 positions?
+
+- Following [PR #21](https://github.com/xqzr2000/Russells_SmolOCR/pull/21), Codex built an [offline meter](../src/smolocr/measurement.py) and [27 tests](../tests/test_measurement.py). Russell chose to record nanoVLM `4e0c096` as a candidate and defer real tag and boundary rules. Only public metadata was checked.
+- With a fixed answer, one extra pixel across the first tile boundary added 514 simulated positions. The image uses a second local tile and a global overview.
+- We caught a unit ambiguity. The cost table includes the image in 3,000 positions. A stress test with 3,000 positions for the answer alone reached 4,805. An early miscount in the repeated letters led us to check both totals and the target size.
+- [Eight fictional rows](../results/phase1b-fixtures/README.md) replayed byte for byte. Seven measured and one blank rejected. The full suite passed 152 tests with one optional Torch skip. Ruff passed. No assets, GPU, Drive or Colab use. H100 spend USD 0.
+- [Worked example](../notebooks/README.md#what-does-3000-count) · [Results](../results/README.md) · [Next assignment](../agent-handoff/HANDOFF.md). The next tool checks human judgments. Real sequence lengths, source permissions and training clearance remain open.
+
 ## 2026-12-25 · Staged Phase 1B research, marimo labeling and human review plan
 
 - Russell and ChatGPT reviewed merged Phase 1A CPU evidence (PRs #18–#20), the different Python-version hashes and educational writing. Russell chose **23 Phase 1B decisions**, documented in [the new research protocol](PHASE_1B_RESEARCH_PLAN.md). This planning discussion did **not** run new experiments.

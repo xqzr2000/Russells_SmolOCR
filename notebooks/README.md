@@ -13,6 +13,7 @@ You can follow the examples with basic programming knowledge. The numbers below 
 | [0A · Scoring](../docs/PHASE_0A_EVALUATION.md) | Give every model the same exam | Fixed 50 crops from 48 pages |
 | [0B · Baselines](../results/phase0b/README.md) | See what published models can already read | Four L4 runs, 200 predictions reviewed |
 | [1A · Preparation](../results/phase1a/README.md) | Make it possible to rebuild the same examples | CPU replay checked in two Python environments |
+| [1B · Counting positions](../results/phase1b-fixtures/README.md) | Check what uses space before cutting an answer short | CPU simulation on eight fictional examples |
 | [1B and 2 · Pilot and rehearsal](../agent-handoff/HANDOFF.md) | Find out what fits in memory and what training might cost | Real data and model tests await approval |
 
 ## 1. What are we trying to read?
@@ -80,7 +81,24 @@ for width in (512, 513, 1024):
 
 **Why does one extra pixel cost 514 positions?** At 512 pixels wide, one tile already shows the entire picture. At 513, the helper splits the image into two local tiles and adds the overview. The two additional tiles each use 256 vectors and a tag. This step change makes it worth measuring how many real pages fall just above a tile boundary.
 
-**A planning risk.** The [cost estimate](../docs/training-cost.md) allows up to six local tiles and an overview for an olmOCR page. Pairing seven tiles with the assumed 3,000-token answer gives **7 × 257 + 3,000 = 4,799** positions. That exceeds the limit by **703** before the prompt. We still need to measure how often long answers and large images occur together. Shrinking a page could save positions while making small print harder to distinguish.
+### What does 3,000 count?
+
+Imagine a 1,024 × 1,536 page with six local tiles and an overview. Someone says it needs 3,000 tokens. Will it fit? We have to ask **whether that number includes the image**.
+
+The [cost table](../docs/training-cost.md) estimates 3,000 positions for the whole sequence. The [research plan](../docs/PHASE_1B_RESEARCH_PLAN.md) also considers a 3,000-token answer. We kept the picture fixed and built two fictional examples to see how that distinction affects the answer.
+
+A tokenizer turns text into pieces the model can look up. Our [CPU simulation](../src/smolocr/measurement.py) uses a deliberately simple rule that we can check by hand. Each UTF-8 byte counts once. The three letters and colon in `OCR:` take four positions. The single character `é` takes two bytes. A real tokenizer can combine several letters into one piece, so we still need to measure its output. We also reserve one fictional start and one end position.
+
+```text
+                         7 tiles × 257       OCR:       answer       end
+                              ↓                 ↓          ↓          ↓
+3,000 total      start 1 + 1,799             + 4      + 1,195      + 1 = 3,000
+3,000 in answer  start 1 + 1,799             + 4      + 3,000      + 1 = 4,805
+```
+
+The first case leaves **1,096** positions free. In the second, image and answer alone use 4,799 positions. The prompt and boundaries bring the excess to **709**. If we kept only the first 4,096 positions, the training example would lose the end of its answer. Shrinking the page might save space but also hide small print.
+
+**Try the edge case.** How many answer positions fit exactly on this page? Subtract 1,799, four and two from 4,096. That leaves **2,291**. One more answer position would overflow. The [tests](../tests/test_measurement.py) check this boundary on a smaller image. The [saved results](../results/phase1b-fixtures/README.md) show why we plan to measure picture and answer lengths together on each real example.
 
 [More on tensor shapes and position order](../docs/how-a-vlm-reads-an-image.md)
 
@@ -191,7 +209,7 @@ The proposed first stage freezes the vision encoder and language model. Their we
 
 In the proposed second stage, training would update all three parts, using a smaller learning rate for the vision encoder. This gives the system more flexibility to adapt to tables and formulas. It also requires memory for more gradients and optimizer state. A small pilot will need to check memory, training progress, checkpoint recovery and whether answers improve on held-out examples.
 
-The next step is [planning the CPU data pilot](../agent-handoff/HANDOFF.md#first-actions-for-phase-1b). Real input permissions, benchmark overlap and sequence lengths are still open. No SmolOCR weights have been trained.
+Next we’ll [test a human review app on fictional examples](../agent-handoff/HANDOFF.md). Real input permissions, benchmark overlap and sequence lengths are still open. No SmolOCR weights have been trained.
 
 [Detailed execution gates](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Historical full proposal and budget assumptions](../docs/PROJECT_BACKGROUND.md).
 

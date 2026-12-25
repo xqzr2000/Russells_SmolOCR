@@ -1,0 +1,35 @@
+{
+  "status": "metadata_only",
+  "checked_utc": "2026-12-25",
+  "tokenizer": {
+    "repository": "HuggingFaceTB/SmolLM2-1.7B",
+    "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+    "git_blob_ids": {
+      "config.json": "fdd9cb3110ec94e0f9652f54a0fc48fe21595e78",
+      "merges.txt": "69503b13f727ba3812b6803e97442a6de05ef5eb",
+      "special_tokens_map.json": "f6652f246cb895ca1edfb16d10b57917b266e335",
+      "tokenizer.json": "f922b1797f0c88e71addc8393787831f2477a4bd",
+      "tokenizer_config.json": "d45192775d58298087a1fedf5967fe5b63b091ab",
+      "vocab.json": "0ad5ecc2035b7031b88afb544ee95e2d49baa484"
+    }
+  },
+  "vision": {
+    "repository": "google/siglip2-so400m-patch16-512",
+    "revision": "ceea1cba8130d8271436da4828633198c176a775",
+    "git_blob_ids": {
+      "config.json": "ca41b5ba2790cee5baf06965e04f82a1c951157a",
+      "preprocessor_config.json": "64b9bf1b69656ce79e8c6b34fd066d37b4edb534"
+    }
+  },
+  "layout": {
+    "repository": "huggingface/nanoVLM",
+    "revision": "4e0c0961846135c2217f95e54cb4c2d66eb55e42",
+    "git_blob_ids": {
+      "data/processors.py": "ee3d86f54e069d8b5167e9d7df8ac56a19553f34",
+      "data/custom_transforms.py": "a0de3af63beb78a1390ec76f594ebd28d18c317c",
+      "data/collators.py": "78e60b27897f437cf5c855ee58dc6af889aa81ba",
+      "models/config.py": "749c9c1dc90938a42e276b9fb2bc725b0359d8c2",
+      "models/vision_language_model.py": "07687cfde2665671ac9c1b59bf2ce6c3ae408373"
+    }
+  }
+}
