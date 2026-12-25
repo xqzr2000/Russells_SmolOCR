@@ -175,4 +175,4 @@ We paused a second run just after the blank label. After resuming, **32 files ma
 
 ## What comes next
 
-The [next decision](../agent-handoff/HANDOFF.md) is whether any source can meet the requirements for a small real pilot. The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is an unexecuted fixture rehearsal. Russell still needs to [try the fictional review app on iPhone](../docs/review-app.md). Each real source, model asset and transfer requires a separate decision. [The plan](../docs/PHASE_1B_RESEARCH_PLAN.md) caps the first pilot at 500 attempts, including rejections.
+The [next decision](../agent-handoff/HANDOFF.md) is whether any source can meet the requirements for a small real pilot. The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is an unexecuted fixture rehearsal. Russell still needs to [try the fictional review app on iPhone](../marimo/README.md). Each real source, model asset and transfer requires a separate decision. [The plan](../docs/PHASE_1B_RESEARCH_PLAN.md) caps the first pilot at 500 attempts, including rejections.

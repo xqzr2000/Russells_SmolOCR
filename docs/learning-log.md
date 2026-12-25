@@ -20,7 +20,7 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ## 2026-12-25 · Shared marimo commands across projects
 
-- Russell chose [SideKick’s conventions](https://github.com/xqzr2000/YouTube-SideKick/tree/main/marimo) while keeping SmolOCR’s interface. Codex moved the notebook and CSS byte for byte, added the [index](../marimo/README.md) and [just recipes](../justfile), and updated the [setup guide](review-app.md). Existing local review histories stay in place.
+- Russell chose [SideKick’s conventions](https://github.com/xqzr2000/YouTube-SideKick/tree/main/marimo) while keeping SmolOCR’s interface. Codex moved the notebook and CSS byte for byte, added the [index](../marimo/README.md) and [just recipes](../justfile), and updated the [setup guide](../marimo/README.md). Existing local review histories stay in place.
 - The new directory name initially confused Ruff’s import sorting. Marking marimo as third-party preserved the notebook and its hash. The [current checksums](../results/phase1b-review/checksums.sha256) reflect the new paths and one changed line in the browser script.
 - With just 1.60.0, `just label-app` replayed all 26 events in Chromium and `just nb` served the local editor. [Launcher tests](../tests/test_review_launch.py) checked the private address and password handling without serving a LAN session. The LAN recipe refused a wildcard address. WSL2 and Safari remain unverified.
 - `uv run --locked --extra data --extra review pytest -q -rs` passed 178 tests with one optional Torch skip. `uv run --locked ruff check .` passed. No real data or GPU use. H100 spending USD 0.
@@ -31,7 +31,7 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 - Early browser taps exposed two problems. The rendered buttons needed live Python references and the page needed to refresh after its own callback. We now check the next card and saved events together.
 - [Automated Chromium replay](../results/phase1b-review/README.md) exercised phone-sized touch input and a fresh desktop session. 26 actions covered 20 originals. Two blind repeats added no unique examples. A proposed change from 35 to 34 stayed quarantined after confirmation.
 - [18 review tests](../tests/test_review.py) cover reversals, competing edits, private storage, preview safety and transactional restores. Full suite 170 passed, one optional Torch skip. Ruff passed. No GPU, real documents, model assets, Drive or Colab. H100 spend USD 0.
-- [Lesson](../notebooks/README.md#why-keep-a-wrong-answer) · [Results](../results/README.md) · [Russell’s iPhone check](review-app.md) pending after merge. [Next assignment](../agent-handoff/HANDOFF.md) covers rights and benchmark exclusion. Real label quality and human consistency are unknown.
+- [Lesson](../notebooks/README.md#why-keep-a-wrong-answer) · [Results](../results/README.md) · [Russell’s iPhone check](../marimo/README.md) pending after merge. [Next assignment](../agent-handoff/HANDOFF.md) covers rights and benchmark exclusion. Real label quality and human consistency are unknown.
 
 ## 2026-12-25 · What fits in 4,096 positions?
 
