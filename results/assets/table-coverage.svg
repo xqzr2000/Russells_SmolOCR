@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 968 304" width="968" height="304" role="img" aria-labelledby="title desc">
+  <title id="title">Which tables could both models score after wrapper removal?</title>
+  <desc id="desc">Columns are lines 18 through 34 of both prediction files. Qwen failed on 34. SmolDocling failed on 22, 23 and 31. Thirteen tables remained in common.</desc>
+  <defs>
+    <g id="pass"><rect width="32" height="32" rx="6" fill="#147364"/><path d="M9 16l5 5 9-10" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g id="fail"><rect width="32" height="32" rx="6" fill="#ffe7d3"/><path d="M11 11l10 10m0-10L11 21" stroke="#ad4314" stroke-width="3" stroke-linecap="round"/></g>
+    <rect id="shared" width="32" height="16" rx="4" fill="#254984"/>
+    <rect id="missing" width="32" height="16" rx="4" fill="#dce2ed"/>
+  </defs>
+  <rect width="968" height="304" rx="16" fill="#f6f8fb"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#172f47">
+    <text x="30" y="43" font-size="25" font-weight="bold">Which tables could we score after wrapper removal?</text>
+    <g font-size="15" fill="#40576a">
+      <text x="30" y="85">Prediction line</text>
+      <text x="206" y="85" text-anchor="middle">18</text>
+      <text x="245" y="85" text-anchor="middle">19</text>
+      <text x="284" y="85" text-anchor="middle">20</text>
+      <text x="323" y="85" text-anchor="middle">21</text>
+      <text x="362" y="85" text-anchor="middle">22</text>
+      <text x="401" y="85" text-anchor="middle">23</text>
+      <text x="440" y="85" text-anchor="middle">24</text>
+      <text x="479" y="85" text-anchor="middle">25</text>
+      <text x="518" y="85" text-anchor="middle">26</text>
+      <text x="557" y="85" text-anchor="middle">27</text>
+      <text x="596" y="85" text-anchor="middle">28</text>
+      <text x="635" y="85" text-anchor="middle">29</text>
+      <text x="674" y="85" text-anchor="middle">30</text>
+      <text x="713" y="85" text-anchor="middle">31</text>
+      <text x="752" y="85" text-anchor="middle">32</text>
+      <text x="791" y="85" text-anchor="middle">33</text>
+      <text x="830" y="85" text-anchor="middle">34</text>
+    </g>
+    <text x="30" y="122" font-size="18" font-weight="bold">Qwen</text>
+    <use xlink:href="#pass" x="190" y="100"/>
+    <use xlink:href="#pass" x="229" y="100"/>
+    <use xlink:href="#pass" x="268" y="100"/>
+    <use xlink:href="#pass" x="307" y="100"/>
+    <use xlink:href="#pass" x="346" y="100"/>
+    <use xlink:href="#pass" x="385" y="100"/>
+    <use xlink:href="#pass" x="424" y="100"/>
+    <use xlink:href="#pass" x="463" y="100"/>
+    <use xlink:href="#pass" x="502" y="100"/>
+    <use xlink:href="#pass" x="541" y="100"/>
+    <use xlink:href="#pass" x="580" y="100"/>
+    <use xlink:href="#pass" x="619" y="100"/>
+    <use xlink:href="#pass" x="658" y="100"/>
+    <use xlink:href="#pass" x="697" y="100"/>
+    <use xlink:href="#pass" x="736" y="100"/>
+    <use xlink:href="#pass" x="775" y="100"/>
+    <use xlink:href="#fail" x="814" y="100"/>
+    <text x="936" y="122" font-size="18" font-weight="bold" text-anchor="end">16/17</text>
+    <text x="30" y="166" font-size="18" font-weight="bold">SmolDocling</text>
+    <use xlink:href="#pass" x="190" y="144"/>
+    <use xlink:href="#pass" x="229" y="144"/>
+    <use xlink:href="#pass" x="268" y="144"/>
+    <use xlink:href="#pass" x="307" y="144"/>
+    <use xlink:href="#fail" x="346" y="144"/>
+    <use xlink:href="#fail" x="385" y="144"/>
+    <use xlink:href="#pass" x="424" y="144"/>
+    <use xlink:href="#pass" x="463" y="144"/>
+    <use xlink:href="#pass" x="502" y="144"/>
+    <use xlink:href="#pass" x="541" y="144"/>
+    <use xlink:href="#pass" x="580" y="144"/>
+    <use xlink:href="#pass" x="619" y="144"/>
+    <use xlink:href="#pass" x="658" y="144"/>
+    <use xlink:href="#fail" x="697" y="144"/>
+    <use xlink:href="#pass" x="736" y="144"/>
+    <use xlink:href="#pass" x="775" y="144"/>
+    <use xlink:href="#pass" x="814" y="144"/>
+    <text x="936" y="166" font-size="18" font-weight="bold" text-anchor="end">14/17</text>
+    <text x="30" y="229" font-size="18" font-weight="bold">Both models</text>
+    <use xlink:href="#shared" x="190" y="215"/>
+    <use xlink:href="#shared" x="229" y="215"/>
+    <use xlink:href="#shared" x="268" y="215"/>
+    <use xlink:href="#shared" x="307" y="215"/>
+    <use xlink:href="#missing" x="346" y="215"/>
+    <use xlink:href="#missing" x="385" y="215"/>
+    <use xlink:href="#shared" x="424" y="215"/>
+    <use xlink:href="#shared" x="463" y="215"/>
+    <use xlink:href="#shared" x="502" y="215"/>
+    <use xlink:href="#shared" x="541" y="215"/>
+    <use xlink:href="#shared" x="580" y="215"/>
+    <use xlink:href="#shared" x="619" y="215"/>
+    <use xlink:href="#shared" x="658" y="215"/>
+    <use xlink:href="#missing" x="697" y="215"/>
+    <use xlink:href="#shared" x="736" y="215"/>
+    <use xlink:href="#shared" x="775" y="215"/>
+    <use xlink:href="#missing" x="814" y="215"/>
+    <text x="936" y="229" font-size="18" font-weight="bold" text-anchor="end">13/17</text>
+    <path d="M30 193H938" fill="none" stroke="#bdcbd8"/>
+    <text x="30" y="276" font-size="17" fill="#40576a">A check means the parser accepted the table. Cell contents can still be wrong.</text>
+  </g>
+</svg>

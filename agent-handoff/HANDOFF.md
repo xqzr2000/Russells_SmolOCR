@@ -13,10 +13,10 @@
 
 ## First actions for Phase 1B
 
-1. **Russell and ChatGPT** review the Phase 1A evidence and agree on a bounded CPU pilot protocol. Confirm [results PR #19](https://github.com/xqzr2000/Russells_SmolOCR/pull/19) is merged. Prepare a separate plan PR covering the decisions below. Ask Russell about unresolved rights, quotas and resource choices. Never assume an approved source or dataset download.
+1. **Russell and ChatGPT** review the Phase 1A evidence and agree on a bounded CPU pilot protocol. [Results PR #19](https://github.com/xqzr2000/Russells_SmolOCR/pull/19) merged at [3f5bd6b](https://github.com/xqzr2000/Russells_SmolOCR/commit/3f5bd6bcac49e27115a858ddecb54254d8ab4fda). Prepare a separate plan PR covering the decisions below. Ask Russell about unresolved rights, quotas and resource choices. Never assume an approved source or dataset download.
 2. **Codex** checks the proposal and prepares a separate measurement PR with offline tests once the scope is agreed. Verify release-specific conversions, pinned tokenizer asset hashes, prompt and special token handling, the exact tiling rule and sequence accounting. Use synthetic inputs until Russell approves specific assets. Preserve [the prior budget assumptions](../docs/training-cost.md) for comparison.
 3. **Russell and the Colab agent** operate only the approved CPU notebook at the exact merged SHA after the plan and tooling are ready. Use local `/content` for processing. A fixture-only check may run straight through after setup. Keep source and model retrieval, external writes and paid compute separate and explicit. Never run a historical notebook as the pilot.
-4. **Codex** independently replays the statistics and checks hashes, discrepancies and exclusions from the original notebook and logs. Submit a results PR for Russell. Continue the [learning log](../docs/learning-log.md) and [walkthrough](../notebooks/README.md) with measured findings.
+4. **Codex** independently replays the statistics and checks hashes, discrepancies and exclusions from the original notebook and logs. Submit a results PR for Russell. Update the [results](../results/README.md), [walkthrough](../notebooks/README.md), [learning log](../docs/learning-log.md) and this handoff together. For example, report how many approved pages exceed 4,096 positions and walk through one example showing where those positions went. Keep predictions and measurements separate.
 
 ### Decisions to put in the next plan
 
@@ -30,8 +30,10 @@
 
 ## Decisions and authorship (binding)
 
-- **Russell** defines research questions, priorities, spending and data permissions; operates/approves Colab; reviews and merges PRs. He agreed Phase 0's L4 results suffice as **initial feasibility**, authorized Phase 1A CPU data engineering, and will collaboratively refine educational materials while real work progresses.
-- **ChatGPT** plans, explains and reviews; **Codex** implements/tests and independently verifies logged evidence; **Gemini-powered Colab agent** prepares/troubleshoots notebooks with Russell, not as sole verifier; **Claude** authored initial repository and earlier educational docs. [Who We Are and credit](README.md#who-we-are) explain provenance.
+- **Russell** defines research questions, priorities, spending and data permissions; operates/approves Colab; reviews and merges PRs. He accepted Phase 0 for initial feasibility and authorized Phase 1A CPU data engineering.
+- **Codex** implements, tests and verifies evidence. Codex writes both educational READMEs in each milestone PR with meaningful findings. Follow the [writing conventions](../docs/WRITING_CONVENTIONS.md) for readers with basic programming skills and limited ML experience, and for future employers looking for evidence of Russell’s decisions.
+- **Russell** has final editorial authority. After several related merges or a completed phase, Russell and **ChatGPT** discuss progress, what Russell learned and the next research questions. ChatGPT leads research and planning and edits the guides and plan as needed. This post-merge review does not delay routine PRs.
+- The **Gemini-powered Colab agent** prepares and troubleshoots notebooks with Russell. Codex checks the exported evidence independently. **Claude** authored the initial repository and earlier educational material. See [Who We Are](README.md#who-we-are).
 - The latest main README **“SmolOCR: giving a language model eyes”** is Russell's chosen project story. **Do not rewrite or shorten it**: preserve his Mario Ops → VLM learning motivation, model-hosting accessibility vs training cost, narrative voice and front-page layout. Update only verified progress after milestones, and only when needed. Keep detailed measurements in [results](../results/README.md), conceptual explanations in [notebooks](../notebooks/README.md), technical plans in `docs/`.
 - **No H100 training or spending**, no Colab GPU/downloads, no dataset upload, no PR merge is authorized by this plan. Current planned H100 envelope: **USD 350**, reported Modal spend **USD 0**.
 

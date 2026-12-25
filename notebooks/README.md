@@ -2,9 +2,11 @@
 
 [Project overview](../README.md) · [Results and discoveries](../results/README.md) · [Technical image-to-token notes](../docs/how-a-vlm-reads-an-image.md) · [Original run evidence](#original-executed-colab-notebooks)
 
-**Audience:** recruiters and curious readers who know what an image and a language model are, but have never built an OCR system. This is a **readable study guide**, not a notebook you must execute.
+A ticket shows **Seat 12A**. An OCR model writes **Seat 12B** in the correct column. How much credit should it get? A passenger would notice the wrong seat. A program checking only the layout could award full marks.
 
-We explain concepts **when we meet them during our actual project**. We have implemented the evaluation framework and run external model baselines, but **the proposed SmolOCR architecture has not yet been trained or tested end-to-end**. Throughout this guide, *measured* means backed by our saved experiments; *planned* means a design or future test.
+That small example connects three questions we faced while building SmolOCR. [How does a picture fit into a language model?](#count-the-sequence-positions-by-hand) [What does a score miss?](#one-wrong-cell) [Can we trust the examples we train on?](#following-one-ticket-through-the-data-pipeline)
+
+You can follow the examples with basic programming knowledge. The numbers below come from either a saved run or a clearly labeled calculation. The proposed SmolOCR model still needs to be trained and tested end to end.
 
 | Phase | Why we did it | Where it stands |
 | --- | --- | --- |
@@ -15,7 +17,7 @@ We explain concepts **when we meet them during our actual project**. We have imp
 
 ## 1. What are we trying to read?
 
-OCR stands for **optical character recognition**: turning photographed or scanned writing into text. For this project, we want three different output types:
+**Optical character recognition (OCR)** turns a picture of writing into a machine-readable answer. The useful answer depends on what the reader wants to do next.
 
 | Image of… | Desired output | What makes it hard |
 | --- | --- | --- |
@@ -23,35 +25,37 @@ OCR stands for **optical character recognition**: turning photographed or scanne
 | A table | **HTML** that preserves rows, columns, spans **and** cell text | The words may be right while the structure is wrong |
 | A mathematical formula | **LaTeX** markup | Symbols, grouping, superscripts and subscripts matter |
 
-To keep the first experiment focused, we start with **ground-truth element crops**: someone has already marked the correct location of each text block, table or formula. Finding those boxes on an entire page is a **different task**, not one we claim to solve here.
+In the first experiment, a human annotation already gave us the rectangle around each item. We cut that rectangle out of the page and gave the resulting *crop* to each model. This separates reading a table from finding it among other objects on a page.
 
-**What we actually did:** pinned 50 crops from OmniDocBench v1.5 (17 text, 17 tables and 16 formulas) and compared four published models on those exact items. [See the real experiments](../results/README.md).
+Russell tested four published models on [the same 50 crops](../results/README.md), including 17 text blocks, 17 tables and 16 formulas. Codex replayed the scoring from the saved answers. A system that reads these crops well could still miss a table on a whole page.
 
 ## 2. How our proposed model would read an image
 
-Our design joins two pretrained systems: a **vision encoder** to understand pixels and a **language model** to generate the answer. A small trainable **projector** bridges their vector spaces.
+A language model normally receives a sequence of tokens, pieces of text such as words or word fragments. Each token becomes a list of numbers called a *vector*. We want the model to receive vectors describing parts of the picture alongside the text of the instruction.
+
+The proposed **vision encoder** turns pixels into features. Its vectors have a different width from the ones the **language model** accepts. A small trainable network, the **projector**, learns to translate between them.
 
 ![Proposed SmolOCR image-to-text pipeline. The stages highlight in sequence; labels remain readable without animation.](assets/vision-flow.svg)
 
-*Conceptual diagram of the proposed pipeline, **not** a depiction of a completed trained system. The animation shows processing order, not measured latency or an independently verified implementation.*
+*The animation illustrates the proposed order of operations. Its speed is illustrative.*
 
 ### A worked example: one 512 × 512 image tile
 
 **Step A — Image patches.** SigLIP2's patch size is 16 × 16 pixels. A 512 × 512 tile forms a grid of **32 × 32 = 1,024 patches**. The patch embedding width in our chosen encoder is **1,152**.
 
-**Step B — Visual embeddings.** Each patch becomes a *vector*—a list of learned numerical features. These are often called **visual tokens**, but unlike text token IDs they do **not** come from a fixed vocabulary lookup. A vision Transformer (SigLIP2) lets patches exchange visual and spatial information.
+**Step B — Visual embeddings.** SigLIP2 represents each patch as a vector of 1,152 numbers. Its attention layers let patches exchange information. The shape of a mark in one patch may make more sense when the model can see the neighboring letters.
 
-**Step C — 2 × 2 merge.** We group four neighboring patch vectors. Each group contains **4 × 1,152 = 4,608 numbers**. There are **16 × 16 = 256 groups** per tile.
+**Step C — 2 × 2 merge.** Group four adjacent vectors into one longer list. The group contains **4 × 1,152 = 4,608 numbers**. The 32 × 32 grid becomes **16 × 16 = 256 groups**. This cuts the number of positions the language model must process by a factor of four. The projector now has to preserve enough detail to distinguish a small A from a B.
 
-**Step D — Project into language space.** The proposed two-layer MLP maps every 4,608-wide group to the **2,048-wide** embedding space of SmolLM2-1.7B. The output is **256 visual vectors**, each now the width expected by the LLM. This is the connector already represented in [source code](../src/smolocr/model/connector.py), **not** evidence of a trained connector.
+**Step D — Projection.** The [connector](../src/smolocr/model/connector.py) has two learned layers that map each group of 4,608 numbers to the 2,048 numbers SmolLM2 expects. Matching the widths solves a programming problem. Learning which numbers carry the meaning of a letter requires training.
 
-**Step E — Combine image vectors and text.** The language-model input contains places reserved for image information, alongside an instruction such as “OCR:”. The model's input embeddings at those reserved positions are replaced by the 256 projected vectors. They are **not** first translated into a textual description.
+**Step E — Input.** Reserve 256 positions for the picture. Replace those placeholders with the projected vectors. The model also gets a short text instruction such as `OCR:`. It can consult the image features directly, including a mark that a written caption might omit.
 
-**Step F — Generate an answer.** The LLM processes the combined sequence and predicts ordinary **text tokens**. The answer can be plain text, HTML, or LaTeX depending on the task. The decoder saves key and value vectors for earlier positions in a **KV cache**. Each new token can consult those saved image and text features without recomputing them.
+**Step F — Generation.** The language model predicts the answer one text token at a time. A **KV cache** stores key and value vectors for earlier positions. When the model writes the next token, it can consult those saved features without recalculating the entire prompt.
 
 #### Count the sequence positions by hand
 
-For a **1024 × 512** crop, nanoVLM-style preprocessing uses one downscaled **global** tile and two **local** 512-pixel tiles. This is an illustrative calculation for the *proposed* configuration:
+Each image vector or text token takes one place in a sequence. Our [proposed configuration](../configs/model.yaml) allows 4,096 places. For a **1,024 × 512** crop, the layout adds a small overview of the entire picture to two detailed local tiles. A tag identifies each tile. The overview adds context at the cost of space for the answer.
 
 | Part | Visual vectors | Text/tag positions |
 | --- | ---: | ---: |
@@ -60,43 +64,70 @@ For a **1024 × 512** crop, nanoVLM-style preprocessing uses one downscaled **gl
 | Second local tile | 256 | 1 row/column tag |
 | **Before the task instruction** | **768** | **3** |
 
-That is **771 sequence positions before the instruction**, within the LLM's 4,096-position context budget. The task prompt and generated answer also consume positions. This is why **image resolution, tiling and context length** must be planned together. Actual image layout and limits will need verification on the integrated Phase 2 model.
+The image uses **768 + 3 = 771** positions. That leaves **4,096 − 771 = 3,325** for the instruction, answer and any other required tokens.
 
-For the exact position order and code pointers, see [How a VLM reads an image](../docs/how-a-vlm-reads-an-image.md).
+**Try changing the image size.** These examples call the [layout helper](../src/smolocr/model/tokens.py) on CPU. They assume a two-token prompt and a 100-token answer, as in the [unit test](../tests/test_tokens.py). You can run the Python snippets from the repository root after `uv sync --locked --group dev` with `uv run --locked python`. No weights or dataset are needed.
+
+```python
+from smolocr.model.tokens import sequence_length
+
+for width in (512, 513, 1024):
+    print(width, sequence_length(width, 512, prompt_tokens=2, target_tokens=100))
+# 512 359
+# 513 873
+# 1024 873
+```
+
+**Why does one extra pixel cost 514 positions?** At 512 pixels wide, one tile already shows the entire picture. At 513, the helper splits the image into two local tiles and adds the overview. The two additional tiles each use 256 vectors and a tag. This step change makes it worth measuring how many real pages fall just above a tile boundary.
+
+**A planning risk.** The [cost estimate](../docs/training-cost.md) allows up to six local tiles and an overview for an olmOCR page. Pairing seven tiles with the assumed 3,000-token answer gives **7 × 257 + 3,000 = 4,799** positions. That exceeds the limit by **703** before the prompt. We still need to measure how often long answers and large images occur together. Shrinking a page could save positions while making small print harder to distinguish.
+
+[More on tensor shapes and position order](../docs/how-a-vlm-reads-an-image.md)
 
 ### What about position?
 
-A language model must know whether one word comes before another. A vision encoder must also preserve which patch is above, below or beside another.
+A table cell has neighbors above and beside it. A language model receives a single sequence. How does the model keep track of both arrangements?
 
-- **Inside SigLIP2**, learned spatial position embeddings distinguish locations in the patch grid.
-- **Inside the proposed SmolLM2 language model**, **rotary position embeddings (RoPE)** rotate parts of each query and key vector by angles that depend on sequence position. Comparing them gives attention a cue about how far apart two positions are. Tile tags can add coarse spatial information.
-- Other models make different decisions: Qwen2-VL introduced multimodal position encoding, and PaddleOCR-VL uses 3D-RoPE for spatial information. This is a **design comparison**, not a result we measured.
-
-An important conceptual distinction: for this architecture, the vision encoder does **not** automatically write a caption and then hand it to a text-only LLM. Such a caption could omit a table cell or minus sign. Instead the model passes feature vectors onward and lets its language component attend to them.
+- **On the page**, SigLIP2 learns spatial position embeddings that distinguish patch locations. Tile tags add coarse row and column information.
+- **In the sequence**, the proposed SmolLM2 uses rotary position embeddings (RoPE). An attention layer compares a *query* (what the current position is looking for) with *keys* (what other positions can offer). Rotating parts of those vectors according to position lets the comparison reflect relative distance.
 
 ## 3. Why evaluating OCR is harder than counting correct words
 
-We needed a CPU evaluation system **before** training. Different target formats require different measurement rules.
+**Plain text.** Changing `CAT` to `CUT` takes one substitution. The evaluator divides the number of edits by the longer string's length, giving a *normalized edit distance* (NED) of **1/3**. A perfect match has distance zero.
 
-**Plain text: normalized edit distance (NED).** Imagine the reference is “CAT” and the prediction is “CUT”. They differ by a single substitution. Divide by the length of the longer string. Both have three characters, so the distance is 1/3. **Smaller is better.** Our evaluator has defined normalization and edge-case rules; this toy example explains the basic idea, not every implementation detail.
+### One wrong cell
 
-**HTML tables: tree-edit similarity (TEDS).** Imagine a two-column table where every value is correct, but both columns have been placed in one cell. Text matching may look encouraging; TEDS sees that the table's tree structure is wrong. **Higher is better, up to 1.0.**
+Now give the [table scorer](../src/smolocr/eval/metrics.py) a fictional two-cell ticket. Predict the scores before running the code. The two answers have the same shape.
 
-**Structure-only TEDS-S.** If the cells and spans match but one number is incorrect, structure-only similarity can remain high while content-sensitive TEDS decreases. The two scores answer different questions.
+| Field | Reference | Prediction |
+| --- | --- | --- |
+| Label | Seat | Seat |
+| Value | 12A | 12B |
 
-**Formulas: cleaned-LaTeX NED.** We compared the characters of normalized LaTeX strings. Different LaTeX strings can express the same mathematical idea, so this is **not** a proof of mathematical equivalence. A different metric, **Character Detection Matching (CDM)**, compares the characters and their positions in rendered formulas. Phase 0B used only the string comparison.
+```python
+from smolocr.eval.metrics import teds
 
-Every score also has a **validity gate**: can the prediction be converted into the expected format? Report the number converted and the quality score separately. See the [actual metric conventions and results](../results/README.md).
+reference = "<table><tr><td>Seat</td><td>12A</td></tr></table>"
+prediction = reference.replace("12A", "12B")
+print(round(teds(prediction, reference), 4))        # 0.8889
+print(teds(prediction, reference, structure_only=True))  # 1.0
+```
+
+The HTML describes a small tree. Under the table there is one row (`tr`) with two cells (`td`). **Tree-edit similarity (TEDS)** measures how much must change to make the two trees agree. Higher is better.
+
+1. Replacing the A in `12A` costs one edit across three characters, or **1/3**.
+2. Our scorer divides that cost by the three nodes below the table root, giving **1/9**.
+3. Subtracting from one gives **8/9 ≈ 0.8889**. Structure-only TEDS-S ignores the text, so the matching row and cells earn **1.0**.
+
+A reader who needs the seat assignment cares about the single wrong letter. For that use, we could also measure exact matches on seat values. That would require a new evaluation rule and labeled fields.
+
+**Formulas.** Two LaTeX strings can render the same formula. Phase 0B compared cleaned strings using NED. Character Detection Matching (CDM) compares the characters and their positions in rendered formulas. We did not compute CDM or establish mathematical equivalence.
 
 ## 4. The failure that taught us the most
 
-We expected the published models to give us useful baseline comparisons. They did—but the first scoring pass reported **0/17 valid tables** for Qwen3.5-0.8B **and** SmolDocling-256M.
+The first evaluator reported **0 of 17 scorable tables** for both Qwen3.5-0.8B and SmolDocling-256M. Before asking a model to try again, it helps to trace one answer through the program.
 
-That looked like both models had completely failed at tables. When we examined the saved predictions:
-
-1. **Qwen** had generated HTML **wrapped in Markdown fences**. The parser expected an HTML table at the beginning, so it rejected the wrapped output.
-2. **SmolDocling** returned specialized OTSL/DocTags regions with extra special tokens. Some of the content was valid after carefully removing the allowed outer wrappers.
-3. **Codex** replayed all saved predictions on CPU and built an **optional diagnostic**. We did **not** alter the original evaluator or change the raw model outputs.
+A *parser* reads text and turns it into a structure the scorer understands. Qwen put its HTML inside Markdown code fences. SmolDocling used a compact table notation called OTSL, followed in many cases by a token marking the end of its reply. The parser expected the table on its own.
 
 Here is a simplified example. The arrows show what reaches the parser after a complete wrapper is removed. The ellipses stand for unchanged table content.
 
@@ -106,24 +137,19 @@ SmolDocling   <otsl>…</otsl><end_of_utterance>  →  <otsl>…</otsl>
 Incomplete    <otsl>…                           →  still rejected
 ~~~~
 
-After that diagnostic, **16/17 Qwen** and **14/17 SmolDocling** tables were scorable. **Four remained structurally invalid.** A successful parse is not necessarily correct OCR: some valid tables still had poor content scores.
+Codex tested [a separate wrapper-removal function](../src/smolocr/eval/phase0b.py) on the saved answers. The [tests](../tests/test_phase0b.py) include two tables in one response and a truncated fence. Guessing which table to use or inventing missing cells could make a model look better than its output justified.
 
-**Lesson for general engineering:** inspect the data contract between components before blaming either component. The raw model response, the conversion procedure, and the metric are different stages; each can fail independently.
+The check made **16/17 Qwen** and **14/17 SmolDocling** tables scorable. Four still failed. On one crop both models passed the parser, yet the scores were only **0.1750** and **0.3250**. As the seat example shows, reading the structure is only the first step toward getting the content right.
 
-[Original-vs-diagnostic score tables and failure evidence](../results/phase0b/README.md).
+[See which 13 tables all four models could score](../results/README.md#why-only-13-tables-were-comparable)
 
 ## 5. Why we used CPU and a Colab L4 before H100
 
-A big model-training run is expensive. Several early questions cost almost nothing to answer:
+On December 24, 2026, the planned A100-40GB was unavailable. Russell used a Colab L4 with 22.03 GiB of video memory to run the four external models with the Colab agent. Was another GPU run worth the cost?
 
-- Can our code read the benchmark annotation format and reproduce the same 50 crop IDs?
-- Do valid and intentionally broken HTML/OTSL examples produce predictable scores?
-- Can we independently replay model outputs without loading their weights?
-- Does the planned sequence length have room for all the image vectors **and** the answer?
+For the parser question, replaying the saved strings on CPU was a better control. The answers stayed exactly the same while the parser changed. A new generation could introduce another variable. Codex [reproduced all four original reports](../results/phase0b/README.md#evidence-and-limitations) before trying the diagnostic.
 
-On December 24, 2026, Russell and the Colab agent ran the external models on an **L4 with 22.03 GiB of VRAM**. The planned A100-40GB was unavailable. CPU checks let Codex replay the scoring without renting another GPU. A100 speed and H100 cost still need measurements on those machines.
-
-Our rule is **evidence before expenditure**. The H100 training envelope remains **USD 350**, with **USD 0 in reported Modal spend**. The Phase 1/2 work will measure actual sample sizes, memory and throughput before any separately authorized H100 job.
+For a hardware question, the answer changes. Only a run on the proposed device can establish its actual throughput. Russell accepted the L4 evidence for initial feasibility. The [USD 350 H100 budget](../docs/training-cost.md) remains unspent, and the training cost is still an estimate.
 
 ## 6. How we prepare clean training data (Phase 1A)
 
@@ -147,27 +173,25 @@ Codex built a [five-line exercise](../tests/fixtures/data/lines.jsonl) on CPU. A
 - **Pixel hash** · Do the decoded pictures match even if the PNG compression changed?
 - **Perceptual hash** · Are they similar enough to inspect? Two gray pictures in a test had the same perceptual hash despite different pixels. They stayed in the review queue.
 
-**What if a label says “Platform 7” under a picture of “Platform 4”?** A first attempt kept whichever label came first in a repeatable ordering. Changing the seed could change the answer. When identical pixels have conflicting labels, the pipeline now sets both aside. A human can compare the original records. A single consistently wrong label can still pass these checks.
+**What if a label says “Platform 7” under a picture of “Platform 4”?** A first attempt kept whichever label came first in a repeatable ordering. Changing the seed could change the answer. The [duplicate check](../src/smolocr/data/dedupe.py) now sets every conflicting copy aside. A [regression test](../tests/test_data_pipeline.py) repeats this check with three seeds. A human can compare the original records. A single consistently wrong label can still pass these checks.
 
 **Why keep whole pages together?** Suppose the training set contains one crop of a page and the test set contains an overlapping crop. A high score might come from memorizing the same words. This is *leakage*. A shared page or document ID lets us hold out the whole group. The 50 crops used for the first comparison cover only part of the benchmark, so training clearance remains open.
 
-**Where do the three pictures go?** A *shard* is a manageable piece of a larger dataset. This exercise limits each shard to two rows, so the three examples need two shards. Each has a Parquet file (a table with answers, IDs and sizes) and a tar file (the pictures packed together). A manifest lists the pieces and checksums. Reversing the five synthetic lines produced exactly the same files within each environment. After a simulated crash, the tests checked the finished pieces before continuing.
+**Where do the three pictures go?** A *shard* is a manageable piece of a larger dataset. This exercise limits each shard to two rows, so the three examples need two shards. The [shard writer](../src/smolocr/data/shards.py) pairs a Parquet file (a table with answers, IDs and sizes) with a tar file (the pictures packed together). A manifest lists the pieces and checksums. Reversing the five synthetic lines produced exactly the same files within each environment. After a simulated crash, the tests checked the finished pieces before continuing.
 
 **Why did Colab get a different checksum?** The project records the Python version in the build ID. Moving from 3.12.14 to 3.13.18 changed that ID in each table row. The two metadata files grew by four bytes in total. Codex rebuilt both versions and compared the pictures and labels directly. They matched. [See the two-environment check](../results/phase1a/README.md).
 
-**Try estimating the space needed.** The middle ticket length was 15 characters. If a model has 4,096 positions, how many tickets fit? To answer, we still need the tokenizer's counts, the visual vectors, prompt and formatting tokens for each example. The [worked image example](#2-how-our-proposed-model-would-read-an-image) explains where those positions go. Phase 1B will measure them on approved real inputs.
+**What would you measure next?** The middle ticket length was 15 characters. Dividing 4,096 by 15 ignores both the image and how a tokenizer splits text. For Phase 1B we need a per-example count of image vectors, tags, prompts and answer tokens. The [tile calculation](#count-the-sequence-positions-by-hand) shows why a single average can hide pages that overflow.
 
 [Try the CPU exercise and inspect the evidence](../docs/phase1a-example/README.md)
 
-## 7. What comes later: train the bridge, then the whole model
+## 7. Why train the projector first?
 
-This section is **the plan**, not a completed result.
+The proposed first stage freezes the vision encoder and language model. Their weights stay fixed while training updates the projector. That keeps the first learning question narrow. Can the new connector teach the language model to use the image features?
 
-**Stage 1 — alignment.** Hold the pretrained vision encoder and language model fixed; train only the new projector so the vision features become useful to the LLM. The current proposal uses synthetic text data and supervised target tokens.
+In the proposed second stage, training would update all three parts, using a smaller learning rate for the vision encoder. This gives the system more flexibility to adapt to tables and formulas. It also requires memory for more gradients and optimizer state. A small pilot will need to check memory, training progress, checkpoint recovery and whether answers improve on held-out examples.
 
-**Stage 2 — task adaptation.** Unfreeze the system, tune it carefully on text/table/formula examples, and use a smaller learning rate for the vision encoder. The objective is to improve long, structured, image-conditioned generation. We have not validated this training loop or trained weights yet.
-
-Before either full stage, Phase 1 will check dataset permissions, hashes, duplicates, contamination and *real* target-token lengths. Phase 2 will test model wiring, memory and checkpoint recovery with bounded pilots.
+The next step is [planning the CPU data pilot](../agent-handoff/HANDOFF.md#first-actions-for-phase-1b). Real input permissions, benchmark overlap and sequence lengths are still open. No SmolOCR weights have been trained.
 
 [Detailed execution gates](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Historical full proposal and budget assumptions](../docs/PROJECT_BACKGROUND.md).
 

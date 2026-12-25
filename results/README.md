@@ -1,35 +1,40 @@
-# SmolOCR — Results and discoveries
+# SmolOCR · Results and discoveries
 
-[Start with the project](../README.md) · [Learn the concepts](../notebooks/README.md) · [Full Phase 0A method](../docs/PHASE_0A_EVALUATION.md) · [Independent Phase 0B audit](phase0b/README.md)
+[Project](../README.md) · [Illustrated guide](../notebooks/README.md) · [Evidence index](#where-the-evidence-lives) · [Who did what](../agent-handoff/README.md#who-we-are)
 
-> **What has been measured:** A CPU evaluation harness and four **external** OCR model baselines, not the accuracy of a trained SmolOCR model. Russell ran the models on Colab **L4** on December 24, 2026; Codex independently replayed the saved predictions on CPU. The initial 50-crop feasibility gate is accepted with limitations. A100 performance, larger-sample accuracy, and the future H100 economic gate are unmeasured.
+**Two models returned 34 table predictions. The evaluator could score none of them.** Removing the outer formatting from saved answers made **30 of 34** scorable on CPU. This check needed no new model predictions.
+
+That distinction matters for the [question behind SmolOCR](../README.md#the-question). To measure how close a model trained on a limited budget can get to a published one, we first need to know when the scoring tool itself gets in the way. **SmolOCR training has yet to begin.** The scores below belong to four published models.
 
 ## The questions we asked
 
-1. **Can we measure OCR consistently?** The same crop and ground-truth reference must lead to the same score, regardless of the model that generated the prediction.
-2. **What can published models already do?** We need realistic comparison points **before** training our own model.
-3. **When the evaluator reports failure, did the model actually fail?** A poorly handled output format can make a useful prediction unscorable.
+| Question | Evidence | Decision |
+| --- | --- | --- |
+| Could the models face the same test? | [50 fixed crops from 48 pages](phase0a-50.json) | Freeze the inputs and publish the selection method. |
+| Did two models really miss every table? | [30 of 34 predictions became scorable](#why-only-13-tables-were-comparable) | Report conversion counts alongside scores. Preserve the original results. |
+| Was another GPU run necessary? | [CPU replay reproduced all four saved reports](phase0b/README.md#evidence-and-limitations) | Russell accepted the L4 run for initial feasibility. A100 timing remains open. |
+| Did a different checksum mean the examples changed? | [Two Python versions, identical pictures and labels](#what-changed-between-builds) | Check the records and the build settings before deciding whether to accept a replay. |
+
+Russell chose the research question and budget, operated Colab with the Gemini-powered Colab agent and reviewed the evidence. ChatGPT worked with Russell on the research plan. Codex implemented the evaluator and data pipeline, checked the saved outputs independently and wrote this analysis.
 
 ## Phase 0A — Build the measuring instrument first
 
-**Problem.** Text, tables and formulas cannot be compared with one naive string-matching rule. A table can preserve its rows and columns while misspelling a value. Two LaTeX strings may differ even when the formulas are mathematically equivalent.
+A *crop* is a rectangle cut from a document page. Giving every model the same rectangle isolates its ability to read the contents. Finding the right rectangle on a full page remains a separate problem.
 
-**What we built.** Codex pinned OmniDocBench v1.5, created a deterministic sample manifest, implemented crop checks and format converters, and added CPU tests. The fixed feasibility subset has **50 element crops from 48 pages**: **17 text blocks**, **17 tables** and **16 formulas**. The pinned manifest prevents models from being tested on subtly different inputs.
+The dataset's default version had changed, and two English table references failed parsing. Codex pinned OmniDocBench v1.5 and excluded the malformed references before selection. The [manifest](phase0a-50.json) records the IDs, boxes and checksums of **17 text blocks, 17 tables and 16 formulas**. Those 50 inputs went to each of four models, giving **200 predictions**.
 
 | Output | What we score | Direction | Important limit |
 | --- | --- | --- | --- |
-| Text | Normalized edit distance (NED), how many character edits are needed relative to reference | **Lower** is better | Differences in normalization and extra text matter |
+| Text | Normalized edit distance (NED), character edits divided by the longer string’s length | **Lower** is better | Differences in normalization and extra text matter |
 | HTML table | Tree-edit similarity (TEDS), including structure **and** cell contents | **Higher** is better (up to 1) | Only valid canonical table outputs are scored |
 | Table structure | TEDS-S, structural similarity without penalizing cell-text mismatches | **Higher** is better (up to 1) | A structurally perfect table can still have wrong numbers |
-| Formula | Cleaned-LaTeX NED | **Lower** is better | This is **not** mathematical equivalence or CDM |
+| Formula | Cleaned-LaTeX NED | **Lower** is better | Different LaTeX can express the same formula |
 
-**Evidence.** The initial Phase 0A check reported **58 passed, 1 skipped** (optional Torch connector); the final locked Phase 0B review reported **79 passing tests** and one optional Torch skip. The fixed manifest and source revisions are in [the Phase 0A method](../docs/PHASE_0A_EVALUATION.md); [PR #12](https://github.com/xqzr2000/Russells_SmolOCR/pull/12) contains the implementation.
-
-**Lesson.** Make the measurement process reproducible before interpreting model performance. A successful fixture test validates the scoring code on known cases; it is not evidence that any model can read documents.
+[Selection method and exclusion counts](../docs/PHASE_0A_EVALUATION.md) · [Evaluator implementation](https://github.com/xqzr2000/Russells_SmolOCR/pull/12) · [Worked scoring example](../notebooks/README.md#one-wrong-cell)
 
 ## Phase 0B — Four published models, same 50 crops
 
-The models saw the same IDs, but used their own documented prompt and preprocessing conventions. **These are feasibility numbers, not population estimates or a ranking of the models in general.**
+Russell ran the published models on a Colab L4 on December 24, 2026. Each used its own [prompt and preprocessing settings](phase0b/audit.json). With only 16 or 17 examples per task, the results describe these crops. A claim about general model quality would need a larger sample.
 
 ### Original saved outputs — independently reproduced
 
@@ -40,54 +45,76 @@ The models saw the same IDs, but used their own documented prompt and preprocess
 | Qwen3.5-0.8B | 0.0551 | 0/17 | — | — | 16/16 | 0.4408 |
 | SmolDocling-256M-preview (crops) | 0.4916 | 0/17 | — | — | 0/16 | — |
 
-**How to read this table:** a dash means the evaluator had **no valid score**, not that it measured zero accuracy. TEDS and formula means are calculated only on scorable outputs. A lower text NED is better, unlike TEDS. SmolDocling's element-crop mode is not necessarily representative of its intended full-page workflow.
+On these crops, PaddleOCR-VL had the lowest text error (0.0376). PaddleOCR-VL-1.6 had the highest table similarity (0.9438) and lowest formula string error (0.2905). SmolDocling normally processes full pages, so this crop experiment tests only one use of that model.
+
+A dash means **no valid score**. The means include only scorable outputs. A model with zero converted tables has no table mean. Giving it a numeric zero would hide the difference between a rejected format and a successfully parsed but inaccurate answer.
 
 ### The surprising discovery — did two models really fail all their tables?
 
-Both Qwen and SmolDocling appeared to convert **0/17** tables. Inspecting the raw emissions revealed that many contained valid structures **inside additional wrappers**:
+There were two plausible explanations for the identical 0/17 counts. The models might have produced broken tables, or the parser might have rejected extra text around valid tables. The parser is the code that turns a string into a table. The saved strings let us test the second explanation on CPU while holding the predictions fixed.
 
-- **Qwen** enclosed its HTML tables in Markdown code fences, which the original parser rejected at the first character.
-- **SmolDocling** emitted OTSL table regions with trailing special tokens and formulas wrapped in tags.
-- Codex wrote an **opt-in, strictly bounded diagnostic** that removed only well-formed *outer* wrappers. The original evaluator and recorded results were **not changed**.
+- **Qwen** put the HTML inside Markdown code fences. The original reader expected the table first.
+- **SmolDocling** used a table notation called OTSL. Sixteen outputs had a closing table tag followed by an end-of-utterance token. One region was incomplete.
+- **Codex** wrote [a separate diagnostic](../src/smolocr/eval/phase0b.py) to strip only the recognized outer formatting. The [regression tests](../tests/test_phase0b.py) keep ambiguous cases and malformed tables from quietly passing.
 
-| Diagnostic, not original baseline | Tables converted | TEDS on valid tables ↑ | TEDS-S on valid tables ↑ |
+| Separate diagnostic | Tables converted | TEDS on valid tables ↑ | TEDS-S on valid tables ↑ |
 | --- | ---: | ---: | ---: |
 | Qwen3.5-0.8B | **16/17** | 0.7685 | 0.8732 |
 | SmolDocling-256M-preview | **14/17** | 0.7288 | 0.8154 |
 
-SmolDocling's 16 tagged formulas also became scorable after strict wrapper removal, with cleaned-LaTeX **NED 0.4196**. That does not establish mathematical correctness.
+SmolDocling's 16 tagged formulas also became scorable after removing complete wrappers. Their cleaned-LaTeX NED was **0.4196**. This measures string similarity. Mathematical equivalence remains unknown.
 
-**Four tables still failed.** One Qwen output placed text directly in a table row instead of cells; SmolDocling produced ragged rows, an incomplete region and invalid OTSL cell content in three others. We did **not** invent missing cells or repair broken tables to improve scores.
+### Why only 13 tables were comparable
 
-**Lesson.** Separate **valid output coverage** from **content accuracy**. Removing a fence can reveal a meaningful output, but converting an output does not guarantee it is correct: some successfully converted tables still had very low TEDS. The [audit](phase0b/README.md#remaining-table-errors) preserves each failure.
+Each column below tracks the same source crop in the two prediction files. Both Paddle models already converted all 17 tables.
+
+![After wrapper removal, Qwen failed on line 34 and SmolDocling failed on 22, 23 and 31. Thirteen columns have two successful conversions.](assets/table-coverage.svg)
+
+**Read down line 25.** Both tables parsed. Their content-sensitive similarity scores were only **0.1750** for Qwen and **0.3250** for SmolDocling. This is why counting conversions alone can mislead. [Per-prediction scores and errors](phase0b/audit.json)
+
+**The four remaining failures.** Qwen put text outside a cell. SmolDocling produced uneven rows, an unfinished table and an invalid cell. The diagnostic left all four as [recorded failures](phase0b/README.md#remaining-table-errors). Because they occurred on different crops, **17 − 1 − 3 = 13** tables were scorable by every model.
 
 ### A fairer comparison, with a warning
 
-On the **13 tables scorable by all four models after diagnostic cleanup**, mean TEDS was:
+Taking only those 13 tables gives every model the same set of inputs for the mean TEDS comparison.
 
 | PaddleOCR-VL-1.6 | PaddleOCR-VL | Qwen3.5-0.8B | SmolDocling-256M |
 | ---: | ---: | ---: | ---: |
 | 0.9537 | 0.7761 | 0.7496 | 0.7120 |
 
-This comparison uses the same 13 samples, **but excludes all failures by construction**; it must be shown alongside the full conversion counts. We cannot generalize from just 13 or 17 tables.
+The subset changes the question. Qwen averaged 0.7685 over its 16 valid tables and 0.7496 over the shared 13. The predictions stayed fixed. Changing which tables entered the average changed the answer. Keep the 17-table coverage counts beside this comparison.
 
 ### Conditions, reproducibility and limits
 
 | Recorded condition | What we actually know |
 | --- | --- |
-| Hardware | NVIDIA Colab **L4, 22.03 GiB**; planned A100-40GB was unavailable |
-| Four saved model passes | PaddleOCR-VL-1.6 **680.34 s**; PaddleOCR-VL **816.71 s**; Qwen3.5 **576.32 s**; SmolDocling **444.75 s** |
-| Estimated Colab compute | About **2.612 CU** including a duplicate Paddle run, **before** idle/setup; final billing unknown |
+| Hardware | Colab **NVIDIA L4, 22.03 GiB**. The planned A100-40GB was unavailable. |
+| Four saved model passes | PaddleOCR-VL-1.6 **680.34 s**, PaddleOCR-VL **816.71 s**, Qwen3.5 **576.32 s**, SmolDocling **444.75 s** |
+| Estimated Colab compute | About **2.612 compute units** including a duplicate Paddle run, before idle time and setup. Final billing is unknown. |
 | Paid Modal H100 | **USD 0 of the USD 350 planned envelope** |
-| Independent review | All **200 saved predictions** replayed; original reports matched; original notebooks retained with hashes |
-| Known deviations | L4 rather than A100; different Transformers versions; a protobuf validation workaround; a duplicate Paddle run |
-| What was **not** done | A100/H100 benchmarks, formal statistical confidence intervals, full-page matched scoring, CDM mathematical equivalence, any SmolOCR training |
+| Independent review | Codex replayed all **200 saved predictions**. Reports matched. The [notebook hashes](phase0b/notebooks.sha256) preserve the record. |
+| Known deviations | Planned A100 unavailable, different Transformers versions, a protobuf validation workaround and a duplicate Paddle run |
+| Still open | A100 and H100 performance, matched full-page scoring, rendered formula comparison and SmolOCR training |
 
-The original notebooks contain live download/GPU settings; **read, do not Run all**. Raw prediction archives, pages and annotation files remain outside GitHub because of evidence-size and source-rights constraints. The review script requires those original external archives for a full replay.
+**Read the original notebooks without running them.** Their saved settings can trigger downloads and GPU work. Raw prediction archives, pages and annotation files remain outside GitHub because of evidence-size and source-rights constraints. The review script requires those original external archives for a full replay.
 
 ## Phase 1A · Can another machine rebuild the same examples?
 
-Russell replayed five fictional tickets on Colab CPU. Three passed, one was blank and one duplicated another picture. Codex independently ran the fixture with Python 3.12.14 and 3.13.18. Each matched its own manifest and all 12 artifact hashes. Across versions the image archives and labels agreed. The changed build ID explains the four extra bytes in the Parquet metadata. [Read the replay review](phase1a/README.md).
+On December 25, Russell ran the [five-ticket exercise](../notebooks/README.md#following-one-ticket-through-the-data-pipeline) on Colab CPU. Three examples passed. The pipeline rejected a blank label and a duplicate picture. Reversing the input order reproduced identical files. Yet the Colab checksum differed from the earlier local one.
+
+### What changed between builds
+
+A checksum is a fingerprint of the bytes in a file. It flags a change without telling us which part changed. Codex rebuilt the examples under both Python versions and compared the results at three levels.
+
+| Check | Python 3.12.14 | Python 3.13.18 |
+| --- | ---: | ---: |
+| Shard files, including metadata | 41,536 bytes | 41,540 bytes |
+| Artifact hashes matching the corresponding saved baseline | 12/12 | 12/12 |
+| Local test suite | 125 passed, 1 optional skip | 125 passed, 1 optional skip |
+
+Each local image archive matched its counterpart across builds, and all three rows matched except for the build ID. That ID includes the Python version. Storing the new ID added two bytes to each compressed metadata file. The [independent review](phase1a/README.md) explains how Codex reproduced both checksums and what the original ZIP contained.
+
+**Decision.** Use a matching environment to reproduce exact bytes. When checking portability, compare the records themselves and investigate any remaining difference. This check covers a small synthetic example. The right to use real documents and the risk of overlap with the evaluation set remain unresolved.
 
 ## Where the evidence lives
 
@@ -98,12 +125,12 @@ Russell replayed five fictional tickets on Colab CPU. Three passed, one was blan
 | [Phase 0B independent review](phase0b/README.md) | Model revisions, timings, detailed failures, verification and replay commands |
 | [Phase 0B machine-readable audit](phase0b/audit.json) | Original reports and separated diagnostic findings |
 | [Phase 1A replay](phase1a/README.md) | Original ZIP, two CPU repeats, digest explanation and reproduction commands |
-| [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records; do not re-execute casually |
+| [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records for inspection only |
 | [Learning log](../docs/learning-log.md) | What changed, what went wrong and what we learned |
 | [Phase 0–2 plan](../docs/PHASE_0_2_PREPARATION_PLAN.md) | Future gates; planned activities are not results |
 
 ## What comes next
 
-Phase 1B needs licensed source revisions, a full benchmark exclusion review and measured token and tile distributions from an approved pilot. Phase 2 will address full model wiring and bounded training smoke tests. An H100 probe still requires a separate decision.
+The [budget estimate](../docs/training-cost.md) assumes roughly 3,000 answer tokens per olmOCR page. Under the [proposed image layout](../notebooks/README.md#count-the-sequence-positions-by-hand), just one extra tile can cost 257 positions. How often would an actual page exceed the model's 4,096-position limit?
 
-**Our guiding practice:** keep predictions separate from measured observations, diagnostics separate from original scores, and claims proportional to the evidence.
+The [Phase 1B plan discussion](../agent-handoff/HANDOFF.md#first-actions-for-phase-1b) is the next step. A CPU pilot needs approved sources, a pinned tokenizer and a check for overlap with the held-out benchmark. Training and any H100 spending require separate decisions.

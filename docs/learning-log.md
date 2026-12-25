@@ -4,6 +4,13 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · Teaching the decisions behind the scores
+
+- Russell set the [writing responsibilities](WRITING_CONVENTIONS.md). Codex writes both educational READMEs when a milestone yields a meaningful finding. Russell reviews and merges, then periodically discusses lessons and research plans with ChatGPT. Only verified progress changes on the main README.
+- The [results chart](../results/README.md#why-only-13-tables-were-comparable) follows the same 17 crops across two models. Four different crops failed conversion after wrapper removal. The 13 shared crops answer a narrower question than the full test set.
+- Codex ran the [seat example](../notebooks/README.md#one-wrong-cell) on CPU. A wrong seat letter scored 1.0 on structure alone and 0.8889 when content counted. The example is fictional.
+- In the [layout exercise](../notebooks/README.md#count-the-sequence-positions-by-hand), changing the width from 512 to 513 pixels added 514 positions under the proposed tiling rule. The next research question is how often large images and long answers occur together. No real-data pilot or GPU run took place.
+
 ## 2026-12-25 · Why a different checksum can still mean the same examples
 
 - Russell ran the [Phase 1A CPU notebook](../notebooks/phase1a/03_SmolOCR_Phase1A_FixtureReplay_CPU.ipynb) on [merged PR #18](https://github.com/xqzr2000/Russells_SmolOCR/pull/18). It found the same three usable tickets, but the manifest and integrity hashes differed from the first build.
