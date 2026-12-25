@@ -16,6 +16,7 @@ You can follow the examples with basic programming knowledge. The numbers below 
 | [1B · Counting positions](../results/phase1b-fixtures/README.md) | Check what uses space before cutting an answer short | CPU simulation on eight fictional examples |
 | [1B · Human review](../results/phase1b-review/README.md) | Catch a wrong label without losing the original | Fictional browser flow tested, iPhone check pending |
 | [1B · Source review](../results/phase1b-readiness/README.md) | Trace rights and protect the test set | Five candidates reviewed, none cleared |
+| [1B · Guarded rehearsal](#which-examples-count) | Keep failures in the sample after restarting | 25 fictional attempts, 32 files reproduced |
 | [1B and 2 · Pilot and rehearsal](../agent-handoff/HANDOFF.md) | Find out what fits in memory and what training might cost | Real data and model tests await approval |
 
 ## 1. What are we trying to read?
@@ -238,13 +239,33 @@ A **perceptual hash** is a short description of appearance. Our [comparison code
 
 **A different kind of evidence matters before training.** A source may allow us to use a database while the author of an individual work retains rights to its contents. Even a locally rendered line can reproduce someone’s writing. We record permission for the text, the font and the intended use separately. [See the source decisions](../docs/DATA_SOURCE_LEDGER.md) and [how we plan to cover the entire benchmark](../results/phase1b-readiness/README.md).
 
+### Which examples count?
+
+Imagine drawing two tickets. The first has a blank label. The second is readable. If we keep drawing until we get two readable tickets, how many attempts did we use? At least three. Saving only the two successes would make a source look easier to use than it was.
+
+Our [fictional rehearsal](../results/phase1b-pilot/README.md) saved a row for each attempt. Read the three counts from top to bottom.
+
+```text
+25 attempted   → 2 labels failed before we could measure length
+23 measured    → 1 image repeated a previous example
+22 stored      → 1 still exceeds the simulated sequence limit
+```
+
+The last line includes the long page. It used seven tiles and 3,000 answer positions. We kept all 4,805 positions in the count. A stored diagnostic example can still be unsuitable for training.
+
+**Choose the denominator to match the question.** How many attempts reached a shard? 22 ÷ 25. How many reported lengths overflowed? 1 ÷ 23. We designed that overflow ourselves. Neither fraction predicts the outcome on real documents. If a source supplies no examples, its yield stays unknown. The [all-rejected test](../tests/test_pilot.py) shows the difference between no observations and one failure in one attempt.
+
+**What does p95 mean with just two pages?** A stratum is a group selected in the same way. We kept random draws separate from cases chosen to stress a boundary. The two deliberately difficult pages measured 3,005 and 4,805 positions. Our [nearest-rank calculation](../src/smolocr/pilot/report.py) rounds 0.95 × 2 up to rank 2. The 90th, 95th and 99th percentiles all point to the same page. More decimal places cannot tell us how common long pages are.
+
+**Try a restart.** The [ninth row](../results/phase1b-pilot/rows.jsonl) has the blank label. At the pause, eight lengths existed and nine attempts were spent. The [supervisor](../src/smolocr/pilot/runner.py) verified the saved hashes and elapsed time before allowing 16 more attempts. Counting only valid labels would have allowed an extra draw. [Compare both receipts](../results/phase1b-pilot/README.md#local-cost-and-reproducibility) or inspect the [guarded notebook](phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) without running it.
+
 ## 7. Why train the projector first?
 
 The proposed first stage freezes the vision encoder and language model. Their weights stay fixed while training updates the projector. That keeps the first learning question narrow. Can the new connector teach the language model to use the image features?
 
 In the proposed second stage, training would update all three parts, using a smaller learning rate for the vision encoder. This gives the system more flexibility to adapt to tables and formulas. It also requires memory for more gradients and optimizer state. A small pilot will need to check memory, training progress, checkpoint recovery and whether answers improve on held-out examples.
 
-The [next tool](../agent-handoff/HANDOFF.md) will enforce limits on a CPU pilot. Real source permissions, benchmark isolation and sequence lengths remain open. No SmolOCR weights have been trained.
+The [CPU rehearsal](../results/phase1b-pilot/README.md) tested those limits on fictional examples. Real source permissions, benchmark isolation and sequence lengths remain open. No SmolOCR weights have been trained.
 
 [Detailed execution gates](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Historical full proposal and budget assumptions](../docs/PROJECT_BACKGROUND.md).
 

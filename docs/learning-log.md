@@ -4,6 +4,13 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · The ninth attempt had no label
+
+- Codex tested a [guarded CPU rehearsal](../results/phase1b-pilot/README.md) after [PR #25](https://github.com/xqzr2000/Russells_SmolOCR/pull/25). Of 25 fictional attempts, 23 had valid lengths and 22 reached shards. The duplicate had a length. The blank and malformed HTML did not. The long page stayed measurable at 4,805 simulated positions.
+- A pause after attempt nine preserved the blank rejection. Sixteen more attempts produced the same 32 data and report files as the uninterrupted run. The [receipts](../results/phase1b-pilot/receipt.json) and available resources vary between runs. The tests reject a damaged pause and stop a sleeping worker at the deadline.
+- We kept all 66 candidate pairs. The collision test enumerated all 10,011, recovering the 11 beyond the earlier limit. A complete list still needs human review. [Which examples count?](../notebooks/README.md#which-examples-count)
+- **Next.** Discuss the blocked sources and genuine component approvals with ChatGPT. The [fixture notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) defaults off. No source retrieval, Colab, Drive or GPU. Additional Modal cost USD 0.
+
 ## 2026-12-25 · When 10,000 reviewed pairs would still leave a gap
 
 - Codex followed [PR #24](https://github.com/xqzr2000/Russells_SmolOCR/pull/24) with a [public source review](DATA_SOURCE_LEDGER.md). All five sources remain blocked. IBM’s annotation license and the linked archive’s license tag disagree. The README uses `cell` while the formatter uses `cells`. A [fictional test](../tests/test_source_readiness.py) showed which form our converter accepts.
