@@ -100,7 +100,7 @@ These are independent learning projects, not official course enrolment.
 | Phase | What we will do | Status |
 | --- | --- | --- |
 | **0 · Measure** | Build the scoring tools and test four published models | Done as a first, small-scale study |
-| **1 · Data** | Check licences, build the training data pipeline and inspect a pilot of 5,000 to 10,000 samples | [CPU replay](results/phase1a/README.md), [simulated lengths](results/phase1b-fixtures/README.md), [review app](results/phase1b-review/README.md) and [pilot safeguards](results/phase1b-pilot/README.md) checked. [Five sources await clearance](results/phase1b-readiness/README.md) |
+| **1 · Data** | Check licences, build the training data pipeline and inspect a pilot of 5,000 to 10,000 samples | [CPU replay](results/phase1a/README.md), [simulated lengths](results/phase1b-fixtures/README.md), [CPU tokenizer and image processing](results/phase1b-parity/README.md), [review app](results/phase1b-review/README.md) and [pilot safeguards](results/phase1b-pilot/README.md) checked. [Five sources await clearance](results/phase1b-readiness/README.md) |
 | **2 · Rehearse** | Connect the three parts and test training on a small scale | Not started |
 | **3 · Train** | Train on H100s, only after the rehearsal and a separate budget decision | Not approved yet |
 | **4 · Compare** | Score SmolOCR against the published models and report the gap | Not started |
