@@ -43,7 +43,7 @@
 
 ## After merge · Russell’s device check
 
-Use the [private setup and checklist](../docs/review-app.md) on fictional examples only. Check login, portrait fit, zoom, reasons, undo, advancing, restart, hidden prior labels and desktop correction. Record device, iOS and issues. No LAN test was performed by Codex. Resolve issues before using real images. Keep local SQLite and credentials outside Git and Drive.
+Use the [private setup and checklist](../marimo/README.md) on fictional examples only. Check login, portrait fit, zoom, reasons, undo, advancing, restart, hidden prior labels and desktop correction. Record device, iOS and issues. No LAN test was performed by Codex. Resolve issues before using real images. Keep local SQLite and credentials outside Git and Drive.
 
 ## Exact next assignment — Phase 1B PR 6 is gated
 

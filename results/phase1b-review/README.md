@@ -2,7 +2,7 @@
 
 **December 25, 2026 UTC.** Codex built and tested the [fictional review app](../../marimo/01_labeling.py) on CPU following [PR #22](https://github.com/xqzr2000/Russells_SmolOCR/pull/22), merged at [50b7d6c](https://github.com/xqzr2000/Russells_SmolOCR/commit/50b7d6cb88ff136e42dcf4b6818fa0804287b9c0). Russell and ChatGPT chose this workflow in the [Phase 1B plan](../../docs/PHASE_1B_RESEARCH_PLAN.md). Russell’s physical iPhone and Windows/WSL2 checks are pending.
 
-[Try it locally](../../docs/review-app.md) · [Worked example](../../notebooks/README.md#why-keep-a-wrong-answer) · [Queue and transactions](../../src/smolocr/review/store.py) · [UI](../../src/smolocr/review/ui.py) · [Checksums](checksums.sha256)
+[Try it locally](../../marimo/README.md) · [Worked example](../../notebooks/README.md#why-keep-a-wrong-answer) · [Queue and transactions](../../src/smolocr/review/store.py) · [UI](../../src/smolocr/review/ui.py) · [Checksums](checksums.sha256)
 
 ## One wrong number, two sessions
 
@@ -55,4 +55,4 @@ We used Python 3.12.14 on Debian 13 x86-64, uv 0.13.9, marimo 0.26.1, SQLite 3.5
 
 All exited 0. We measured wall time with Python's monotonic clock and collected CPU time and max RSS via Linux `wait4`. Max RSS represents the largest individual process. Peak combined memory, peak temporary disk and local CPU billing were unmeasured. No real source or model assets, Colab, Drive or GPU use. Additional H100 spend **USD 0**.
 
-**Next check.** Russell can [test iPhone Safari over trusted home Wi-Fi](../../docs/review-app.md#try-iphone-safari-after-merge) after merge. Browser emulation leaves device behavior, WSL networking and real human feedback unverified.
+**Next check.** Russell can [test iPhone Safari over trusted home Wi-Fi](../../marimo/README.md#try-iphone-safari-after-merge) after merge. Browser emulation leaves device behavior, WSL networking and real human feedback unverified.
