@@ -4,6 +4,14 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · What would break when we connect the model
+
+- Russell asked Claude to review all the work before we connect SigLIP2, the adapter and SmolLM2. [Findings and evidence](../agent-handoff/reviews/2026-12-25-before-connecting-the-model.md). CPU only, with random weights and a stand-in tokenizer.
+- The preprocessing and loss shift held up. Four gaps would stop an L4 session: no joined model, a vocabulary 66 tokens too small, mismatched number formats and unpinned weight files.
+- New tile tags start almost identical by default, and adapter-only training would freeze them that way. This and the adapter's missing LayerNorm are open decisions.
+- The locked suite ran in full, which was not possible offline for PRs #31 and #33: 238 passed, 18 skipped for the missing tokenizer cache. Ruff passed. No model or dataset downloads, and USD 0 paid compute.
+- **Next:** ChatGPT and Russell plan a CPU-only connection PR. The L4 check, the 8 GB download and all training still need approval.
+
 ## 2026-12-25 · Predict the first digit from the newline
 
 - Russell and ChatGPT chose the [6B contract](PHASE_1B_PREPROCESSING_CONTRACT.md) after [PR #31](https://github.com/xqzr2000/Russells_SmolOCR/pull/31). Codex implemented it after [PR #32](https://github.com/xqzr2000/Russells_SmolOCR/pull/32) merged. [CPU evidence](../results/phase1b-preprocessing/README.md) · [prediction walkthrough](../notebooks/README.md#which-position-predicts-the-first-answer-token).

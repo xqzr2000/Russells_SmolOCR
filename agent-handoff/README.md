@@ -56,6 +56,7 @@ Read the [detailed writing convention](../docs/WRITING_CONVENTIONS.md) before ch
 | **Verify and write** | Codex independently checks evidence and explains each meaningful discovery in the same milestone PR | [Findings and limits](../results/README.md), [worked examples](../notebooks/README.md), learning log and handoff |
 | **Review and merge** | Russell reviews the evidence and writing, decides what to accept and merges the PR | Updated `main` becomes the next source of truth |
 | **Reflect and plan** | After several related merges or a completed phase, Russell and ChatGPT discuss progress, lessons, open questions and next steps | ChatGPT revises the educational material and research plan as needed. This periodic review happens after merge. |
+| **Periodic review** | When Russell asks, Claude [reviews all the work](reviews/README.md) on current `main` | A dated findings file and an updated handoff, for ChatGPT and Russell to plan from and Codex to fix. Routine PRs do not wait for it. |
 
 Not every step needs a GPU. A model download or A100 session requires Russell's separate approval; merging a plan alone is not runtime permission. An H100 run requires an additional explicit decision after the readiness gates.
 
