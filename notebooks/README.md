@@ -14,7 +14,7 @@ You can follow the examples with basic programming knowledge. The numbers below 
 | [0B · Baselines](../results/phase0b/README.md) | See what published models can already read | Four L4 runs, 200 predictions reviewed |
 | [1A · Preparation](../results/phase1a/README.md) | Make it possible to rebuild the same examples | CPU replay checked in two Python environments |
 | [1B · Counting positions](../results/phase1b-fixtures/README.md) | Check what uses space before cutting an answer short | CPU simulation on eight fictional examples |
-| [1B · Human review](../results/phase1b-review/README.md) | Catch a wrong label without losing the original | Fictional browser flow tested, iPhone check pending |
+| [1B · Human review](../results/phase1b-review/README.md) | Catch a wrong label without losing the original | Fictional browser flow tested, Russell's iPhone check done |
 | [1B · Source review](../results/phase1b-readiness/README.md) | Trace rights and protect the test set | Five candidates reviewed, none cleared |
 | [1B · Guarded rehearsal](#which-examples-count) | Keep failures in the sample after restarting | 25 fictional attempts, 32 files reproduced |
 | [1B and 2 · Pilot and rehearsal](../agent-handoff/HANDOFF.md) | Find out what fits in memory and what training might cost | Real data and model tests await approval |

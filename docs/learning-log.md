@@ -4,6 +4,13 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · The first review on a real phone
+
+- Russell reviewed the 20 fictional cards on his iPhone over home Wi-Fi on December 24, Pacific time. Claude scored his backup export against the fixture generator's known answers. [Results](../results/phase1b-review/README.md#russells-iphone-check).
+- 19 of 20 judgments matched. He caught 9 of the 10 wrong labels and marked no correct label Incorrect. The miss was a tilted table where the image shows 81 and the label says 82.
+- Both blind repeats agreed with the first pass, but neither drew the missed card. All nine proposals gave the number in the image. One is confirmed and eight wait for a Verification pass.
+- The first session recorded `local-reviewer` and the second `Russell`. Set `SMOLOCR_REVIEWER` before a real review so one person's history stays under one name. No real data, Colab, Drive or GPU. Additional cost USD 0.
+
 ## 2026-12-25 · The ninth attempt had no label
 
 - Codex tested a [guarded CPU rehearsal](../results/phase1b-pilot/README.md) after [PR #25](https://github.com/xqzr2000/Russells_SmolOCR/pull/25). Of 25 fictional attempts, 23 had valid lengths and 22 reached shards. The duplicate had a length. The blank and malformed HTML did not. The long page stayed measurable at 4,805 simulated positions.
