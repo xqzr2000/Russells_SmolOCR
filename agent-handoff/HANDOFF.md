@@ -4,13 +4,27 @@
 
 ## Next discussion with ChatGPT
 
-**Russell asked where an L4 or A100 would help after [PR #33](https://github.com/xqzr2000/Russells_SmolOCR/pull/33) merged at [3a93f44](https://github.com/xqzr2000/Russells_SmolOCR/commit/3a93f44cb1dd6fa782c414581111ef8ade9d8735).** Codex recommends keeping Phase 1B on CPU. These are discussion options only. No new experiment, download or spending is approved.
+**Next step: ChatGPT and Russell plan a CPU-only PR that connects SigLIP2, the adapter and SmolLM2.** On December 25, 2026, Russell chose to prepare on an L4 or A100 now and start H100 work when there is budget, expected in January 2027. He asked ChatGPT to review the repository and continue from [Claude's review](reviews/2026-12-25-before-connecting-the-model.md). This replaces the earlier recommendation to stay on Phase 1B CPU work.
 
-1. **What detail do we lose when a page fits?** The [6B page comparison](../results/phase1b-preprocessing/README.md#measure-after-resizing) used 4,291 positions with four local tiles and 3,777 with two. The second setting halved both dimensions. The fixtures tested geometry. They cannot tell us whether small print survived. Discuss a CPU comparison using the same fictional text, table rules and formula subscripts at original size and both caps. Inspect the resulting tiles alongside the originals and record lost or ambiguous details. Keep four provisional. Human legibility cannot establish OCR accuracy.
-2. **Which source merits a permissions and format review?** Choose at most one bounded subset from the [ledger](../docs/DATA_SOURCE_LEDGER.md). Identify the rights, mapping and benchmark evidence still needed before requesting retrieval.
-3. **What would justify a later GPU check?** Follow the [Phase 2 plan](../docs/PHASE_0_2_PREPARATION_PLAN.md#phase-2--model-integration-bounded-training-and-recovery) and its prerequisites. Consider a smaller, memory-safe **L4** wiring check on fictional inputs only if separately approved. Can pinned SigLIP2 features pass through the 2×2 connector into the right SmolLM2 slots and yield finite loss? Prefer **A100-40GB** for subsequent gradient, frozen-parameter, memory and timing checks. Neither device establishes H100 cost or OCR quality.
+| Order | Work | Where | Status |
+| --- | --- | --- | --- |
+| **1** | ChatGPT writes the milestone plan with Russell. Codex then fixes [findings 1 to 4](reviews/2026-12-25-before-connecting-the-model.md#fix-before-an-l4-session) and tests the joined model with small random weights | CPU | **Next.** Plan not written |
+| **2** | Pass our own fictional images through the pretrained model. Check vector placement, a finite loss and actual memory | Colab L4 | Not approved. Needs step 1 merged, plus approval of the download (about 8 GB) and Colab time |
+| **3** | Train only the adapter on a small set of images we make ourselves | L4 or A100-40GB | Not approved. Needs step 2 and decisions A and B |
+| **4** | Rehearse full fine-tuning, with saving and resuming | A100-40GB | Not approved. Needs step 3 |
+| **5** | Time a short H100 run, then decide on training | Modal H100 | **Locked.** Needs the [existing gates](../docs/PHASE_0_2_PREPARATION_PLAN.md#h100-gate-is-not-an-a100-gate) and budget |
 
-**Discussion outcome.** Record which question to tackle first. Before any GPU session, agree on the exact model, fixture and batch, download ceiling, GPU and memory limits, compute-unit and time caps, evidence, hard stops and release procedure. Russell must separately approve downloads and compute. Stop on an unexpected allocation. Training and H100 remain locked.
+**Decisions for Russell and ChatGPT**, both explained in the [review](reviews/2026-12-25-before-connecting-the-model.md#decide-before-training-the-adapter):
+
+- **A.** How should the 65 tile tags start, given that adapter-only training freezes them?
+- **B.** Should the adapter normalize its input, as PaddleOCR-VL's does, and which SigLIP2 output should feed it?
+
+**The plan for step 1 should state** the scope, tests, exit criteria and what Codex must not do. Before any GPU session, a plan must also fix the exact model files, images and batch, download ceiling, memory, time and compute-unit limits, evidence, hard stops and release procedure. Stop on an unexpected GPU.
+
+**Still open on CPU, alongside this work.** Neither item blocks steps 1 to 4 while we use only our own images. Both matter before real training.
+
+- What detail is lost when a page shrinks to fit? Compare fictional text, table rules and formula subscripts at original size and at the four-tile and two-tile caps. Keep four provisional.
+- Which one source should get a permissions and format review first? Use the [ledger](../docs/DATA_SOURCE_LEDGER.md). All five remain blocked.
 
 ## Phase 1B PR 6B · CPU input contract merged in PR #33
 
@@ -19,9 +33,9 @@
 - **Done on CPU.** Version 1 preserves aspect ratio under the 2,048 ceiling, pads on white and normalizes every tile. All 56 tiles in 16 fictional attempts matched the pinned SigLIP2 processor within 0.000001. The 2×2 MLP produced 256 positions per tile on numbered synthetic patches. No weights or learned features.
 - **Budget finding.** The provisional four-local-tile setting plus one overview took 4,291 positions with 3,000 answer IDs. Two locals fit at 3,777 after halving both image dimensions. No automatic fallback. The four overflows, empty answer and reserved marker have explicit rejection records. No quality threshold or real distribution follows.
 - **Labels.** Explicit BOS, registered image IDs, independently encoded task prefix with LF, separate answer IDs, EOS. Only answer and EOS enter the loss. Left and right padding and the one-position causal shift passed. A 4,096-position case fit and 4,097 was rejected intact.
-- **Audit.** 75 focused passes with byte-identical replays of 6A and 6B. Broader environment 160 passes and six skips. Unverified here are the two PyArrow suites, optional marimo rendering and full locked tests and Ruff. Offline sync stopped on Pillow and grpclib. Zero new asset or dependency downloads, USD 0 paid compute. No real data, weights, training, Colab, Drive, WSL2 transfer, GPU or Modal.
+- **Audit.** 75 focused passes with byte-identical replays of 6A and 6B. Broader environment 160 passes and six skips. Unverified here are the two PyArrow suites, optional marimo rendering and full locked tests and Ruff. Offline sync stopped on Pillow and grpclib. Claude [later ran both](reviews/2026-12-25-before-connecting-the-model.md#what-claude-ran) with network access. Zero new asset or dependency downloads, USD 0 paid compute. No real data, weights, training, Colab, Drive, WSL2 transfer, GPU or Modal.
 
-**Next agent.** Verify live main, local changes and open PRs. Read [AGENTS.md](../AGENTS.md), this handoff, the [plan](../docs/PHASE_1B_RESEARCH_PLAN.md) and [source ledger](../docs/DATA_SOURCE_LEDGER.md). Check for decisions from [Russell’s discussion with ChatGPT](#next-discussion-with-chatgpt) before proposing implementation. No new downloads are authorized. Check rights, mapping, access limits and complete benchmark isolation before any separately approved execution. [Real-data PR 6](#exact-next-assignment--phase-1b-pr-6-is-gated), expansion, storage, transfers and training stay blocked.
+**Next agent.** Verify live main, local changes and open PRs. Read [AGENTS.md](../AGENTS.md), this handoff, the [plan](../docs/PHASE_1B_RESEARCH_PLAN.md) and [source ledger](../docs/DATA_SOURCE_LEDGER.md). Follow the [current next step](#next-discussion-with-chatgpt), and implement only a merged milestone plan. No new downloads are authorized. Check rights, mapping, access limits and complete benchmark isolation before any separately approved execution. [Real-data PR 6](#exact-next-assignment--phase-1b-pr-6-is-gated), expansion, storage, transfers and training stay blocked.
 
 ## Phase 1B PR 6A · CPU evidence merged in PR #31
 
@@ -75,6 +89,8 @@ Use the [private setup and checklist](../marimo/README.md) on fictional examples
 
 ## Exact next assignment — Phase 1B PR 6 is gated
 
+**This section covers the real-data pilot only.** The project's next step is [connecting the model on CPU](#next-discussion-with-chatgpt).
+
 **First check for new decisions or evidence.** Read [AGENTS.md](../AGENTS.md), [the plan §B](../docs/PHASE_1B_RESEARCH_PLAN.md), [ledger](../docs/DATA_SOURCE_LEDGER.md), [readiness review](../results/phase1b-readiness/README.md) and [rehearsal](../results/phase1b-pilot/README.md) on current main. Verify open PRs and local changes. Check whether Russell has provided an original authorized run or approved a narrower scope since this handoff. No real input is authorized in this revision.
 
 1. **If still blocked**, bring Russell and ChatGPT the unresolved decisions. Start with one source and one question at a time. Which exact subset can document original rights, identity, mapping and bounded access? Preserve the other blocked sources. Do not infer permission from a PR merge, start a session, repeat fixture work as pilot evidence or invent a results PR.
@@ -95,6 +111,7 @@ Use the [private setup and checklist](../marimo/README.md) on fictional examples
 | **5** | Codex, Gemini Colab support | Local guarded CPU fixtures verified, unexecuted notebook, real inputs disabled |
 | **6A** | Codex, Russell reviewed | Pinned CPU components checked on fictional cases; PR #31 merged | 
 | **6B** | Codex, Russell reviewed | CPU geometry, normalization, separate segments, 2×2 connector and shifted loss checked on fictional inputs in merged PR #33 |
+| **Next** | ChatGPT and Russell plan, Codex builds | [CPU-only model connection](#next-discussion-with-chatgpt), separate from the real-data items below. Plan not written |
 | **6** | Russell Colab operator, Codex independent reviewer | Blocked until readiness and approval, then original evidence and audit |
 | **7** | Separately approved team workflow | 5k–10k attempted expanded study and independent audit; may split implementation/results |
 

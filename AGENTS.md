@@ -7,7 +7,7 @@ Start with [the Phase 1B research plan](docs/PHASE_1B_RESEARCH_PLAN.md) and [the
 - **Russell** chooses project goals, runs/authorizes Colab, approves compute and downloads, makes final editorial decisions, reviews and merges every PR, and decides whether to advance. Do not infer approval from a proposal, a notebook cell, or an existing Modal configuration.
 - **ChatGPT** leads research and planning with Russell. After related PRs merge or a phase concludes, review the findings and lessons together. Edit the educational writing and update future plans as needed. Do not claim to have operated Colab or Modal.
 - **Codex** implements and tests the Python harness, fixes code under review, checks executed evidence against the merged plan, and opens code/results PRs. Codex is the primary technical writer for both educational READMEs, implementation notes, results reports and the learning log. Distinguish its independent CPU checks from GPU reruns.
-- **Claude** reviews all the work once in a while: code, tests, configurations, plans, documents and saved evidence on current `main`. Report findings to Russell, most important first, and separate what blocks the next milestone from what can wait. Leave fixes to Codex and milestone plans to ChatGPT. This review is periodic, not a step in every PR, and it approves no spending, download or merge.
+- **Claude** reviews all the work once in a while: code, tests, configurations, plans, documents and saved evidence on current `main`. Report findings to Russell, most important first, and separate what blocks the next milestone from what can wait. Leave fixes to Codex and milestone plans to ChatGPT. Save each review in [`agent-handoff/reviews/`](agent-handoff/reviews/README.md) and update the handoff in the same PR. This review is periodic, not a step in every PR, and it approves no spending, download or merge.
 - **Colab agent (powered by Gemini)** prepares and troubleshoots Colab notebooks at an exact merged commit; Russell authorizes and operates the session. Preserve the original executed notebook, run outputs, deviations, and failures.
 
 All changes go through PRs; **never push directly to `main` or merge without Russell's review**. A planning PR is not approval to run code with paid GPUs.
@@ -32,6 +32,7 @@ All changes go through PRs; **never push directly to `main` or merge without Rus
 3. For **Colab** work, Russell authorizes the resource and downloads separately. The Colab agent checks out **the exact merged main commit SHA**, records it in the notebook, verifies hardware/compute-unit rate, and runs only the approved scope. No substitutions or silent retries.
 4. Codex checks the exported notebook, original outputs, manifests and scripts against the approved plan; reruns offline checks where possible; files a results PR. Russell reviews and merges. Preserve the original export distinct from corrected/reviewed copies.
 5. Only accepted evidence and a new plan can advance to the next phase. A handoff or notebook marked `ready` does not itself authorize spending.
+6. Once in a while, Russell asks Claude to [review all the work](agent-handoff/reviews/README.md). Claude files the findings by PR. ChatGPT and Russell turn accepted findings into the next plan, and Codex fixes them.
 
 ## Compute, storage and safety
 
