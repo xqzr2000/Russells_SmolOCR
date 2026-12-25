@@ -1,0 +1,29 @@
+ef6474758bcf118a39d4df70511e03cf6025494a
+uv 0.13.9 (x86_64-unknown-linux-gnu)
+Python 3.13.18
+........................................................................ [ 57%]
+.....................................................                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_connector.py:3: could not import 'torch': No module named 'torch'
+125 passed, 1 skipped in 6.88s
+{"accepted": 3, "benchmark_coverage": "uncleared", "build_id": "f95b5186d5c03f3724f696143f48fb3ea972532571046a03a7442da6727b69ab", "candidate_pairs": 0, "command": "dry-run", "other_split_errors": {}, "rejected": {"duplicate_image": 1, "empty_target": 1}, "sampled": 5, "shards": 0, "training_cleared": false, "unlisted_pairs": 0}
+{"accepted": 3, "benchmark_coverage": "uncleared", "build_id": "f95b5186d5c03f3724f696143f48fb3ea972532571046a03a7442da6727b69ab", "candidate_pairs": 0, "command": "prepare", "other_split_errors": {}, "rejected": {"duplicate_image": 1, "empty_target": 1}, "sampled": 5, "shards": 2, "training_cleared": false, "unlisted_pairs": 0}
+{"accepted": 3, "benchmark_coverage": "uncleared", "build_id": "f95b5186d5c03f3724f696143f48fb3ea972532571046a03a7442da6727b69ab", "candidate_pairs": 0, "command": "prepare", "other_split_errors": {}, "rejected": {"duplicate_image": 1, "empty_target": 1}, "sampled": 5, "shards": 2, "training_cleared": false, "unlisted_pairs": 0}
+Identical files after reversing the records
+{"accepted": 3, "benchmark_coverage": "uncleared", "build_id": "f95b5186d5c03f3724f696143f48fb3ea972532571046a03a7442da6727b69ab", "candidate_pairs": 0, "command": "verify", "other_split_errors": {}, "rejected": {"duplicate_image": 1, "empty_target": 1}, "sampled": 5, "shards": 2, "training_cleared": false, "unlisted_pairs": 0}
+{"accepted": 3, "benchmark_coverage": "uncleared", "build_id": "f95b5186d5c03f3724f696143f48fb3ea972532571046a03a7442da6727b69ab", "candidate_pairs": 0, "command": "summarize", "height_px": {"max": 40, "p50": 39, "p90": 40, "p95": 40, "p99": 40}, "other_split_errors": {}, "rejected": {"duplicate_image": 1, "empty_target": 1}, "sampled": 5, "shard_bytes": 41540, "shards": 2, "source": "synthetic_lines", "split": "train", "target_characters": {"max": 23, "p50": 15, "p90": 23, "p95": 23, "p99": 23}, "task": "text", "training_cleared": false, "unlisted_pairs": 0, "width_px": {"max": 230, "p50": 182, "p90": 230, "p95": 230, "p99": 230}}
+audit.json: OK
+build.json: OK
+candidates.json: OK
+images/part-00000.tar: OK
+images/part-00001.tar: OK
+manifest.json: OK
+metadata/part-00000.parquet: OK
+metadata/part-00001.parquet: OK
+part-00000.json: OK
+part-00001.json: OK
+permissions.json: OK
+validation_summary.json: OK
+239735189f5cf592ffc9581ab70f0bb89c6ace83b6ae2549f34355d2ef4d7081  manifest.json
+8ddd8614f608ae313ae65d6a906418afa0a48252268677743b60451eecd8d6a7  integrity.sha256
+Local demo directory is /tmp/tmp.4Eb3B5XWud
