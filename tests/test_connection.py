@@ -26,11 +26,11 @@ class StandIn:
         return [self.ids[text]] if text in self.ids else list(text.encode())
 
 
-def fixture(split=False, color="red"):
+def fixture(split=False, color="red", policy=None):
     image = Image.new("RGB", (1024 if split else 512, 512), color)
     if split:
         image.paste("blue", (512, 0, 1024, 512))
-    return prepare_image(image, "text", Policy.load())
+    return prepare_image(image, "text", policy or Policy.load())
 
 
 class PromptTests(unittest.TestCase):
@@ -185,12 +185,12 @@ class ConnectionTests(unittest.TestCase):
         import torch
         from torch.nn import functional as F
 
-        single, split = fixture(), fixture(True)
         for side in ("left", "right"):
             model = build(torch.float32, side)
+            single, split = fixture(policy=model.policy), fixture(True, policy=model.policy)
             shapes = []
             model.lm.lm_head.register_forward_pre_hook(
-                lambda _, args: shapes.append(tuple(args[0].shape))
+                lambda _, args, log=shapes: log.append(tuple(args[0].shape))
             )
             loss, scores = model([single, split], ["ab", "c"])
             assert shapes == [(5, 32)]
