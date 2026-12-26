@@ -23,7 +23,7 @@ All changes go through PRs; **never push directly to `main` or merge without Rus
 ## Educational writing in milestone PRs
 
 - **Protect Russell's narrative across agents:** Because multiple agents collaborate on this repo, **ask Russell questions first before updating `results/` or `notebooks/` subfolder READMEs** (`results/README.md`, `notebooks/README.md`, and phase/milestone subfolder READMEs) so Russell controls the narrative, framing and emphasis.
-- Once Russell aligns on the framing, show what the evidence supports in [results](results/README.md), teach how the idea works in the [learning guide](notebooks/README.md), and cross-link the evidence, implementation and tests.
+- When updating [results](results/README.md) and the [learning guide](notebooks/README.md) as work progresses, include clear **basic-knowledge explanations** so Russell (and readers) can build an accurate mental model, show what the evidence supports, and cross-link the evidence, implementation and tests. Do not add personal `I`/`my` reflections until Russell reads the update and discusses edits; fold any confusing points raised in discussion back into the guide for all readers.
 - Write for readers with basic programming skills and limited ML experience. Help employers and recruiters see Russell's learning through real decisions, trade-offs and checks. Credit the actual operator, implementer and reviewer. Follow the [writing conventions](docs/WRITING_CONVENTIONS.md).
 - Russell reviews and merges. Periodic editorial review with ChatGPT follows the merge. Routine PRs can proceed without waiting for that discussion. The agent completing a milestone updates the handoff with the evidence and the next unresolved question.
 
