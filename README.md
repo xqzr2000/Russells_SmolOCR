@@ -79,6 +79,7 @@ What I take from it: **when a result looks surprising, check the measurement bef
 | **Russell** | Owns the project: chooses the questions, approves spending, runs the Colab experiments, and reviews and merges every change |
 | **ChatGPT** | Plans milestones, explains concepts and reviews the evidence |
 | **Codex** | Builds and tests the scoring code, and independently checks the results |
+| **Antigravity** (Google's coding agent) | Implements, debugs, runs CPU checks and updates PRs and handoffs directly via GitHub (separate from the Colab agent) |
 | **Colab agent** (powered by Gemini) | Prepares the Colab notebooks and helps troubleshoot them |
 | **Claude** | Reviews all the work once in a while. Set up the repository and its first plans, and writes documentation and study notes |
 
@@ -100,7 +101,7 @@ These are independent learning projects, not official course enrolment.
 | Phase | What we will do | Status |
 | --- | --- | --- |
 | **0 · Measure** | Build the scoring tools and test four published models | Done as a first, small-scale study |
-| **1 · Data** | Check licences, build the training data pipeline and inspect a pilot of 5,000 to 10,000 samples | [CPU replay](results/phase1a/README.md), [simulated lengths](results/phase1b-fixtures/README.md), [CPU components](results/phase1b-parity/README.md), [preprocessing and loss](results/phase1b-preprocessing/README.md), [review app](results/phase1b-review/README.md) and [pilot safeguards](results/phase1b-pilot/README.md) checked. [Five sources await clearance](results/phase1b-readiness/README.md) |
+| **1 · Data** | Check licences, build the training data pipeline and inspect a pilot of 5,000 to 10,000 samples | [CPU replay](results/phase1a/README.md), [simulated lengths](results/phase1b-fixtures/README.md), [CPU components](results/phase1b-parity/README.md), [preprocessing and loss](results/phase1b-preprocessing/README.md), [random-weight CPU connection](results/phase1b-connection/README.md), [review app](results/phase1b-review/README.md) and [pilot safeguards](results/phase1b-pilot/README.md) checked. [Five sources await clearance](results/phase1b-readiness/README.md) |
 | **2 · Rehearse** | Connect the three parts and test training on a small scale | Not started |
 | **3 · Train** | Train on H100s, only after the rehearsal and a separate budget decision | Not approved yet |
 | **4 · Compare** | Score SmolOCR against the published models and report the gap | Not started |
