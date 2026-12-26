@@ -178,6 +178,14 @@ The new policy kept a 512 square at one tile. All 56 tiles across 16 attempts ma
 
 [Results and reproduction](phase1b-preprocessing/README.md) · [CPU modules](../src/smolocr/preprocessing/) · [Image tests](../tests/test_preprocessing.py) · [Follow one prediction](../notebooks/README.md#which-position-predicts-the-first-answer-token)
 
+## Phase 1B · Can we ask for text without supplying an answer?
+
+Codex built the joined random-weight CPU path and ran the first four stand-in checks: splitting a fictional image into two local tiles added 514 positions (one tag and 256 vectors per tile), and both prompts ended cleanly at the task prefix. Antigravity fixed a padding-side test fixture and one Ruff `B023` warning in `tests/test_connection.py` and verified all nine CPU checks with tiny random weights (`torch 2.16.0+cpu`, `transformers 5.27.1`).
+
+Changing image color shifted next-token scores by **0.3127** and swapping two local tiles shifted them by **0.0016**. In both `fp32` and `bf16`, gradients updated only the adapter and present tag rows while every original vision and decoder weight stayed bitwise identical, prompt-only generation scored only the final position over the 49,152 base tokens, and reloading the adapter/tag checkpoint reproduced identical scores. Full `pytest` (246 passed, 19 expected offline/optional skips) and Ruff passed. Real-tokenizer parity and pretrained weights remain unrun; no accuracy or memory claim follows from random weights.
+
+[Results and reproduction](phase1b-connection/README.md) · [Connection module](../src/smolocr/model/connection.py) · [Connection tests](../tests/test_connection.py) · [How input-only tags work](../notebooks/README.md#why-can-a-model-read-a-tile-tag-but-never-write-one)
+
 ## Where the evidence lives
 
 | Item | Purpose |
@@ -192,6 +200,7 @@ The new policy kept a 512 square at one tile. All 56 tiles across 16 attempts ma
 | [Phase 1B source review](phase1b-readiness/README.md) | Published hashes, mapping gaps, full benchmark exclusion plan and fictional comparison costs |
 | [Phase 1B CPU components](phase1b-parity/README.md) | Pinned hashes, token IDs, tensor checksums, synthetic projector shapes and collator limits |
 | [Phase 1B input contract](phase1b-preprocessing/README.md) | Per-task cap comparisons, tile hashes, full answer counts, rejection reasons and next-token controls |
+| [Phase 1B CPU model connection](phase1b-connection/README.md) | Random-weight CPU forward/backward, tag isolation, visual sensitivity, prompt-only generation and checkpoint reload checks |
 | [Phase 1B guarded rehearsal](phase1b-pilot/README.md) | Fictional attempts, percentiles, CPU limits, resume receipts and full pair log |
 | [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records for inspection only |
 | [Learning log](../docs/learning-log.md) | What changed, what went wrong and what we learned |

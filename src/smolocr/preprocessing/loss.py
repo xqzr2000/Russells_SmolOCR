@@ -12,7 +12,7 @@ from smolocr.preprocessing.sequence import IGNORE, IMAGE_ID, Example
 @dataclass
 class Batch:
     input_ids: torch.Tensor
-    labels: torch.Tensor
+    labels: torch.Tensor | None
     attention_mask: torch.Tensor
 
 
@@ -41,11 +41,11 @@ def collate(examples: list[Example], policy: Policy) -> Batch:
     return Batch(ids, labels, attention)
 
 
-def insert_visual(batch: Batch, embeddings, projected, policy: Policy):
+def insert_visual(batch: Batch, embeddings, projected, policy: Policy, *, width=None):
     """One [tiles, positions, width] tensor per example. Never spill into a neighbor."""
     if (
         len(projected) != len(batch.input_ids)
-        or embeddings.shape != (*batch.input_ids.shape, policy.model["lm_hidden"])
+        or embeddings.shape != (*batch.input_ids.shape, width or policy.model["lm_hidden"])
     ):
         raise ValueError("wrong batch dimensions")
     result = embeddings.clone()
@@ -57,7 +57,7 @@ def insert_visual(batch: Batch, embeddings, projected, policy: Policy):
             or vectors.shape[0] * policy.per_tile != int(mask.sum())
         ):
             raise ValueError("projector and placeholder mismatch")
-        result[i, mask] = vectors.flatten(0, 1)
+        result[i, mask] = vectors.flatten(0, 1).to(embeddings.dtype)
     return result
 
 
@@ -70,6 +70,12 @@ def causal_loss(logits, batch: Batch):
         or labels.shape != batch.attention_mask.shape
     ):
         raise ValueError("logits and labels must share batch and time dimensions")
+    active = prediction_mask(batch)
+    return F.cross_entropy(logits[:, :-1][active].float(), labels[:, 1:][active])
+
+
+def prediction_mask(batch: Batch):
+    labels = batch.labels
     active = labels[:, 1:] != IGNORE
     attended = batch.attention_mask.bool()
     if (
@@ -78,4 +84,4 @@ def causal_loss(logits, batch: Batch):
         or (active & ~(attended[:, :-1] & attended[:, 1:])).any()
     ):
         raise ValueError("missing supervision or target at padding boundary")
-    return F.cross_entropy(logits[:, :-1][active], labels[:, 1:][active])
+    return active

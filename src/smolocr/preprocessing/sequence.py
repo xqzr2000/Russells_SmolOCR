@@ -49,9 +49,8 @@ class Assembler:
     def encode(self, text):
         return tuple(self.tokenizer.encode(text, add_special_tokens=False, truncation=False))
 
-    def assemble(self, image: PreparedImage, answer: str) -> Example:
-        from smolocr.data.validate import validate_target
-
+    def prompt(self, image: PreparedImage) -> tuple[int, ...]:
+        """No reference text or labels, even temporarily."""
         info = image.audit
         task = info["task"]
         if info["policy_sha256"] != self.policy.fingerprint:
@@ -66,6 +65,25 @@ class Assembler:
         ):
             raise ValueError("inconsistent tile order or count")
         prefix = self.prefixes[task]
+        visual = self.markers[MARKERS["image_token"]]
+        placeholders = (visual,) * self.policy.per_tile
+        image_ids = tuple(chain.from_iterable((self.markers[t], *placeholders) for t in tags))
+        context = (self.tokenizer.bos_token_id, *image_ids, *prefix)
+        if len(context) >= self.policy.model["max_seq_len"]:
+            raise ValueError("no room for generation")
+        if context.count(visual) != sum(n for _, n in layout[1::2]):
+            raise ValueError("image placeholders do not match projected positions")
+        return context
+
+    def assemble(self, image: PreparedImage, answer: str) -> Example:
+        from smolocr.data.validate import validate_target
+
+        context = self.prompt(image)
+        info = image.audit
+        task = info["task"]
+        tags = info["tags"]
+        prefix = self.prefixes[task]
+        visual = IMAGE_ID
         audit = {
             "task": task, "policy_sha256": self.policy.fingerprint,
             "image_sha256": info["f32_sha256"], "answer": answer,
@@ -81,10 +99,6 @@ class Assembler:
         except Rejected as error:
             return Example((), (), {**audit, "reason": str(error)})
 
-        visual = self.markers[MARKERS["image_token"]]
-        placeholders = (visual,) * self.policy.per_tile
-        image_ids = tuple(chain.from_iterable((self.markers[t], *placeholders) for t in tags))
-        context = (self.tokenizer.bos_token_id, *image_ids, *prefix)
         supervised = (*target, self.tokenizer.eos_token_id)
         ids = context + supervised
         labels = (IGNORE,) * len(context) + supervised
@@ -93,9 +107,7 @@ class Assembler:
             "bos": 1, "tags": len(tags), "placeholders": ids.count(visual),
             "prefix": len(prefix), "answer": len(target), "eos": 1,
         }
-        if sum(counts.values()) != len(ids) or counts["placeholders"] != sum(
-            n for _, n in layout[1::2]
-        ):
+        if sum(counts.values()) != len(ids):
             raise ValueError("image placeholders do not match projected positions")
         audit.update(
             positions={

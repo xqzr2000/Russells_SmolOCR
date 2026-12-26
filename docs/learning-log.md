@@ -4,6 +4,10 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-25 · Separating prompt construction from model execution
+
+Codex implemented Russell and ChatGPT’s input-only tag design after #37, moved the perceptual hashing import into its caller so text validation runs independently, recorded both metadata-only weight digests, and passed four stand-in checks (missing Torch blocked the model tests in Codex's sandbox). With Russell's approval for CPU-only test dependencies, Antigravity fixed a padding-side policy mismatch in `fixture()` and one Ruff `B023` warning in `tests/test_connection.py` without changing `src/smolocr/`, then verified all nine random-weight CPU checks (`torch 2.16.0+cpu`, `transformers 5.27.1`), full `pytest` (246 passed, 19 expected offline/optional skips), locked `uv` `pytest` (239 passed, 9 skipped), and Ruff on a clean checkout. Real-tokenizer parity and pretrained model bytes remain unverified; USD 0 paid compute.
+
 ## 2026-12-25 · What would break when we connect the model
 
 - Russell asked Claude to review all the work before we connect SigLIP2, the adapter and SmolLM2. [Findings and evidence](../agent-handoff/reviews/2026-12-25-before-connecting-the-model.md). CPU only, with random weights and a stand-in tokenizer.
