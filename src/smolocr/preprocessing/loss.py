@@ -15,6 +15,10 @@ class Batch:
     labels: torch.Tensor | None
     attention_mask: torch.Tensor
 
+    def to(self, device):
+        labels = None if self.labels is None else self.labels.to(device)
+        return Batch(self.input_ids.to(device), labels, self.attention_mask.to(device))
+
 
 def collate(examples: list[Example], policy: Policy) -> Batch:
     if not examples:

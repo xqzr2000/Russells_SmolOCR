@@ -2,43 +2,32 @@
 
 **December 25, 2026 UTC.** Phase 1A CPU replay verified. Russell and ChatGPT's [23 Phase 1B decisions](../docs/PHASE_1B_RESEARCH_PLAN.md) are merged. Codex has tested [simulated sequence accounting](../results/phase1b-fixtures/README.md) on CPU. Codex tested the [fictional review app](../results/phase1b-review/README.md) in Chromium. **Codex reviewed source readiness. All five sources remain blocked.** Codex tested [guarded CPU tooling](../results/phase1b-pilot/README.md) locally with fictional data. **PR 6 is blocked pending readiness and separate approval.** The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is unexecuted and fixture-only. Russell completed the [iPhone check](../results/phase1b-review/README.md#russells-iphone-check) on fictional cards on December 24, 2026, Pacific time: 19 of 20 judgments matched the known answer. Step 1 random-weight CPU model connection is **merged in [PR #38](https://github.com/xqzr2000/Russells_SmolOCR/pull/38) at [006ead8](https://github.com/xqzr2000/Russells_SmolOCR/commit/006ead8)** (implemented by Codex at `f4e12d6`, test-fixture/lint fixed and verified on CPU by Antigravity at `b9bc10a` / `b555da7`). Real-tokenizer parity, pretrained weights, real distributions, rights and training readiness remain open.
 
-## Current assignment — review the Colab-first Step 1 plan
+## Current assignment — review Step 1A and replay on Colab CPU after merge
 
-**Updated December 28, 2026 by ChatGPT, after reviewing live main.** ChatGPT has drafted the documentation-only [Colab-first training readiness plan](../docs/COLAB_FIRST_TRAINING_READINESS_PLAN.md) for Russell to review as a pull request. **No code implementation is authorized until Russell merges the plan.** Everything below the current assignment remains the historical record. Where this section supersedes earlier per-session Colab approval requirements, follow the standing rule below; rights, download/transfer and H100/Modal spending restrictions remain unchanged.
-
-**Where we are.** The vision encoder, adapter and language model are [joined in code](../src/smolocr/model/connection.py) and pass CPU checks with small random weights. SmolOCR has never loaded its real weights, run on a GPU or been trained. There is no training loop: [`modal_apps/train.py`](../modal_apps/train.py) stops with `NotImplementedError`. None of the five real data sources is cleared. H100 spending is USD 0 of USD 350, and Russell expects that budget in January 2027. Russell has standing approval for Colab CPU, T4, L4 and A100 compute (40/80 GB as available); **the limiting factor is hardware availability, not additional per-session authorization**.
+Russell merged the [Colab-first plan in PR #41](https://github.com/xqzr2000/Russells_SmolOCR/pull/41) at [be05260](https://github.com/xqzr2000/Russells_SmolOCR/commit/be05260d06dbfea926541e08cf3b7de5b36b8d0f). Codex implemented Step 1A and ran [targeted CPU checks](../docs/STEP1A_CPU.md) with tiny random weights. The locked suite and independent Colab replay remain open. SmolOCR has never loaded pretrained weights or trained on OCR data. All five sources remain blocked. H100 spend remains USD 0.
 
 ### Colab-first standing execution decision (Russell, December 28, 2026)
 
 - **Pre-approved compute:** Colab CPU, T4, L4 and A100 for scoped SmolOCR development, validation and bounded experiments; no further per-session Colab GPU approval questions. Each experiment still follows a merged plan, records actual runtime and GPU, and has explicit time/steps/sample/memory safeguards. Colab credits/usage are not unlimited; record actual use where available.
 - **Availability fallback:** Prefer A100 for demanding full-size rehearsals; if unavailable, try L4, then T4, with *smaller memory-safe probes*, supported precision and clearly labeled limitations. CPU work can proceed regardless. An L4/T4 substitute does **not** satisfy an A100 full-size acceptance gate by assumption.
 - **Efficiency/roles:** Use Colab (Gemini-assisted) for full tests, synthetic-data generation, model loading, training and resource measurements. Codex writes and debugs focused changes/tests, then independently reviews archived Colab evidence instead of repeatedly reproducing expensive execution with reasoning tokens. Keep a small automatic CPU CI regression check; retain Antigravity's targeted fixes and Claude's periodic review.
-- **Unchanged gates:** The pending planning PR must be approved before new training work. No automatic model/tokenizer downloads, third-party datasets, Drive transfers, H100/Modal spend or full training outside the approved milestone. The earlier phrase “each L4/A100 session needs approval” is superseded **only for Colab compute**.
+- **Unchanged gates:** PR #41 covers scoped CPU engineering and fixture checks only. No automatic model/tokenizer downloads, third-party datasets, Drive transfers, H100/Modal spend or full training outside the approved milestone. The earlier phrase “each L4/A100 session needs approval” is superseded **only for Colab compute**.
 
 ### Whose turn is it
 
 | Turn | Who | Do this | Leave this in the repo |
 | --- | --- | --- | --- |
-| **1. Done** | **ChatGPT** | Draft the [Colab-first Step 1 plan](../docs/COLAB_FIRST_TRAINING_READINESS_PLAN.md) (documentation-only PR; not merged) | Plan plus updated handoff in one PR |
-| **2. Now** | **Russell** | Review and **merge the plan PR if approved**; merging authorizes only scoped CPU engineering/Colab CPU validation | Recorded merge on `main`; no implicit weight downloads or GPU training |
-| **3. After merge** | **Codex** | Implement **1A GPU-ready device handling, bounded generation, training runner and deterministic resume** using tiny CPU weights | Separate code PR, targeted tests; substantial replay on Colab CPU; update handoff |
+| **1. Done** | **ChatGPT and Russell** | Plan merged in #41 | See the [plan](../docs/COLAB_FIRST_TRAINING_READINESS_PLAN.md) |
+| **2. Local checks done** | **Codex** | Step 1A implementation and tiny CPU checks | [Evidence and replay commands](../docs/STEP1A_CPU.md) |
+| **3. Now** | **Russell** | Review and decide whether to merge the Step 1A implementation | Record the exact merge SHA |
+| **3a. After merge** | **Colab agent, then Codex** | Run the locked CPU suite and tiny replay at that SHA, then independently review the export | Keep original logs and hashes. Report skips, failures, environment and limits before acceptance |
 | **4. Parallel with 1A** | **Antigravity** | Implement **1B small read-only CPU scoring CI** | Separate PR showing an intentional scorer failure then a pass; update handoff |
 | **5. After 1A interfaces settle** | **Codex**, with Colab agent | Implement **1C separately reviewable original synthetic-data generator** | Separate PR; bounded Colab CPU generation with split/tag manifest; update handoff |
 | **6. Before real weights** | **Claude**, when Russell requests | Periodic review of current merged code and risk gates | Dated report under `agent-handoff/reviews/` |
 
-### Step 1, work scoped by the proposed plan PR
+### Step 1 status
 
-Step 1 implementation and deterministic proofs are CPU-only; substantial tests may run on pre-approved **Colab CPU** rather than consuming Codex compute. No pretrained weights, real-source data or GPU are required for this step. Later Colab GPU use is already approved as a resource, but does not bypass the step's acceptance gates or separately required download permission.
-
-**1A. Make the model code ready for a GPU.** From reading the code at `cc69b11`:
-
-- `Connection.project`, `hidden` and `next_scores` create CPU tensors and never move them to the model's device.
-- `generate_one` returns one token. Scoring needs full answers with a stop rule and a length limit.
-- Training needs a loop with fixed limits on steps and time, checkpoints, resume, and a log of loss, time and peak memory. Saving must cover the optimizer, random state and data position.
-- The current optimizer is plain SGD, chosen for the CPU proofs. Decide what the L4 run should use.
-- *Done when:* a small random-weight run stops, resumes and reaches the same result as an uninterrupted run on CPU, and the device handling has a test.
-
-**1B. Run the tests automatically on every PR.** The repo has no GitHub Actions. Keep it small: one CPU workflow that protects our results, with no secrets and no private files. *Done when:* a deliberately broken scorer fails the check and the fixed one passes.
+The [runner](../src/smolocr/model/runner.py) updates only the adapter and spatial tags. The [decoder](../src/smolocr/model/connection.py) accepts an image with its task and a token limit. CPU restart parity is verified locally. GPU operation, real-tokenizer parity and OCR quality remain unverified. The separate CI and generator assignments above are still open. No pretrained run or spending is authorized.
 
 ### The order after step 1
 
