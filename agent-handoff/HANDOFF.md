@@ -12,12 +12,11 @@
 
 | Turn | Who | Do this | Leave this in the repo |
 | --- | --- | --- | --- |
-| **1. Now** | **ChatGPT**, with Russell | Write one plan PR for the three step 1 work items below | The plan in `docs/`, and this table updated |
+| **1. Now** | **ChatGPT**, with Russell | Write one plan PR for the two step 1 work items below | The plan in `docs/`, and this table updated |
 | 2 | Russell | Review and merge the plan | The merge is the go-ahead for its CPU work only |
 | 3 | Codex | Build 1A, the GPU-ready code | A PR with tests, evidence and this table updated |
-| 4 | Antigravity | Build 1B, the automatic checks. It can run beside 1A | A PR with one shown failure and one pass |
-| 5 | Russell, with ChatGPT explaining | Do 1C, the SQL block | Queries and results in a PR |
-| 6 | Claude, when Russell asks | Review before the first L4 session | A dated file in [`reviews/`](reviews/README.md) |
+| 4 | Antigravity | Build 1B, the small automatic check. It can run beside 1A | A PR with one shown failure and one pass |
+| 5 | Claude, when Russell asks | Review before the first L4 session | A dated file in [`reviews/`](reviews/README.md) |
 
 ### Step 1, the work to plan now
 
@@ -31,22 +30,22 @@ All of it runs on CPU. It needs no weights, real data, Colab or spending.
 - The current optimizer is plain SGD, chosen for the CPU proofs. Decide what the L4 run should use.
 - *Done when:* a small random-weight run stops, resumes and reaches the same result as an uninterrupted run on CPU, and the device handling has a test.
 
-**1B. Run the tests automatically on every PR.** The repo has no GitHub Actions. Use CPU only, with no secrets and no private files. *Done when:* a deliberately broken scorer fails the check and the fixed one passes.
-
-**1C. Query the baseline results with SQL.** Load [`scores.csv`](../results/phase0b/scores.csv) into DuckDB. It has one row per image and model, with no model answers. Filter on `scoring`, because 50 answers appear twice. *Done when:* the queries reproduce the [published table](../results/phase0b/README.md#original-scores-reproduced-from-raw-predictions). Russell writes the queries first, and agents review afterwards. The plan should give the questions, not the answers.
+**1B. Run the tests automatically on every PR.** The repo has no GitHub Actions. Keep it small: one CPU workflow that protects our results, with no secrets and no private files. *Done when:* a deliberately broken scorer fails the check and the fixed one passes.
 
 ### The order after step 1
 
-Each model step has a small practice block beside it. The blocks are for learning, and they use the project's own results. This remains a learning project, not an OCR product.
+The model work is the project. Statistics sits beside it, because we need to know whether a gap between scores is real or could be luck.
 
-| Step | Model work | Compute | Practice block | Move on when |
-| --- | --- | --- | --- | --- |
-| 1 | GPU-ready code | CPU | Automatic checks, SQL | The three items above are done |
-| 2 | Load the real weights and run one image | L4 | Log each GPU run in the same database | Memory and speed are measured |
-| 3 | Overfit a few dozen examples, then train only the adapter and tags | L4 | Statistics: confidence intervals and paired comparisons | It reads unseen generated images better than the untrained adapter |
-| 4 | Rehearse full fine-tuning, 360M first, then 1.7B | A100-40GB | One dashboard page and a one-page briefing | It survives a stop and resume, and fits in memory |
-| 5 | Score SmolOCR on the same 50 images | L4 | An agent that triages failed tables, tested on the 34 diagnosed cases | The fifth model is in the results |
-| 6 | Short H100 timing test, then a separate training decision | H100, locked | The scoring tool as a small Docker service | Russell approves the cost |
+| Step | Model work | Compute | Move on when |
+| --- | --- | --- | --- |
+| 1 | GPU-ready code and a small automatic check | CPU | Both items above are done |
+| 2 | Load the real weights and run one image | L4 | Memory and speed are measured |
+| 3 | Overfit a few dozen examples, then train only the adapter and tags | L4 | It reads unseen generated images better than the untrained adapter |
+| 4 | Rehearse full fine-tuning, 360M first, then 1.7B | A100-40GB | It survives a stop and resume, and fits in memory |
+| 5 | Score SmolOCR on the same 50 images | L4 | The gap to the baselines is reported with its uncertainty |
+| 6 | Short H100 timing test, then a separate training decision | H100, locked | Russell approves the cost |
+
+**Statistics, any time before step 5.** Use [`scores.csv`](../results/phase0b/scores.csv), which has one row per image and model, and no model answers. Filter on `scoring`, because 50 answers appear twice. Start with one question: PaddleOCR-VL-1.6 averaged 0.9438 on tables and the older version 0.7873, on the same 17 tables. Is that gap real or could it be luck, and how many tables would settle it? Russell works through it first with ChatGPT explaining, and agents check the arithmetic afterwards.
 
 T4 lacks native bf16 support, so keep it to small side jobs. Before step 4, fix the preprocessing `Policy`, which rejects the 360M model ([review finding](reviews/2026-12-25-before-connecting-the-model.md#can-wait)).
 
