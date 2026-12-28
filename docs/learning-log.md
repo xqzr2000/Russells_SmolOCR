@@ -4,6 +4,16 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-28 · Can an interrupted update sequence be reproduced?
+
+- After Russell merged [PR #41](https://github.com/xqzr2000/Russells_SmolOCR/pull/41), Codex built a [bounded CPU replay](STEP1A_CPU.md) with random backbones and solid-color tiles.
+- One run took three steps. A second stopped after the first and restored into a fresh model. The final adapter, tag rows, optimizer states and next-token scores matched exactly.
+- The first image used two local tags. The next two used only the overview. The local rows stayed fixed on those later steps because their optimizer has neither momentum nor weight decay.
+- Two unequal answer lengths also exposed a useful test. Weighting the loss by supervised tokens made accumulated gradients agree with a combined batch within tolerance.
+- The exercise checks how the code handles interruptions. The color blocks contain no writing and give no OCR accuracy evidence.
+- Next comes review and a locked Colab CPU replay at the merged SHA. No GPU, asset downloads or paid compute.
+
+
 ## 2026-12-28 · What we can do before the H100 budget
 
 - Russell has Colab compute but no H100 budget yet. Claude checked `main` at `cc69b11` and found that code and cleared data hold us back, not compute. The joined model cannot run on a GPU yet, and there is no training loop.

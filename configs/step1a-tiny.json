@@ -1,0 +1,12 @@
+{
+  "max_steps": 3,
+  "max_wall_seconds": 120,
+  "max_examples": 3,
+  "max_seq_len": 4096,
+  "batch_size": 1,
+  "accumulation": 1,
+  "seed": 7,
+  "max_new_tokens": 8,
+  "checkpoint_interval": 1,
+  "checkpoint_path": "checkpoints/step1a-tiny.pt"
+}
