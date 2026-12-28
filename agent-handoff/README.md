@@ -65,6 +65,6 @@ Not every step needs a GPU. A model download or A100 session requires Russell's 
 
 Keep one **original executed notebook** and, if changed, a clearly named **reviewed/corrected edition** with an explanation of every material adjustment. Include model IDs/revisions, exact source commit, dataset/crop manifest hash, commands, environment, output logs, failures, and whether a claim is measured or estimated. Do not silently edit the original output to make a run appear to pass.
 
-For a new session an agent should read [`AGENTS.md`](../AGENTS.md) and the [current handoff](HANDOFF.md), then verify live `main` and open PRs. After a substantive change, update `HANDOFF.md` and [the learning log](../docs/learning-log.md) in the same PR as relevant.
+To start a session, Russell tells an agent **"Continue SmolOCR"**. The agent reads [`AGENTS.md`](../AGENTS.md) and the [turn table](HANDOFF.md#whose-turn-is-it), then verifies live `main` and open PRs. [Work passes through the repo](../AGENTS.md#pass-work-through-the-repo-not-through-russell), so Russell does not carry text between agents. After a substantive change, update `HANDOFF.md` and [the learning log](../docs/learning-log.md) in the same PR as relevant.
 
 The Qwen4 repository is a [reference case study](https://github.com/xqzr2000/Qwen4-35B-A3B-Colab-A100/tree/main/agent-handoff), not evidence that SmolOCR has completed any corresponding runs.

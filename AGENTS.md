@@ -27,6 +27,18 @@ All changes go through PRs; **never push directly to `main` or merge without Rus
 - Write for readers with basic programming skills and limited ML experience. Help employers and recruiters see Russell's learning through real decisions, trade-offs and checks. Credit the actual operator, implementer and reviewer. Follow the [writing conventions](docs/WRITING_CONVENTIONS.md).
 - Russell reviews and merges. Periodic editorial review with ChatGPT follows the merge. Routine PRs can proceed without waiting for that discussion. The agent completing a milestone updates the handoff with the evidence and the next unresolved question.
 
+## Pass work through the repo, not through Russell
+
+Russell should not have to copy text between agents. A session starts when Russell says **"Continue SmolOCR"**.
+
+1. **Start.** Read this file and the [current assignment](agent-handoff/HANDOFF.md#next-discussion-with-chatgpt). Check live `main` and open PRs. If the turn table names you, do that work. If it names someone else, tell Russell whose turn it is and stop.
+2. **Finish.** Put your output in the repo through a PR. In the same PR, update the turn table so the next agent can begin from the file alone. Do not end with a prompt for Russell to paste.
+3. **Ask once.** Write questions for Russell in the PR description, each with a recommendation. When Russell answers, record the decision and date in the handoff's decision table.
+4. **Approve.** Merging a plan approves its CPU work. Downloads, GPU sessions, spending, data sources and transfers still need Russell's explicit yes, recorded in that table. An agent never marks its own request as approved.
+5. **Keep private things out.** The repo is public. Model answers on benchmark images, benchmark text and images, and personal details stay out. Share checksums and scores instead.
+
+If you cannot open a PR, say so plainly and give Russell one file to commit.
+
 ## Plan → execute → independent review → merge
 
 1. Russell and ChatGPT agree on a precise milestone: hypothesis, control, dataset, output schema, exit criteria, hard stop, costs, and risks. Codex or Antigravity checks/implements as assigned. Russell merges the plan PR before experiments.

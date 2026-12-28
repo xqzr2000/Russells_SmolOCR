@@ -2,7 +2,74 @@
 
 **December 25, 2026 UTC.** Phase 1A CPU replay verified. Russell and ChatGPT's [23 Phase 1B decisions](../docs/PHASE_1B_RESEARCH_PLAN.md) are merged. Codex has tested [simulated sequence accounting](../results/phase1b-fixtures/README.md) on CPU. Codex tested the [fictional review app](../results/phase1b-review/README.md) in Chromium. **Codex reviewed source readiness. All five sources remain blocked.** Codex tested [guarded CPU tooling](../results/phase1b-pilot/README.md) locally with fictional data. **PR 6 is blocked pending readiness and separate approval.** The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is unexecuted and fixture-only. Russell completed the [iPhone check](../results/phase1b-review/README.md#russells-iphone-check) on fictional cards on December 24, 2026, Pacific time: 19 of 20 judgments matched the known answer. Step 1 random-weight CPU model connection is **merged in [PR #38](https://github.com/xqzr2000/Russells_SmolOCR/pull/38) at [006ead8](https://github.com/xqzr2000/Russells_SmolOCR/commit/006ead8)** (implemented by Codex at `f4e12d6`, test-fixture/lint fixed and verified on CPU by Antigravity at `b9bc10a` / `b555da7`). Real-tokenizer parity, pretrained weights, real distributions, rights and training readiness remain open.
 
-## Next step — post-Step 1 planning and workflow alignment (PR #38 merged)
+## Next discussion with ChatGPT
+
+**Updated December 28, 2026 by Claude.** This section is the current assignment. Everything below it is the record that led here. If the two disagree, this section wins, except that nothing here relaxes a rights, download or spending rule.
+
+**Where we are.** The vision encoder, adapter and language model are [joined in code](../src/smolocr/model/connection.py) and pass CPU checks with small random weights. SmolOCR has never loaded its real weights, run on a GPU or been trained. There is no training loop: [`modal_apps/train.py`](../modal_apps/train.py) stops with `NotImplementedError`. None of the five real data sources is cleared. H100 spending is USD 0 of USD 350, and Russell expects that budget in January 2027. Until then Russell has Colab compute for T4, L4 and A100.
+
+### Whose turn is it
+
+| Turn | Who | Do this | Leave this in the repo |
+| --- | --- | --- | --- |
+| **1. Now** | **ChatGPT**, with Russell | Write one plan PR for the two step 1 work items below | The plan in `docs/`, and this table updated |
+| 2 | Russell | Review and merge the plan | The merge is the go-ahead for its CPU work only |
+| 3 | Codex | Build 1A, the GPU-ready code | A PR with tests, evidence and this table updated |
+| 4 | Antigravity | Build 1B, the small automatic check. It can run beside 1A | A PR with one shown failure and one pass |
+| 5 | Claude, when Russell asks | Review before the first L4 session | A dated file in [`reviews/`](reviews/README.md) |
+
+### Step 1, the work to plan now
+
+All of it runs on CPU. It needs no weights, real data, Colab or spending.
+
+**1A. Make the model code ready for a GPU.** From reading the code at `cc69b11`:
+
+- `Connection.project`, `hidden` and `next_scores` create CPU tensors and never move them to the model's device.
+- `generate_one` returns one token. Scoring needs full answers with a stop rule and a length limit.
+- Training needs a loop with fixed limits on steps and time, checkpoints, resume, and a log of loss, time and peak memory. Saving must cover the optimizer, random state and data position.
+- The current optimizer is plain SGD, chosen for the CPU proofs. Decide what the L4 run should use.
+- *Done when:* a small random-weight run stops, resumes and reaches the same result as an uninterrupted run on CPU, and the device handling has a test.
+
+**1B. Run the tests automatically on every PR.** The repo has no GitHub Actions. Keep it small: one CPU workflow that protects our results, with no secrets and no private files. *Done when:* a deliberately broken scorer fails the check and the fixed one passes.
+
+### The order after step 1
+
+The model work is the project. Statistics sits beside it, because we need to know whether a gap between scores is real or could be luck.
+
+| Step | Model work | Compute | Move on when |
+| --- | --- | --- | --- |
+| 1 | GPU-ready code and a small automatic check | CPU | Both items above are done |
+| 2 | Load the real weights and run one image | L4 | Memory and speed are measured |
+| 3 | Overfit a few dozen examples, then train only the adapter and tags | L4 | It reads unseen generated images better than the untrained adapter |
+| 4 | Rehearse full fine-tuning, 360M first, then 1.7B | A100-40GB | It survives a stop and resume, and fits in memory |
+| 5 | Score SmolOCR on the same 50 images | L4 | The gap to the baselines is reported with its uncertainty |
+| 6 | Short H100 timing test, then a separate training decision | H100, locked | Russell approves the cost |
+
+**Statistics, any time before step 5.** Use [`scores.csv`](../results/phase0b/scores.csv), which has one row per image and model, and no model answers. Filter on `scoring`, because 50 answers appear twice. Start with one question: PaddleOCR-VL-1.6 averaged 0.9438 on tables and the older version 0.7873, on the same 17 tables. Is that gap real or could it be luck, and how many tables would settle it? Russell works through it first with ChatGPT explaining, and agents check the arithmetic afterwards.
+
+T4 lacks native bf16 support, so keep it to small side jobs. Before step 4, fix the preprocessing `Policy`, which rejects the 360M model ([review finding](reviews/2026-12-25-before-connecting-the-model.md#can-wait)).
+
+### What Russell has decided
+
+| Request | Status |
+| --- | --- |
+| Train the adapter first on simple images we generate ourselves | **Yes**, December 28, 2026. This settles the data choice, not a training run. Use text, tables and formulas we make, with no outside passages |
+| Publish the per-image scores without model answers | **Yes**, December 28, 2026 |
+| Download the pretrained weights, about 8.0 GB, before step 2 | Not asked yet |
+| Any L4 or A100 session | Not asked yet. Each needs its own time limit |
+| Any real data source, Drive transfer or H100 use | Not approved |
+
+Generated images can show that the model learns. They cannot show that it reads real documents.
+
+### Questions for ChatGPT and Russell to settle in the plan
+
+1. What should the generated set contain, how large is it, and which part is held out? It must include split images, so that the tile tags train.
+2. Which optimizer and limits should the first L4 run use?
+3. Is 1A one PR, or two with generation separate from training?
+
+## Step 1 connection record (PRs #37 and #38, merged)
+
+The order table in this record used an earlier numbering. Use the [current order](#the-order-after-step-1).
 
 [PR #37](https://github.com/xqzr2000/Russells_SmolOCR/pull/37) merged at [3cc47be](https://github.com/xqzr2000/Russells_SmolOCR/commit/3cc47bef777cb8748e2c91077e75247a0f585746) and [PR #38](https://github.com/xqzr2000/Russells_SmolOCR/pull/38) merged at [006ead8](https://github.com/xqzr2000/Russells_SmolOCR/commit/006ead8). [Step 1 CPU evidence](../results/phase1b-connection/README.md) is accepted on `main`: **9/9 connection tests passed** (0 skipped, `torch 2.16.0+cpu`, `transformers 5.27.1`), **246/265 full CPU `pytest` passed** (19 expected offline/optional skips), **239/248 locked `uv` `pytest` passed** (9 skips), and **`ruff check .` passed**. **No Step 2+ plan, GPU run, or model-weight download is approved yet.**
 
@@ -91,7 +158,7 @@ Use the [private setup and checklist](../marimo/README.md) on fictional examples
 
 ## Exact next assignment — Phase 1B PR 6 is gated
 
-**This section covers the real-data pilot only.** The project's next step is [connecting the model on CPU](#next-discussion-with-chatgpt).
+**This section covers the real-data pilot only.** The project's next step is the [current assignment](#next-discussion-with-chatgpt).
 
 **First check for new decisions or evidence.** Read [AGENTS.md](../AGENTS.md), [the plan §B](../docs/PHASE_1B_RESEARCH_PLAN.md), [ledger](../docs/DATA_SOURCE_LEDGER.md), [readiness review](../results/phase1b-readiness/README.md) and [rehearsal](../results/phase1b-pilot/README.md) on current main. Verify open PRs and local changes. Check whether Russell has provided an original authorized run or approved a narrower scope since this handoff. No real input is authorized in this revision.
 
@@ -113,7 +180,7 @@ Use the [private setup and checklist](../marimo/README.md) on fictional examples
 | **5** | Codex, Gemini Colab support | Local guarded CPU fixtures verified, unexecuted notebook, real inputs disabled |
 | **6A** | Codex, Russell reviewed | Pinned CPU components checked on fictional cases; PR #31 merged | 
 | **6B** | Codex, Russell reviewed | CPU geometry, normalization, separate segments, 2×2 connector and shifted loss checked on fictional inputs in merged PR #33 |
-| **Next** | ChatGPT and Russell plan, Codex builds | [CPU-only model connection](#next-discussion-with-chatgpt), separate from the real-data items below. Plan not written |
+| **Next** | ChatGPT and Russell plan | CPU connection merged in #38. The [current assignment](#next-discussion-with-chatgpt) follows, separate from the real-data items below |
 | **6** | Russell Colab operator, Codex independent reviewer | Blocked until readiness and approval, then original evidence and audit |
 | **7** | Separately approved team workflow | 5k–10k attempted expanded study and independent audit; may split implementation/results |
 

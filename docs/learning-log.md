@@ -4,6 +4,15 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-28 · What we can do before the H100 budget
+
+- Russell has Colab compute but no H100 budget yet. Claude checked `main` at `cc69b11` and found that code and cleared data hold us back, not compute. The joined model cannot run on a GPU yet, and there is no training loop.
+- Russell chose to train the adapter first on simple images we generate ourselves. That avoids waiting for source permissions. It can show that the model learns, not that it reads real documents.
+- Russell shared the private Phase 0B run folder. All 19 files matched the committed checksums. Claude exported [per-image scores](../results/phase0b/scores.csv) without any model answers, and tests confirm they reproduce the audited averages.
+- Russell asked for less copying and pasting between agents. The [handoff](../agent-handoff/HANDOFF.md#whose-turn-is-it) now has a turn table, and [AGENTS.md](../AGENTS.md#pass-work-through-the-repo-not-through-russell) says how to pass work through the repo.
+- No GPU, model downloads or paid compute.
+- **Next:** ChatGPT plans step 1 with Russell.
+
 ## 2026-12-25 · Separating prompt construction from model execution
 
 Codex implemented Russell and ChatGPT’s input-only tag design after #37, moved the perceptual hashing import into its caller so text validation runs independently, recorded both metadata-only weight digests, and passed four stand-in checks (missing Torch blocked the model tests in Codex's sandbox). With Russell's approval for CPU-only test dependencies, Antigravity fixed a padding-side policy mismatch in `fixture()` and one Ruff `B023` warning in `tests/test_connection.py` without changing `src/smolocr/`, then verified all nine random-weight CPU checks (`torch 2.16.0+cpu`, `transformers 5.27.1`), full `pytest` (246 passed, 19 expected offline/optional skips), locked `uv` `pytest` (239 passed, 9 skipped), and Ruff on a clean checkout. Real-tokenizer parity and pretrained model bytes remain unverified; USD 0 paid compute.
