@@ -4,15 +4,22 @@
 
 ## Next discussion with ChatGPT
 
-**Updated December 28, 2026 by Claude.** This section is the current assignment. Everything below it is the record that led here. If the two disagree, this section wins, except that nothing here relaxes a rights, download or spending rule.
+**Updated December 28, 2026 by Claude; Colab authorization and execution preference added from Russell's December 28 decision.** This section is the current assignment. Everything below it is the historical record. Where this section supersedes earlier per-session Colab approval requirements, follow the standing rule below; rights, download/transfer and H100/Modal spending restrictions remain unchanged.
 
-**Where we are.** The vision encoder, adapter and language model are [joined in code](../src/smolocr/model/connection.py) and pass CPU checks with small random weights. SmolOCR has never loaded its real weights, run on a GPU or been trained. There is no training loop: [`modal_apps/train.py`](../modal_apps/train.py) stops with `NotImplementedError`. None of the five real data sources is cleared. H100 spending is USD 0 of USD 350, and Russell expects that budget in January 2027. Until then Russell has Colab compute for T4, L4 and A100.
+**Where we are.** The vision encoder, adapter and language model are [joined in code](../src/smolocr/model/connection.py) and pass CPU checks with small random weights. SmolOCR has never loaded its real weights, run on a GPU or been trained. There is no training loop: [`modal_apps/train.py`](../modal_apps/train.py) stops with `NotImplementedError`. None of the five real data sources is cleared. H100 spending is USD 0 of USD 350, and Russell expects that budget in January 2027. Russell has standing approval for Colab CPU, T4, L4 and A100 compute (40/80 GB as available); **the limiting factor is hardware availability, not additional per-session authorization**.
+
+### Colab-first standing execution decision (Russell, December 28, 2026)
+
+- **Pre-approved compute:** Colab CPU, T4, L4 and A100 for scoped SmolOCR development, validation and bounded experiments; no further per-session Colab GPU approval questions. Each experiment still follows a merged plan, records actual runtime and GPU, and has explicit time/steps/sample/memory safeguards. Colab credits/usage are not unlimited; record actual use where available.
+- **Availability fallback:** Prefer A100 for demanding full-size rehearsals; if unavailable, try L4, then T4, with *smaller memory-safe probes*, supported precision and clearly labeled limitations. CPU work can proceed regardless. An L4/T4 substitute does **not** satisfy an A100 full-size acceptance gate by assumption.
+- **Efficiency/roles:** Use Colab (Gemini-assisted) for full tests, synthetic-data generation, model loading, training and resource measurements. Codex writes and debugs focused changes/tests, then independently reviews archived Colab evidence instead of repeatedly reproducing expensive execution with reasoning tokens. Keep a small automatic CPU CI regression check; retain Antigravity's targeted fixes and Claude's periodic review.
+- **Unchanged gates:** The pending planning PR must be approved before new training work. No automatic model/tokenizer downloads, third-party datasets, Drive transfers, H100/Modal spend or full training outside the approved milestone. The earlier phrase “each L4/A100 session needs approval” is superseded **only for Colab compute**.
 
 ### Whose turn is it
 
 | Turn | Who | Do this | Leave this in the repo |
 | --- | --- | --- | --- |
-| **1. Now** | **ChatGPT**, with Russell | Write one plan PR for the two step 1 work items below | The plan in `docs/`, and this table updated |
+| **1. Now** | **ChatGPT**, with Russell | Write the Colab-first plan PR for step 1A (GPU-ready code) and step 1B (small CI), including dataset-generator/trainer boundaries and bounded L4/A100/T4 readiness | The plan in `docs/`, and this table updated |
 | 2 | Russell | Review and merge the plan | The merge is the go-ahead for its CPU work only |
 | 3 | Codex | Build 1A, the GPU-ready code | A PR with tests, evidence and this table updated |
 | 4 | Antigravity | Build 1B, the small automatic check. It can run beside 1A | A PR with one shown failure and one pass |
@@ -20,7 +27,7 @@
 
 ### Step 1, the work to plan now
 
-All of it runs on CPU. It needs no weights, real data, Colab or spending.
+Step 1 implementation and deterministic proofs are CPU-only; substantial tests may run on pre-approved **Colab CPU** rather than consuming Codex compute. No pretrained weights, real-source data or GPU are required for this step. Later Colab GPU use is already approved as a resource, but does not bypass the step's acceptance gates or separately required download permission.
 
 **1A. Make the model code ready for a GPU.** From reading the code at `cc69b11`:
 
@@ -38,12 +45,12 @@ The model work is the project. Statistics sits beside it, because we need to kno
 
 | Step | Model work | Compute | Move on when |
 | --- | --- | --- | --- |
-| 1 | GPU-ready code and a small automatic check | CPU | Both items above are done |
-| 2 | Load the real weights and run one image | L4 | Memory and speed are measured |
-| 3 | Overfit a few dozen examples, then train only the adapter and tags | L4 | It reads unseen generated images better than the untrained adapter |
-| 4 | Rehearse full fine-tuning, 360M first, then 1.7B | A100-40GB | It survives a stop and resume, and fits in memory |
-| 5 | Score SmolOCR on the same 50 images | L4 | The gap to the baselines is reported with its uncertainty |
-| 6 | Short H100 timing test, then a separate training decision | H100, locked | Russell approves the cost |
+| 1 | GPU-ready code and a small automatic check | CPU, prefer Colab for larger suites | Both items above are done |
+| 2 | Load the real weights and run one image | Colab A100/L4; T4 reduced probe if needed | Memory and speed measured on the actual hardware after separate weight-download approval |
+| 3 | Overfit a few dozen generated examples, then train only adapter and tags | Colab A100/L4; bounded T4 fallback | It reads unseen generated images better than the untrained adapter |
+| 4 | Rehearse full fine-tuning, 360M first, then 1.7B | Colab A100 preferred; L4/T4 can run *limited* rehearsal only | Full-size configuration survives stop/resume and fits on the hardware actually tested |
+| 5 | Score SmolOCR on the same 50 images | Colab A100/L4; T4 if feasible | Gap to baselines reported with uncertainty and hardware recorded |
+| 6 | Short H100 timing test, then a separate training decision | H100/Modal, locked | Russell separately approves cost |
 
 **Statistics, any time before step 5.** Use [`scores.csv`](../results/phase0b/scores.csv), which has one row per image and model, and no model answers. Filter on `scoring`, because 50 answers appear twice. Start with one question: PaddleOCR-VL-1.6 averaged 0.9438 on tables and the older version 0.7873, on the same 17 tables. Is that gap real or could it be luck, and how many tables would settle it? Russell works through it first with ChatGPT explaining, and agents check the arithmetic afterwards.
 
@@ -56,8 +63,9 @@ T4 lacks native bf16 support, so keep it to small side jobs. Before step 4, fix 
 | Train the adapter first on simple images we generate ourselves | **Yes**, December 28, 2026. This settles the data choice, not a training run. Use text, tables and formulas we make, with no outside passages |
 | Publish the per-image scores without model answers | **Yes**, December 28, 2026 |
 | Download the pretrained weights, about 8.0 GB, before step 2 | Not asked yet |
-| Any L4 or A100 session | Not asked yet. Each needs its own time limit |
-| Any real data source, Drive transfer or H100 use | Not approved |
+| Colab CPU/T4/L4/A100 sessions | **Standing pre-approval**, December 28, 2026. No repeated session requests; runs remain bounded and evidence logged, with fallback A100 → L4 → T4 on availability |
+| Model/dataset downloads and Drive transfers | **Separately gated** even when Colab compute is pre-approved |
+| Any real data source or H100/Modal use | Not approved; H100/Modal requires an explicit separate spending decision |
 
 Generated images can show that the model learns. They cannot show that it reads real documents.
 
