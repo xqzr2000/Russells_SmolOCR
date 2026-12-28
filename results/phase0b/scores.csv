@@ -1,0 +1,251 @@
+model,image_id,task,scoring,scorable,ned,teds,teds_s,failure
+paddleocr_vl,newspaper_USAToday-2025-01-08@magazinesclubnew_page_012.png#11,text,original,1,0.002531645569620253,,,
+paddleocr_vl,newspaper_5e266dfd9c498cab274e12a7b4a75755_1.jpg#40,text,original,1,0.27,,,
+paddleocr_vl,yanbaopptmerge_3aa9b6677e17fd012b0a7a230b9f18db.pdf_1327.jpg#9,text,original,1,0.0,,,
+paddleocr_vl,newspaper_5e266dfd9c498cab274e12a7b4a75755_2.jpg#16,text,original,1,0.019021739130434784,,,
+paddleocr_vl,newspaper_0edcd83c195557b43279fa73edaa59aa_1.jpg#3,text,original,1,0.026402640264026403,,,
+paddleocr_vl,color_textbook_zhonggaokao_小学_KET听说读写逐项突破_KET听说读写逐项突破之轻松搞定KET写作25分 【10讲 褚连一】_第08讲第八课写作Part8训练_第八课写作Part8训练_page_003.png#5,text,original,1,0.0,,,
+paddleocr_vl,newspaper_USAToday-2025-01-08@magazinesclubnew_page_024.png#37,text,original,1,0.0,,,
+paddleocr_vl,magazine_TheEconomist.2023.12.16_page_019.png#8,text,original,1,0.006172839506172839,,,
+paddleocr_vl,book_en_国外数学教材-数论-Melvyn B. Nathanson—Elementary Methods in Number Theory_0085.png#2,text,original,1,0.0,,,
+paddleocr_vl,PPT_BaharMartonosi_page_007.png#6,text,original,1,0.038461538461538464,,,
+paddleocr_vl,scihub_ijop.12033.pdf_5.jpg#0,text,original,1,0.006220839813374806,,,
+paddleocr_vl,newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_15.jpg#6,text,original,1,0.020499108734402853,,,
+paddleocr_vl,magazine_TheEconomist.2023.12.23_page_104.png#11,text,original,1,0.0,,,
+paddleocr_vl,book_en_搬书匠-3473-Reactive Programming with RxJS-2015-英文版_page_021.png#9,text,original,1,0.007575757575757576,,,
+paddleocr_vl,exam_paper_en-file-putnam-archive_1994_Problems_1994_page_001.png#23,text,original,1,0.10714285714285714,,,
+paddleocr_vl,newspaper_The Wall Street Journal - 2025-01-08@magazinesclubnew_page_018.png#177,text,original,1,0.0,,,
+paddleocr_vl,exam_paper_en-file-putnam-archive_1997_Solutions_1997s_page_002.png#21,text,original,1,0.13486005089058525,,,
+paddleocr_vl,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#34,table,original,1,,0.4055174012106787,1.0,
+paddleocr_vl,color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_076.png#4,table,original,1,,0.975,1.0,
+paddleocr_vl,docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg#8,table,original,1,,0.9833333333333333,0.9857142857142858,
+paddleocr_vl,magazine_TheEconomist.2024.02.24_page_076.png#6,table,original,1,,0.9861111111111112,1.0,
+paddleocr_vl,docstructbench_llm-raw-scihub-o.O-bf03175144.pdf_4.jpg#11,table,original,1,,0.6565929565929567,1.0,
+paddleocr_vl,PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png#1,table,original,1,,0.9322814139728767,1.0,
+paddleocr_vl,scihub_iccwamtip51612.2020.9317329.pdf_4.jpg#4,table,original,1,,1.0,1.0,
+paddleocr_vl,jiaocaineedrop_jiaocai_needrop_en_397.jpg#0,table,original,1,,0.32499999999999996,0.32499999999999996,
+paddleocr_vl,notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg#2,table,original,1,,0.9363636363636364,1.0,
+paddleocr_vl,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg#8,table,original,1,,1.0,1.0,
+paddleocr_vl,docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg#13,table,original,1,,0.5431677018633541,0.65,
+paddleocr_vl,newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png#31,table,original,1,,0.96,1.0,
+paddleocr_vl,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg#17,table,original,1,,0.6688881389332593,0.9772727272727273,
+paddleocr_vl,jiaocaineedrop_chap02.pdf_16.jpg#23,table,original,1,,1.0,1.0,
+paddleocr_vl,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#493,table,original,1,,0.32246107745423747,0.5,
+paddleocr_vl,jiaocaineedrop_jiaocai_needrop_en_854.jpg#2,table,original,1,,0.9835952113729891,1.0,
+paddleocr_vl,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#482,table,original,1,,0.70625,1.0,
+paddleocr_vl,jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.jpg#8,formula,original,1,0.3557692307692308,,,
+paddleocr_vl,exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006.png#23,formula,original,1,0.3813559322033898,,,
+paddleocr_vl,jiaocaineedrop_chem-203343.pdf_121.jpg#9,formula,original,1,0.5,,,
+paddleocr_vl,book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png#6,formula,original,1,0.3142857142857143,,,
+paddleocr_vl,exam_paper_en-file-putnam-archive_2000_Solutions_2000s_page_003.png#4,formula,original,1,0.47058823529411764,,,
+paddleocr_vl,exam_paper_en-file-putnam-archive_1999_Solutions_1999s_page_001.png#16,formula,original,1,0.39814814814814814,,,
+paddleocr_vl,PPT_ch7_page_020.png#15,formula,original,1,0.7733333333333333,,,
+paddleocr_vl,"book_en_国外数学教材-An Excursion through Elementary Mathematics（初等数学漫游）-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0242.png#6",formula,original,1,0.25092250922509224,,,
+paddleocr_vl,exam_paper_en-file-putnam-archive_2004_Solutions_2004s_page_004.png#2,formula,original,1,0.3669724770642202,,,
+paddleocr_vl,book_en_6.Complex.Analysis.-.Elias.M..Stein_page_205.png#15,formula,original,1,0.3106267029972752,,,
+paddleocr_vl,exam_paper_en-file-putnam-archive_1991_Problems_1991_page_001.png#23,formula,original,1,0.05952380952380952,,,
+paddleocr_vl,book_zh_CNASGL0072018_extracted_page_48.png#11,formula,original,1,0.6258503401360545,,,
+paddleocr_vl,yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.jpg#3,formula,original,1,0.14285714285714285,,,
+paddleocr_vl,exam_paper_en-file-putnam-archive_1996_Solutions_1996s_page_002.png#15,formula,original,1,0.18654434250764526,,,
+paddleocr_vl,exam_paper_en-file-putnam-archive_2009_Solutions_2009s_page_001.png#10,formula,original,1,0.5596330275229358,,,
+paddleocr_vl,exam_paper_en-file-putnam-archive_2014_Problems_2014_page_001.png#3,formula,original,1,0.25,,,
+paddleocr_vl_1_6,newspaper_USAToday-2025-01-08@magazinesclubnew_page_012.png#11,text,original,1,0.002531645569620253,,,
+paddleocr_vl_1_6,newspaper_5e266dfd9c498cab274e12a7b4a75755_1.jpg#40,text,original,1,0.3,,,
+paddleocr_vl_1_6,yanbaopptmerge_3aa9b6677e17fd012b0a7a230b9f18db.pdf_1327.jpg#9,text,original,1,0.0,,,
+paddleocr_vl_1_6,newspaper_5e266dfd9c498cab274e12a7b4a75755_2.jpg#16,text,original,1,0.010869565217391304,,,
+paddleocr_vl_1_6,newspaper_0edcd83c195557b43279fa73edaa59aa_1.jpg#3,text,original,1,0.026402640264026403,,,
+paddleocr_vl_1_6,color_textbook_zhonggaokao_小学_KET听说读写逐项突破_KET听说读写逐项突破之轻松搞定KET写作25分 【10讲 褚连一】_第08讲第八课写作Part8训练_第八课写作Part8训练_page_003.png#5,text,original,1,0.08196721311475409,,,
+paddleocr_vl_1_6,newspaper_USAToday-2025-01-08@magazinesclubnew_page_024.png#37,text,original,1,0.01990049751243781,,,
+paddleocr_vl_1_6,magazine_TheEconomist.2023.12.16_page_019.png#8,text,original,1,0.006172839506172839,,,
+paddleocr_vl_1_6,book_en_国外数学教材-数论-Melvyn B. Nathanson—Elementary Methods in Number Theory_0085.png#2,text,original,1,0.0,,,
+paddleocr_vl_1_6,PPT_BaharMartonosi_page_007.png#6,text,original,1,0.038461538461538464,,,
+paddleocr_vl_1_6,scihub_ijop.12033.pdf_5.jpg#0,text,original,1,0.006220839813374806,,,
+paddleocr_vl_1_6,newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_15.jpg#6,text,original,1,0.008122743682310469,,,
+paddleocr_vl_1_6,magazine_TheEconomist.2023.12.23_page_104.png#11,text,original,1,0.0,,,
+paddleocr_vl_1_6,book_en_搬书匠-3473-Reactive Programming with RxJS-2015-英文版_page_021.png#9,text,original,1,0.0,,,
+paddleocr_vl_1_6,exam_paper_en-file-putnam-archive_1994_Problems_1994_page_001.png#23,text,original,1,0.07142857142857142,,,
+paddleocr_vl_1_6,newspaper_The Wall Street Journal - 2025-01-08@magazinesclubnew_page_018.png#177,text,original,1,0.0,,,
+paddleocr_vl_1_6,exam_paper_en-file-putnam-archive_1997_Solutions_1997s_page_002.png#21,text,original,1,0.1100244498777506,,,
+paddleocr_vl_1_6,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#34,table,original,1,,1.0,1.0,
+paddleocr_vl_1_6,color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_076.png#4,table,original,1,,1.0,1.0,
+paddleocr_vl_1_6,docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg#8,table,original,1,,0.9833333333333333,0.9857142857142858,
+paddleocr_vl_1_6,magazine_TheEconomist.2024.02.24_page_076.png#6,table,original,1,,0.9861111111111112,1.0,
+paddleocr_vl_1_6,docstructbench_llm-raw-scihub-o.O-bf03175144.pdf_4.jpg#11,table,original,1,,0.7655182655182655,1.0,
+paddleocr_vl_1_6,PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png#1,table,original,1,,0.9339543937708565,1.0,
+paddleocr_vl_1_6,scihub_iccwamtip51612.2020.9317329.pdf_4.jpg#4,table,original,1,,1.0,1.0,
+paddleocr_vl_1_6,jiaocaineedrop_jiaocai_needrop_en_397.jpg#0,table,original,1,,0.99135326953748,1.0,
+paddleocr_vl_1_6,notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg#2,table,original,1,,0.9363636363636364,1.0,
+paddleocr_vl_1_6,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg#8,table,original,1,,1.0,1.0,
+paddleocr_vl_1_6,docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg#13,table,original,1,,0.9672204968944099,1.0,
+paddleocr_vl_1_6,newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png#31,table,original,1,,0.8727272727272727,1.0,
+paddleocr_vl_1_6,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg#17,table,original,1,,0.6688881389332593,0.9772727272727273,
+paddleocr_vl_1_6,jiaocaineedrop_chap02.pdf_16.jpg#23,table,original,1,,1.0,1.0,
+paddleocr_vl_1_6,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#493,table,original,1,,1.0,1.0,
+paddleocr_vl_1_6,jiaocaineedrop_jiaocai_needrop_en_854.jpg#2,table,original,1,,0.9921717171717171,1.0,
+paddleocr_vl_1_6,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#482,table,original,1,,0.9477163461538461,1.0,
+paddleocr_vl_1_6,jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.jpg#8,formula,original,1,0.3431372549019608,,,
+paddleocr_vl_1_6,exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006.png#23,formula,original,1,0.3813559322033898,,,
+paddleocr_vl_1_6,jiaocaineedrop_chem-203343.pdf_121.jpg#9,formula,original,1,0.05172413793103448,,,
+paddleocr_vl_1_6,book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png#6,formula,original,1,0.34285714285714286,,,
+paddleocr_vl_1_6,exam_paper_en-file-putnam-archive_2000_Solutions_2000s_page_003.png#4,formula,original,1,0.5490196078431373,,,
+paddleocr_vl_1_6,exam_paper_en-file-putnam-archive_1999_Solutions_1999s_page_001.png#16,formula,original,1,0.32407407407407407,,,
+paddleocr_vl_1_6,PPT_ch7_page_020.png#15,formula,original,1,0.7733333333333333,,,
+paddleocr_vl_1_6,"book_en_国外数学教材-An Excursion through Elementary Mathematics（初等数学漫游）-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0242.png#6",formula,original,1,0.26014760147601473,,,
+paddleocr_vl_1_6,exam_paper_en-file-putnam-archive_2004_Solutions_2004s_page_004.png#2,formula,original,1,0.3577981651376147,,,
+paddleocr_vl_1_6,book_en_6.Complex.Analysis.-.Elias.M..Stein_page_205.png#15,formula,original,1,0.16348773841961853,,,
+paddleocr_vl_1_6,exam_paper_en-file-putnam-archive_1991_Problems_1991_page_001.png#23,formula,original,1,0.04819277108433735,,,
+paddleocr_vl_1_6,book_zh_CNASGL0072018_extracted_page_48.png#11,formula,original,1,0.4489795918367347,,,
+paddleocr_vl_1_6,yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.jpg#3,formula,original,1,0.14285714285714285,,,
+paddleocr_vl_1_6,exam_paper_en-file-putnam-archive_1996_Solutions_1996s_page_002.png#15,formula,original,1,0.24929178470254956,,,
+paddleocr_vl_1_6,exam_paper_en-file-putnam-archive_2009_Solutions_2009s_page_001.png#10,formula,original,1,0.21100917431192662,,,
+paddleocr_vl_1_6,exam_paper_en-file-putnam-archive_2014_Problems_2014_page_001.png#3,formula,original,1,0.0,,,
+qwen3_5_0_8b,newspaper_USAToday-2025-01-08@magazinesclubnew_page_012.png#11,text,original,1,0.007575757575757576,,,
+qwen3_5_0_8b,newspaper_5e266dfd9c498cab274e12a7b4a75755_1.jpg#40,text,original,1,0.43,,,
+qwen3_5_0_8b,yanbaopptmerge_3aa9b6677e17fd012b0a7a230b9f18db.pdf_1327.jpg#9,text,original,1,0.005,,,
+qwen3_5_0_8b,newspaper_5e266dfd9c498cab274e12a7b4a75755_2.jpg#16,text,original,1,0.019021739130434784,,,
+qwen3_5_0_8b,newspaper_0edcd83c195557b43279fa73edaa59aa_1.jpg#3,text,original,1,0.023026315789473683,,,
+qwen3_5_0_8b,color_textbook_zhonggaokao_小学_KET听说读写逐项突破_KET听说读写逐项突破之轻松搞定KET写作25分 【10讲 褚连一】_第08讲第八课写作Part8训练_第八课写作Part8训练_page_003.png#5,text,original,1,0.016129032258064516,,,
+qwen3_5_0_8b,newspaper_USAToday-2025-01-08@magazinesclubnew_page_024.png#37,text,original,1,0.0049504950495049506,,,
+qwen3_5_0_8b,magazine_TheEconomist.2023.12.16_page_019.png#8,text,original,1,0.024539877300613498,,,
+qwen3_5_0_8b,book_en_国外数学教材-数论-Melvyn B. Nathanson—Elementary Methods in Number Theory_0085.png#2,text,original,1,0.017241379310344827,,,
+qwen3_5_0_8b,PPT_BaharMartonosi_page_007.png#6,text,original,1,0.11538461538461539,,,
+qwen3_5_0_8b,scihub_ijop.12033.pdf_5.jpg#0,text,original,1,0.007763975155279503,,,
+qwen3_5_0_8b,newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_15.jpg#6,text,original,1,0.01895306859205776,,,
+qwen3_5_0_8b,magazine_TheEconomist.2023.12.23_page_104.png#11,text,original,1,0.0026246719160104987,,,
+qwen3_5_0_8b,book_en_搬书匠-3473-Reactive Programming with RxJS-2015-英文版_page_021.png#9,text,original,1,0.007518796992481203,,,
+qwen3_5_0_8b,exam_paper_en-file-putnam-archive_1994_Problems_1994_page_001.png#23,text,original,1,0.10714285714285714,,,
+qwen3_5_0_8b,newspaper_The Wall Street Journal - 2025-01-08@magazinesclubnew_page_018.png#177,text,original,1,0.03125,,,
+qwen3_5_0_8b,exam_paper_en-file-putnam-archive_1997_Solutions_1997s_page_002.png#21,text,original,1,0.09895833333333333,,,
+qwen3_5_0_8b,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#34,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_076.png#4,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg#8,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,magazine_TheEconomist.2024.02.24_page_076.png#6,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,docstructbench_llm-raw-scihub-o.O-bf03175144.pdf_4.jpg#11,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png#1,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,scihub_iccwamtip51612.2020.9317329.pdf_4.jpg#4,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,jiaocaineedrop_jiaocai_needrop_en_397.jpg#0,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg#2,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg#8,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg#13,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png#31,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg#17,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,jiaocaineedrop_chap02.pdf_16.jpg#23,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#493,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,jiaocaineedrop_jiaocai_needrop_en_854.jpg#2,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#482,table,original,0,,,,Unsupported table format
+qwen3_5_0_8b,jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.jpg#8,formula,original,1,0.6666666666666666,,,
+qwen3_5_0_8b,exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006.png#23,formula,original,1,0.0,,,
+qwen3_5_0_8b,jiaocaineedrop_chem-203343.pdf_121.jpg#9,formula,original,1,0.7586206896551724,,,
+qwen3_5_0_8b,book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png#6,formula,original,1,0.0,,,
+qwen3_5_0_8b,exam_paper_en-file-putnam-archive_2000_Solutions_2000s_page_003.png#4,formula,original,1,0.14705882352941177,,,
+qwen3_5_0_8b,exam_paper_en-file-putnam-archive_1999_Solutions_1999s_page_001.png#16,formula,original,1,0.6441281138790036,,,
+qwen3_5_0_8b,PPT_ch7_page_020.png#15,formula,original,1,0.875,,,
+qwen3_5_0_8b,"book_en_国外数学教材-An Excursion through Elementary Mathematics（初等数学漫游）-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0242.png#6",formula,original,1,0.42923794712286156,,,
+qwen3_5_0_8b,exam_paper_en-file-putnam-archive_2004_Solutions_2004s_page_004.png#2,formula,original,1,0.06837606837606838,,,
+qwen3_5_0_8b,book_en_6.Complex.Analysis.-.Elias.M..Stein_page_205.png#15,formula,original,1,0.36823104693140796,,,
+qwen3_5_0_8b,exam_paper_en-file-putnam-archive_1991_Problems_1991_page_001.png#23,formula,original,1,0.7281553398058253,,,
+qwen3_5_0_8b,book_zh_CNASGL0072018_extracted_page_48.png#11,formula,original,1,0.41496598639455784,,,
+qwen3_5_0_8b,yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.jpg#3,formula,original,1,0.36363636363636365,,,
+qwen3_5_0_8b,exam_paper_en-file-putnam-archive_1996_Solutions_1996s_page_002.png#15,formula,original,1,0.44778761061946903,,,
+qwen3_5_0_8b,exam_paper_en-file-putnam-archive_2009_Solutions_2009s_page_001.png#10,formula,original,1,0.5272727272727272,,,
+qwen3_5_0_8b,exam_paper_en-file-putnam-archive_2014_Problems_2014_page_001.png#3,formula,original,1,0.6129032258064516,,,
+smoldocling_256m_crop,newspaper_USAToday-2025-01-08@magazinesclubnew_page_012.png#11,text,original,1,0.3276157804459691,,,
+smoldocling_256m_crop,newspaper_5e266dfd9c498cab274e12a7b4a75755_1.jpg#40,text,original,1,0.5,,,
+smoldocling_256m_crop,yanbaopptmerge_3aa9b6677e17fd012b0a7a230b9f18db.pdf_1327.jpg#9,text,original,1,0.41642228739002934,,,
+smoldocling_256m_crop,newspaper_5e266dfd9c498cab274e12a7b4a75755_2.jpg#16,text,original,1,0.26556016597510373,,,
+smoldocling_256m_crop,newspaper_0edcd83c195557b43279fa73edaa59aa_1.jpg#3,text,original,1,0.28087167070217917,,,
+smoldocling_256m_crop,color_textbook_zhonggaokao_小学_KET听说读写逐项突破_KET听说读写逐项突破之轻松搞定KET写作25分 【10讲 褚连一】_第08讲第八课写作Part8训练_第八课写作Part8训练_page_003.png#5,text,original,1,0.9945572535063848,,,
+smoldocling_256m_crop,newspaper_USAToday-2025-01-08@magazinesclubnew_page_024.png#37,text,original,1,0.9533029612756264,,,
+smoldocling_256m_crop,magazine_TheEconomist.2023.12.16_page_019.png#8,text,original,1,0.351931330472103,,,
+smoldocling_256m_crop,book_en_国外数学教材-数论-Melvyn B. Nathanson—Elementary Methods in Number Theory_0085.png#2,text,original,1,0.5338983050847458,,,
+smoldocling_256m_crop,PPT_BaharMartonosi_page_007.png#6,text,original,1,0.7850467289719626,,,
+smoldocling_256m_crop,scihub_ijop.12033.pdf_5.jpg#0,text,original,1,0.36607142857142855,,,
+smoldocling_256m_crop,newspaper_2a6b4fa088699701a6fa9ccecfb5c25d_15.jpg#6,text,original,1,0.15938697318007664,,,
+smoldocling_256m_crop,magazine_TheEconomist.2023.12.23_page_104.png#11,text,original,1,0.17532467532467533,,,
+smoldocling_256m_crop,book_en_搬书匠-3473-Reactive Programming with RxJS-2015-英文版_page_021.png#9,text,original,1,0.56,,,
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_1994_Problems_1994_page_001.png#23,text,original,1,0.7678571428571429,,,
+smoldocling_256m_crop,newspaper_The Wall Street Journal - 2025-01-08@magazinesclubnew_page_018.png#177,text,original,1,0.6770833333333334,,,
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_1997_Solutions_1997s_page_002.png#21,text,original,1,0.24305555555555555,,,
+smoldocling_256m_crop,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#34,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_076.png#4,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg#8,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,magazine_TheEconomist.2024.02.24_page_076.png#6,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,docstructbench_llm-raw-scihub-o.O-bf03175144.pdf_4.jpg#11,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png#1,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,scihub_iccwamtip51612.2020.9317329.pdf_4.jpg#4,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,jiaocaineedrop_jiaocai_needrop_en_397.jpg#0,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg#2,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg#8,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg#13,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png#31,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg#17,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,jiaocaineedrop_chap02.pdf_16.jpg#23,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#493,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,jiaocaineedrop_jiaocai_needrop_en_854.jpg#2,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#482,table,original,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.jpg#8,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006.png#23,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,jiaocaineedrop_chem-203343.pdf_121.jpg#9,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png#6,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_2000_Solutions_2000s_page_003.png#4,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_1999_Solutions_1999s_page_001.png#16,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,PPT_ch7_page_020.png#15,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,"book_en_国外数学教材-An Excursion through Elementary Mathematics（初等数学漫游）-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0242.png#6",formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_2004_Solutions_2004s_page_004.png#2,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,book_en_6.Complex.Analysis.-.Elias.M..Stein_page_205.png#15,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_1991_Problems_1991_page_001.png#23,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,book_zh_CNASGL0072018_extracted_page_48.png#11,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.jpg#3,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_1996_Solutions_1996s_page_002.png#15,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_2009_Solutions_2009s_page_001.png#10,formula,original,0,,,,Unsupported tagged output for formula
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_2014_Problems_2014_page_001.png#3,formula,original,0,,,,Unsupported tagged output for formula
+qwen3_5_0_8b,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#34,table,wrapper_removed,1,,0.3873867020769002,0.75,
+qwen3_5_0_8b,color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_076.png#4,table,wrapper_removed,1,,0.8,0.8,
+qwen3_5_0_8b,docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg#8,table,wrapper_removed,1,,0.8459770114942529,0.8620689655172413,
+qwen3_5_0_8b,magazine_TheEconomist.2024.02.24_page_076.png#6,table,wrapper_removed,1,,0.9861111111111112,1.0,
+qwen3_5_0_8b,docstructbench_llm-raw-scihub-o.O-bf03175144.pdf_4.jpg#11,table,wrapper_removed,1,,0.6377968877968878,0.9864864864864865,
+qwen3_5_0_8b,PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png#1,table,wrapper_removed,1,,0.9131210604375232,1.0,
+qwen3_5_0_8b,scihub_iccwamtip51612.2020.9317329.pdf_4.jpg#4,table,wrapper_removed,1,,1.0,1.0,
+qwen3_5_0_8b,jiaocaineedrop_jiaocai_needrop_en_397.jpg#0,table,wrapper_removed,1,,0.17500000000000004,0.17500000000000004,
+qwen3_5_0_8b,notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg#2,table,wrapper_removed,1,,0.8767078681552366,1.0,
+qwen3_5_0_8b,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg#8,table,wrapper_removed,1,,1.0,1.0,
+qwen3_5_0_8b,docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg#13,table,wrapper_removed,1,,0.4228933747412007,0.7,
+qwen3_5_0_8b,newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png#31,table,wrapper_removed,1,,0.96,1.0,
+qwen3_5_0_8b,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg#17,table,wrapper_removed,1,,0.6166443850267379,0.6974789915966386,
+qwen3_5_0_8b,jiaocaineedrop_chap02.pdf_16.jpg#23,table,wrapper_removed,1,,1.0,1.0,
+qwen3_5_0_8b,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#493,table,wrapper_removed,1,,0.681996204278813,1.0,
+qwen3_5_0_8b,jiaocaineedrop_jiaocai_needrop_en_854.jpg#2,table,wrapper_removed,1,,0.9921717171717171,1.0,
+qwen3_5_0_8b,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#482,table,wrapper_removed,0,,,,Text outside table cells
+smoldocling_256m_crop,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#34,table,wrapper_removed,1,,0.9675685425685425,0.9761904761904762,
+smoldocling_256m_crop,color_textbook_zhonggaokao_小学_13.人教新起点英语（4-5年级）_人教新起点五年级英语下册_课本_人教新起点英语5B电子课本_page_076.png#4,table,wrapper_removed,1,,0.25,0.4,
+smoldocling_256m_crop,docstructbench_llm-raw-scihub-o.O-s0167-8655%2801%2900019-8.pdf_10.jpg#8,table,wrapper_removed,1,,0.7640873015873015,0.8071428571428572,
+smoldocling_256m_crop,magazine_TheEconomist.2024.02.24_page_076.png#6,table,wrapper_removed,1,,0.5205128205128206,0.8,
+smoldocling_256m_crop,docstructbench_llm-raw-scihub-o.O-bf03175144.pdf_4.jpg#11,table,wrapper_removed,0,,,,Ragged OTSL rows
+smoldocling_256m_crop,PPT_LEP power point presentation-English-FINAL-10-31-07_page_010.png#1,table,wrapper_removed,0,,,,Expected one isolated <otsl> DocTags table
+smoldocling_256m_crop,scihub_iccwamtip51612.2020.9317329.pdf_4.jpg#4,table,wrapper_removed,1,,1.0,1.0,
+smoldocling_256m_crop,jiaocaineedrop_jiaocai_needrop_en_397.jpg#0,table,wrapper_removed,1,,0.32499999999999996,0.32499999999999996,
+smoldocling_256m_crop,notes_f7f010b78016aeebd76e56d9283eb67f_50.jpg#2,table,wrapper_removed,1,,0.8643939393939394,1.0,
+smoldocling_256m_crop,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.02.018.pdf_6.jpg#8,table,wrapper_removed,1,,0.9466666666666667,0.962962962962963,
+smoldocling_256m_crop,docstructbench_llm-raw-scihub-o.O-ceat.200600266.pdf_2.jpg#13,table,wrapper_removed,1,,0.47437865791903056,0.6666666666666667,
+smoldocling_256m_crop,newspaper_The Globe and Mail - 2025-1-8@magazinesclubnew_page_014.png#31,table,wrapper_removed,1,,0.96,1.0,
+smoldocling_256m_crop,docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg#17,table,wrapper_removed,1,,0.864174414600551,0.9772727272727273,
+smoldocling_256m_crop,jiaocaineedrop_chap02.pdf_16.jpg#23,table,wrapper_removed,0,,,,Unsupported markup or invalid content after <fcel>
+smoldocling_256m_crop,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#493,table,wrapper_removed,1,,0.32685532624557023,0.5,
+smoldocling_256m_crop,jiaocaineedrop_jiaocai_needrop_en_854.jpg#2,table,wrapper_removed,1,,0.9921717171717171,1.0,
+smoldocling_256m_crop,newspaper_TheBostonGlobe-2025-1-8@magazinesclubnew_page_025.png#482,table,wrapper_removed,1,,0.9477163461538461,1.0,
+smoldocling_256m_crop,jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.jpg#8,formula,wrapper_removed,1,0.6136363636363636,,,
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_2015_Solutions_2015s_page_006.png#23,formula,wrapper_removed,1,0.04065040650406504,,,
+smoldocling_256m_crop,jiaocaineedrop_chem-203343.pdf_121.jpg#9,formula,wrapper_removed,1,0.7586206896551724,,,
+smoldocling_256m_crop,book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png#6,formula,wrapper_removed,1,0.07894736842105263,,,
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_2000_Solutions_2000s_page_003.png#4,formula,wrapper_removed,1,0.13725490196078433,,,
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_1999_Solutions_1999s_page_001.png#16,formula,wrapper_removed,1,0.6272401433691757,,,
+smoldocling_256m_crop,PPT_ch7_page_020.png#15,formula,wrapper_removed,1,0.875,,,
+smoldocling_256m_crop,"book_en_国外数学教材-An Excursion through Elementary Mathematics（初等数学漫游）-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0242.png#6",formula,wrapper_removed,1,0.4345146379044684,,,
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_2004_Solutions_2004s_page_004.png#2,formula,wrapper_removed,1,0.035398230088495575,,,
+smoldocling_256m_crop,book_en_6.Complex.Analysis.-.Elias.M..Stein_page_205.png#15,formula,wrapper_removed,1,0.381294964028777,,,
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_1991_Problems_1991_page_001.png#23,formula,wrapper_removed,1,0.3880597014925373,,,
+smoldocling_256m_crop,book_zh_CNASGL0072018_extracted_page_48.png#11,formula,wrapper_removed,1,0.4013605442176871,,,
+smoldocling_256m_crop,yanbaopptmerge_9081a70ff98b3e7d640660a9412c447d.pdf_1287.jpg#3,formula,wrapper_removed,1,0.36363636363636365,,,
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_1996_Solutions_1996s_page_002.png#15,formula,wrapper_removed,1,0.44144144144144143,,,
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_2009_Solutions_2009s_page_001.png#10,formula,wrapper_removed,1,0.5229357798165137,,,
+smoldocling_256m_crop,exam_paper_en-file-putnam-archive_2014_Problems_2014_page_001.png#3,formula,wrapper_removed,1,0.6129032258064516,,,
