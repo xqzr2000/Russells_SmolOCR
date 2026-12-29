@@ -6,7 +6,7 @@ A ticket shows **Seat 12A**. An OCR model writes **Seat 12B** in the correct col
 
 That small example connects three questions we faced while building SmolOCR. [How does a picture fit into a language model?](#count-the-sequence-positions-by-hand) [What does a score miss?](#one-wrong-cell) [Can we trust the examples we train on?](#following-one-ticket-through-the-data-pipeline)
 
-You can follow the examples with basic programming knowledge. The numbers below come from either a saved run or a clearly labeled calculation. The [December 29 notebooks](#8-what-did-the-summary-leave-out) show why three GPU updates still leave the central question open. Can the model read a new image?
+You can follow the examples with basic programming knowledge. The numbers below come from either a saved run or a clearly labeled calculation. The [December 29 notebooks](#8-what-did-the-summary-leave-out) show why three GPU updates still leave the central question open. The [evidence-of-learning walkthrough](#9-from-running-code-to-evidence-of-learning) sets out what it would take to show that the model actually reads a new image.
 
 | Phase | Why we did it | Where it stands |
 | --- | --- | --- |
@@ -377,6 +377,64 @@ One training image literally said **Formula**. Its answer was `\frac{1}{2}`. Eve
 The [proposed check](../docs/STEP2_PREFLIGHT_REVIEW.md#proposed-next-colab-check) supplies one image and the task prompt and withholds the answer. That would show whether generation works. To measure learning, we would also need a comparison with the untrained adapter on correctly labeled examples.
 
 [Follow the evidence from all three notebooks](../results/colab-2026-12-29/README.md) · [Compare the prototype and corrected run](../results/colab-2026-12-29/README.md#07--four-layouts-one-formula-family)
+
+
+## 9. From running code to evidence of learning
+
+Three claims sound similar but require different tests:
+
+| Claim | Minimum evidence | SmolOCR today |
+| --- | --- | --- |
+| **The training machinery runs.** | A valid forward/backward update, bounded memory, correct gradients and a recoverable checkpoint | Tiny CPU checkpoint replay worked; the December 29 L4 log shows three updates, although its overall notebook failed. |
+| **The joined model can generate.** | A real image enters the actual vision encoder and frozen decoder; the prompt ends before the answer; the model emits tokens without a reference target | **Not yet established.** The L4 run used a temporary vision wrapper and teacher-forced loss. |
+| **The model learned to use the image.** | On correctly paired images, a trained adapter improves over the same untrained adapter under paired decoding, with visual-dependence checks | **Not yet measured.** Three losses on different samples are not a learning curve. |
+
+The key distinction is between **execution**, **generation** and **learning**. A notebook can pass its tests while the model still cannot read a new crop.
+
+### Why teacher-forced loss is not the same as reading
+
+Suppose a picture contains **Seat 12A** and the desired answer is `Seat 12A`. At training time, a *teacher-forced* decoder is given the correct preceding answer tokens. At each answer position, it predicts the **next** token, and the loss compares its prediction with the reference. This gives a useful gradient without requiring the model to generate the whole answer first. The image and instruction are still part of the input, but earlier reference answer tokens provide additional context.
+
+At inference time, the reference answer must **not** enter the prompt. We send the image plus an instruction ending at `OCR:`, then feed each newly generated answer token back into the model. An early error can affect later predictions. This is why [shifted next-token loss](../src/smolocr/model/connection.py), [bounded generation](../src/smolocr/model/runner.py) and the saved [L4 event log](../results/colab-2026-12-29/pack-b-v2/smoke_metrics.jsonl) answer different questions.
+
+| Moment | The decoder sees | What we can conclude |
+| --- | --- | --- |
+| Teacher-forced update | Image, instruction and correct earlier answer tokens | Whether it assigns probability to the reference next token and can update the adapter |
+| Prompt-only generation | Image, instruction and its **own** earlier generated tokens | Whether the complete system can produce an answer independently |
+| Paired before/after evaluation | The same images and prompts under identical generation settings | Whether the updated adapter improves predictions; further controls test why |
+
+**Try the distinction:** If the reference says `Seat 12A` but the image actually says `Formula`, a training update can still calculate a finite loss. That is not evidence of correct OCR. Notebook [08](colab-2026-12-29/08_SmolOCR_PackB_Step2_Preflight_GPU_v2_reviewed.ipynb) included just such a mismatched image/target. The review preserved that limitation instead of treating the three reported losses as progress. [Read the original event-by-event audit](../results/colab-2026-12-29/README.md#08--three-updates-and-a-fourth-row).
+
+### A generated dataset can pass counts and still teach shortcuts
+
+The original Pack A generated **1,200** accepted examples and looked balanced across text, tables and formulas, but every one of its **266 training formulas** was a sum. The corrected local CPU generator kept the same overall task totals (**401 / 401 / 398**) and made the training formula families **89 linear / 89 fraction / 88 sum**. Under the four-local-tile cap, **nine of the 65 registered spatial tags** appeared in the revised dataset. Appearance is not proof that a tag received a gradient.
+
+| Revised generated split | Accepted | Multi-tile | Approximate multi-tile share |
+| --- | ---: | ---: | ---: |
+| Train | 800 | 395 | 49.4% |
+| Validation | 200 | 95 | 47.5% |
+| Held-out test | 200 | 95 | 47.5% |
+
+The largest saved assembled sequence had **1,469 positions**, below the 4,096-position budget. These are **local CPU findings**, not an independent Colab replay, an accuracy score or clearance to use external data. [Original and revised counts](../results/colab-2026-12-29/README.md#07--four-layouts-one-formula-family) · [Generator specification and limits](../docs/STEP1C_FIXTURES.md) · [Saved revised summary](../results/colab-2026-12-29/review/step1c-summary.json).
+
+A second subtlety: the generator deliberately gives training, validation and test **different template families**. That can be useful for seeing whether the model transfers to an unfamiliar layout, but it mixes two questions: *can it read a different example of a familiar pattern?* and *can it read a new pattern?* A future experiment should measure both, using a separately planned **development-only same-family holdout** as well as a distinct unseen-family comparison. Do **not** repurpose the existing 200-example held-out test to tune that design.
+
+The audit also has boundaries. Exact image/target checks cannot exclude **near-duplicates**. Sample IDs not matching the 50 published benchmark IDs cannot prove all benchmark pages are isolated. The source ledger still blocks real-data training. The full revised 1,200-image run has not been independently reproduced on Colab.
+
+### How we would test the next claim, one gate at a time
+
+The following is a **learning plan, not an executed experiment or a new authorization**. Finish the current CPU replay and scoring CI first; review an inference protocol and any required new downloads before running it.
+
+1. **One image, no reference answer.** On the actual joined model, generate at most 16 new tokens from one correctly paired generated *training* image, with batch one, one local tile, zero optimizer steps and the [proposed ten-minute session cap](../docs/STEP2_PREFLIGHT_REVIEW.md#proposed-next-colab-check). Capture the raw generated text, stopping reason, GPU/precision, latency, peak memory and release status. Even nonsense output could establish that independent generation *runs*; it would not establish OCR.
+2. **Small overfit, after a separate plan.** Fix 32 verified training image/answer pairs. Compare the adapter before and after bounded updates on exactly the same prompts, with frozen vision and language backbones. Save the per-step *teacher-forced* loss **and** actual generated strings. A descending loss is suggestive but cannot replace the generated predictions.
+3. **Ask whether pixels matter.** Keeping the same prompt and decoding settings, compare a correctly matched image with a blank image and a deliberately *shuffled* image. The latter pairs one image with another example's target: predictions that ignore this change could be exploiting language or template priors. These are diagnostic controls, not a guarantee that the model has learned OCR.
+4. **Evaluate outside the memorized 32.** Use a separately specified development split to compare familiar versus unseen templates. Preserve the 200 held-out generated examples for a later agreed test. Do not touch OmniDocBench's held-out pages during model tuning.
+
+What should we record in the comparison? For text, keep **exact match** and **character error rate (CER)** beside the raw prediction. If the reference is `Seat 12A` and a hypothetical model writes `Seat 12B`, one substitution across eight reference characters gives CER = **1 / 8 = 12.5%** and exact match = **false**. That is a *calculation*, not a measured SmolOCR result. For tables, correctness also depends on HTML cell structure and content; for formulas, valid LaTeX and mathematical structure matter. A low text-edit distance alone does not guarantee a usable answer. [Why we need task-specific scoring](#3-why-evaluating-ocr-is-harder-than-counting-correct-words).
+
+To make the evidence auditable, each future experiment should preserve the **exact merged commit**, approved asset digests, sample identities and split, paired before/after predictions, decoding settings and seed, per-example metrics, failure/stop events, resource counters, and checkpoint metadata. Keep held-out answers and private assets out of Git. Note whether Codex independently reviewed the original Colab export or only a sanitized summary.
+
+**Where we stop today.** We have credible evidence of CPU replay, a corrected synthetic generator and three L4 optimizer updates. We do **not** yet have independent inference, demonstrated visual learning, a full GPU resume, cleared real training data or an H100 training run. That distinction is the starting point for the [next discussion](../agent-handoff/HANDOFF.md#next-discussion-with-chatgpt).
 
 ## Original executed Colab notebooks
 
