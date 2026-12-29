@@ -22,7 +22,7 @@ Russell merged the [Colab-first plan in PR #41](https://github.com/xqzr2000/Russ
 | **3. Now** | **Russell** | Review and decide whether to merge the Step 1A implementation | Record the exact merge SHA |
 | **3a. After merge** | **Colab agent, then Codex** | Run the locked CPU suite and tiny replay at that SHA, then independently review the export | Keep original logs and hashes. Report skips, failures, environment and limits before acceptance |
 | **4. Parallel with 1A** | **Antigravity** | Implement **1B small read-only CPU scoring CI** | Separate PR showing an intentional scorer failure then a pass; update handoff |
-| **5. After 1A interfaces settle** | **Codex**, with Colab agent | Implement **1C separately reviewable original synthetic-data generator** | Separate PR; bounded Colab CPU generation with split/tag manifest; update handoff |
+| **5. Step 1C local check done** | **Russell**, then Colab agent | Review the [revised generator and local evidence](../docs/STEP1C_FIXTURES.md). Replay on Colab CPU after merge with a verified cache. | Record the merged SHA, split and tag counts, manifest hash and deviations. Keep test targets sealed. |
 | **6. Before real weights** | **Claude**, when Russell requests | Periodic review of current merged code and risk gates | Dated report under `agent-handoff/reviews/` |
 
 ### Step 1 status

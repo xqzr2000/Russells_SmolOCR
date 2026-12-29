@@ -4,6 +4,11 @@ One entry per working session, about 15 lines: what ran, what was found, what ch
 
 ---
 
+## 2026-12-29 · A balanced task count hid missing templates
+
+- The Colab agent generated 1,200 images. Codex reproduced the small checksum and found that using the same counter to select task and template forced every training formula to be a sum.
+- The [revised CPU generator](STEP1C_FIXTURES.md) rotates through each task's families separately. All 1,200 local images passed, and each split used all nine reachable spatial tags. Full independent Colab replay and benchmark isolation are open.
+
 ## 2026-12-28 · Can an interrupted update sequence be reproduced?
 
 - After Russell merged [PR #41](https://github.com/xqzr2000/Russells_SmolOCR/pull/41), Codex built a [bounded CPU replay](STEP1A_CPU.md) with random backbones and solid-color tiles.
