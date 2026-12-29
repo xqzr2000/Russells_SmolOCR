@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from PIL import ImageDraw
 
-from scripts.phase1b_assets import MANIFEST, checked_files
+from scripts.phase1b_assets import MANIFEST, checked_files, pil_reference
 from smolocr.data.schema import file_hash
 from smolocr.measurement import mock_image
 from smolocr.model.connector import MergeMLPConnector
@@ -28,7 +28,7 @@ def local_components(cache):
     """Only verified JSON enters Transformers. No code from the cache is imported."""
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
     files = checked_files(cache)
-    from transformers import AutoTokenizer, SiglipImageProcessor
+    from transformers import AutoTokenizer
 
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -42,7 +42,7 @@ def local_components(cache):
             use_fast=True, extra_special_tokens=MARKERS,
         )
         tokenizer.pad_token = tokenizer.eos_token
-        reference = SiglipImageProcessor.from_pretrained(root / "vision", local_files_only=True)
+        reference = pil_reference(root / "vision")
     return tokenizer, reference
 
 
@@ -110,10 +110,11 @@ def check_projection(policy, tokenizer):
     connector = MergeMLPConnector(model["vision_hidden"], model["lm_hidden"], model["merge"])
     captured = []
     connector.proj[0].register_forward_pre_hook(lambda _, args: captured.append(args[0]))
-    patches = torch.arange(1024, dtype=torch.float32).view(1, -1, 1)
-    features = patches.expand(1, -1, model["vision_hidden"]).contiguous()
+    # A constant channel vector becomes all zeros after the adapter's LayerNorm.
+    # Use one distinct peak per patch so the spatial order survives normalization.
+    features = torch.eye(1024, model["vision_hidden"]).unsqueeze(0)
     vectors = connector(features)
-    groups = captured[0][0, :, ::model["vision_hidden"]].int().tolist()
+    groups = captured[0][0].reshape(256, 4, model["vision_hidden"]).argmax(-1).tolist()
     expected = [[i, i + 1, i + 32, i + 33] for i in range(1024) if i % 2 == 0 and i // 32 % 2 == 0]
     if groups != expected:
         raise ValueError("wrong merge order")

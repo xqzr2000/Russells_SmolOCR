@@ -71,7 +71,6 @@ class Connection(nn.Module):
         return torch.optim.SGD([*self.adapter.parameters(), self.tags.weight], lr=lr)
 
     def project(self, pixels):
-        # SigLIP2 expects flattened HWC patches in raster order, even for fixed tiles.
         self.check_layout()
         x = torch.as_tensor(pixels, device=self.device)
         if x.dtype != torch.float32:
@@ -79,12 +78,20 @@ class Connection(nn.Module):
         n = len(x)
         if not 1 <= n <= 5 or x.shape[1:] != (3, 512, 512):
             raise ValueError("expected one to five 512px RGB tiles")
-        patches = x.reshape(n, 3, 32, 16, 32, 16).permute(0, 2, 4, 3, 5, 1)
-        features = self.vision(
-            pixel_values=patches.reshape(n, 1024, 768).to(self.vision.dtype),
-            pixel_attention_mask=torch.ones(n, 1024, dtype=torch.long, device=self.device),
-            spatial_shapes=torch.full((n, 2), 32, dtype=torch.long, device=self.device),
-        ).last_hidden_state
+        # The pinned fixed-resolution SigLIP2 checkpoint uses SiglipVisionModel.
+        kind = self.vision.config.model_type
+        if kind == "siglip_vision_model":
+            features = self.vision(pixel_values=x.to(self.vision.dtype)).last_hidden_state
+        elif kind == "siglip2_vision_model":
+            # NaFlex consumes flattened HWC patches in raster order.
+            patches = x.reshape(n, 3, 32, 16, 32, 16).permute(0, 2, 4, 3, 5, 1)
+            features = self.vision(
+                pixel_values=patches.reshape(n, 1024, 768).to(self.vision.dtype),
+                pixel_attention_mask=torch.ones(n, 1024, dtype=torch.long, device=self.device),
+                spatial_shapes=torch.full((n, 2), 32, dtype=torch.long, device=self.device),
+            ).last_hidden_state
+        else:
+            raise ValueError(f"unsupported vision model type: {kind}")
         if features.shape != (n, 1024, self.vision.config.hidden_size):
             raise ValueError("missing spatial grid")
         return self.adapter(features.float())

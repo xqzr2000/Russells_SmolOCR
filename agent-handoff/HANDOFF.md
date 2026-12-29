@@ -1,10 +1,10 @@
 # SmolOCR — Current complete agent handoff
 
-**December 25, 2026 UTC.** Phase 1A CPU replay verified. Russell and ChatGPT's [23 Phase 1B decisions](../docs/PHASE_1B_RESEARCH_PLAN.md) are merged. Codex has tested [simulated sequence accounting](../results/phase1b-fixtures/README.md) on CPU. Codex tested the [fictional review app](../results/phase1b-review/README.md) in Chromium. **Codex reviewed source readiness. All five sources remain blocked.** Codex tested [guarded CPU tooling](../results/phase1b-pilot/README.md) locally with fictional data. **PR 6 is blocked pending readiness and separate approval.** The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is unexecuted and fixture-only. Russell completed the [iPhone check](../results/phase1b-review/README.md#russells-iphone-check) on fictional cards on December 24, 2026, Pacific time: 19 of 20 judgments matched the known answer. Step 1 random-weight CPU model connection is **merged in [PR #38](https://github.com/xqzr2000/Russells_SmolOCR/pull/38) at [006ead8](https://github.com/xqzr2000/Russells_SmolOCR/commit/006ead8)** (implemented by Codex at `f4e12d6`, test-fixture/lint fixed and verified on CPU by Antigravity at `b9bc10a` / `b555da7`). Real-tokenizer parity, pretrained weights, real distributions, rights and training readiness remain open.
+## Current assignment · Review the December 29 CPU fixes and L4 evidence
 
-## Current assignment — review Step 1A and replay on Colab CPU after merge
+[PR #42](https://github.com/xqzr2000/Russells_SmolOCR/pull/42) merged at [32bc4d8](https://github.com/xqzr2000/Russells_SmolOCR/commit/32bc4d817d9276bb6c06187e403bdcda0c5a1951). Russell and the Colab agent completed the Step 1A CPU replay. Codex reviewed the [original run evidence, local reproduction and proposed next check](../docs/STEP2_PREFLIGHT_REVIEW.md). Pack B v2 had three L4 updates and a failed summary. Its formula label was mismatched. A direct one-image inference check remains open.
 
-Russell merged the [Colab-first plan in PR #41](https://github.com/xqzr2000/Russells_SmolOCR/pull/41) at [be05260](https://github.com/xqzr2000/Russells_SmolOCR/commit/be05260d06dbfea926541e08cf3b7de5b36b8d0f). Codex implemented Step 1A and ran [targeted CPU checks](../docs/STEP1A_CPU.md) with tiny random weights. The locked suite and independent Colab replay remain open. SmolOCR has never loaded pretrained weights or trained on OCR data. All five sources remain blocked. H100 spend remains USD 0.
+**Now** Russell reviews the preflight changes and [Step 1C PR #43](https://github.com/xqzr2000/Russells_SmolOCR/pull/43). Antigravity owns the Step 1B Actions PR. After merge, the Colab agent repeats the bounded CPU checks at the exact SHA. Russell and ChatGPT decide on a separate inference protocol before training. All five real-data sources and the Phase 1B pilot remain blocked. H100 spend remains USD 0 of USD 350.
 
 ### Colab-first standing execution decision (Russell, December 28, 2026)
 
@@ -19,15 +19,15 @@ Russell merged the [Colab-first plan in PR #41](https://github.com/xqzr2000/Russ
 | --- | --- | --- | --- |
 | **1. Done** | **ChatGPT and Russell** | Plan merged in #41 | See the [plan](../docs/COLAB_FIRST_TRAINING_READINESS_PLAN.md) |
 | **2. Local checks done** | **Codex** | Step 1A implementation and tiny CPU checks | [Evidence and replay commands](../docs/STEP1A_CPU.md) |
-| **3. Now** | **Russell** | Review and decide whether to merge the Step 1A implementation | Record the exact merge SHA |
-| **3a. After merge** | **Colab agent, then Codex** | Run the locked CPU suite and tiny replay at that SHA, then independently review the export | Keep original logs and hashes. Report skips, failures, environment and limits before acceptance |
+| **3. Merged** | **Russell** | Step 1A merged in #42 | See the SHA above |
+| **3a. Reviewed** | **Colab agent, then Codex** | CPU replay and independent review complete | 265 passed, 18 skipped in Colab. Review the separate preflight fixes. |
 | **4. Parallel with 1A** | **Antigravity** | Implement **1B small read-only CPU scoring CI** | Separate PR showing an intentional scorer failure then a pass; update handoff |
 | **5. After 1A interfaces settle** | **Codex**, with Colab agent | Implement **1C separately reviewable original synthetic-data generator** | Separate PR; bounded Colab CPU generation with split/tag manifest; update handoff |
 | **6. Before real weights** | **Claude**, when Russell requests | Periodic review of current merged code and risk gates | Dated report under `agent-handoff/reviews/` |
 
 ### Step 1 status
 
-The [runner](../src/smolocr/model/runner.py) updates only the adapter and spatial tags. The [decoder](../src/smolocr/model/connection.py) accepts an image with its task and a token limit. CPU restart parity is verified locally. GPU operation, real-tokenizer parity and OCR quality remain unverified. The separate CI and generator assignments above are still open. No pretrained run or spending is authorized.
+The [runner](../src/smolocr/model/runner.py) updates only the adapter and spatial tags. All 17 preprocessing tests passed locally with the verified cache. A separate [Step 1C proposal](https://github.com/xqzr2000/Russells_SmolOCR/pull/43) addresses the generator. Colab GPU inference on merged code and OCR quality remain unverified.
 
 ### The order after step 1
 
@@ -44,7 +44,7 @@ The model work is the project. Statistics sits beside it, because we need to kno
 
 **Statistics, any time before step 5.** Use [`scores.csv`](../results/phase0b/scores.csv), which has one row per image and model, and no model answers. Filter on `scoring`, because 50 answers appear twice. Start with one question: PaddleOCR-VL-1.6 averaged 0.9438 on tables and the older version 0.7873, on the same 17 tables. Is that gap real or could it be luck, and how many tables would settle it? Russell works through it first with ChatGPT explaining, and agents check the arithmetic afterwards.
 
-T4 lacks native bf16 support, so keep it to small side jobs. Before step 4, fix the preprocessing `Policy`, which rejects the 360M model ([review finding](reviews/2026-12-25-before-connecting-the-model.md#can-wait)).
+T4 lacks native bf16 support, so keep it to small side jobs. Before step 4, verify the actual 360M tokenizer and model against the new width check ([review finding](reviews/2026-12-25-before-connecting-the-model.md#can-wait)).
 
 ### What Russell has decided
 
@@ -52,7 +52,8 @@ T4 lacks native bf16 support, so keep it to small side jobs. Before step 4, fix 
 | --- | --- |
 | Train the adapter first on simple images we generate ourselves | **Yes**, December 28, 2026. This settles the data choice, not a training run. Use text, tables and formulas we make, with no outside passages |
 | Publish the per-image scores without model answers | **Yes**, December 28, 2026 |
-| Download the pretrained weights, about 8.0 GB, before step 2 | Not asked yet |
+| Local 6A cache, December 29, 2026 | Russell approved 12 pinned preprocessing files. Codex verified 2,140,703 bytes. |
+| Download the pretrained weights, about 8.0 GB, before step 2 | Colab reported approval and retrieval for its earlier run. Confirm scope for fresh downloads and any transfer before the next protocol. |
 | Colab CPU/T4/L4/A100 sessions | **Standing pre-approval**, December 28, 2026. No repeated session requests; runs remain bounded and evidence logged, with fallback A100 → L4 → T4 on availability |
 | Model/dataset downloads and Drive transfers | **Separately gated** even when Colab compute is pre-approved |
 | Any real data source or H100/Modal use | Not approved; H100/Modal requires an explicit separate spending decision |
@@ -65,7 +66,9 @@ Generated images can show that the model learns. They cannot show that it reads 
 2. **Optimizer and safeguards:** adapter AdamW (initial proposed `3e-4`), tag-row SGD without momentum/decay (proposed `1e-3`) to preserve absent-row integrity; fail-closed steps/wall/example limits and exact CPU checkpoint/resume parity. **No GPU training is approved by these provisional learning rates.**
 3. **PR separation:** Codex 1A training infrastructure; Antigravity 1B tiny CI; Codex 1C generator after 1A interface stabilization. Colab agent runs substantial tests; Codex reviews archived evidence. Russell decides whether to merge this plan before implementation.
 
-## Step 1 connection record (PRs #37 and #38, merged)
+## Historical Step 1 connection record (PRs #37 and #38, merged)
+
+The following records describe earlier decisions and limits at the dates shown. See the current assignment above for later evidence.
 
 The order table in this record used an earlier numbering. Use the [current order](#the-order-after-step-1).
 
