@@ -164,11 +164,11 @@ def test_collator_and_untruncated_labels(observed):
 
 
 @pytest.mark.skipif("SMOLOCR_PARITY_CACHE" not in os.environ, reason="needs reviewed local files")
-def test_offline_replay():
+def test_offline_replay(assert_diagnostic_replay):
     cache = os.environ["SMOLOCR_PARITY_CACHE"]
     result = subprocess.run(
         [sys.executable, "-m", "scripts.check_phase1b", cache],
         cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=180,
         env=dict(os.environ, PYTHONHASHSEED="42", HF_HUB_OFFLINE="1", CUDA_VISIBLE_DEVICES=""),
     )
-    assert result.stdout == REPORT.read_bytes()
+    assert_diagnostic_replay(result.stdout, REPORT)

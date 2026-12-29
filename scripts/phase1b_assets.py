@@ -46,6 +46,16 @@ def checked_files(cache):
     return files
 
 
+def pil_reference(path):
+    # Match the PIL reference even in environments with torchvision installed.
+    try:
+        from transformers import SiglipImageProcessorPil as SiglipImageProcessor
+    except ImportError:  # Transformers 4.x
+        from transformers import SiglipImageProcessor
+
+    return SiglipImageProcessor.from_pretrained(path, local_files_only=True)
+
+
 def preflight(client, already_used):
     files = manifest()
     if not 0 <= already_used <= LIMIT - sum(row["bytes"] for row in files.values()):

@@ -44,11 +44,15 @@ class Policy:
         # Changing the representation requires a new version. Caps are experiment knobs.
         fixed = {
             "tile_size": 512, "patch_size": 16, "merge": 2, "global_tile": True,
-            "vision_hidden": 1152, "lm_hidden": 2048, "max_seq_len": 4096,
+            "vision_hidden": 1152, "max_seq_len": 4096,
             "vision_encoder": "google/siglip2-so400m-patch16-512",
-            "language_model": "HuggingFaceTB/SmolLM2-1.7B",
         }
-        if any(self.model.get(k) != v for k, v in fixed.items()):
+        backbone = self.model.get("language_model"), self.model.get("lm_hidden")
+        supported = (
+            ("HuggingFaceTB/SmolLM2-1.7B", 2048),
+            ("HuggingFaceTB/SmolLM2-360M", 960),
+        )
+        if backbone not in supported or any(self.model.get(k) != v for k, v in fixed.items()):
             raise ValueError("incompatible model dimensions or backbone")
         if (
             self.version != "smolocr-input-v1"

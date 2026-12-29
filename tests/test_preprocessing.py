@@ -159,3 +159,20 @@ def test_saved_attempts(policy):
         assert len(ids) == counts["total"] and digest(ids) == seq["input_sha256"]
         assert len(labels) == counts["answer"] + 1 and labels[-1] == 0
         assert digest([-100] * seq["answer_start"] + labels) == seq["labels_sha256"]
+
+
+def test_ablation_matches_only_its_configured_width(policy):
+    from smolocr.config import load_config
+
+    model = load_config("configs/ablation_360m.yaml")["model"]
+    ablation = replace(policy, model=model)
+    assert (model["language_model"], model["lm_hidden"]) == ("HuggingFaceTB/SmolLM2-360M", 960)
+    assert ablation.fingerprint != policy.fingerprint
+    for bad in (
+        {**policy.model, "lm_hidden": 960},
+        {**model, "lm_hidden": 2048},
+        {**model, "language_model": "unreviewed"},
+        {**model, "vision_hidden": 768},
+    ):
+        with pytest.raises(ValueError, match="dimensions or backbone"):
+            replace(policy, model=bad)

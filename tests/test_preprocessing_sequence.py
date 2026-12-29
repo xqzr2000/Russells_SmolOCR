@@ -145,10 +145,10 @@ def test_projection_and_tile_alignment(policy, assembler, image):
         assembler.assemble(split, "1")
 
 
-def test_byte_replay():
+def test_byte_replay(assert_diagnostic_replay):
     result = subprocess.run(
         [sys.executable, "-m", "scripts.check_preprocessing", CACHE],
         env=dict(os.environ, PYTHONHASHSEED="42", HF_HUB_OFFLINE="1", CUDA_VISIBLE_DEVICES=""),
         cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=180,
     )
-    assert result.stdout == (ROOT / "results/phase1b-preprocessing/diagnostic.json").read_bytes()
+    assert_diagnostic_replay(result.stdout, ROOT / "results/phase1b-preprocessing/diagnostic.json")

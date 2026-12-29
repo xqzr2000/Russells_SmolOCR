@@ -20,7 +20,7 @@ import yaml
 from PIL import Image, ImageDraw
 from torchvision.transforms import functional as tv
 
-from scripts.phase1b_assets import MANIFEST, ROOT, checked_files, pins
+from scripts.phase1b_assets import MANIFEST, ROOT, checked_files, pil_reference, pins
 from smolocr.data.validate import Rejected, pixel_hash, validate_target
 from smolocr.measurement import Positions, mock_image, simulate_tiles
 from smolocr.model import tokens
@@ -115,13 +115,19 @@ def projectors(cfg, projector):
         )),
     ]:
         m = config.mp_pixel_shuffle_factor
-        patches = torch.arange(side**2, dtype=torch.float32).view(1, -1, 1)
-        x = patches.expand(1, -1, config.vit_hidden_dim).contiguous()
+        # Distinct channel peaks survive the SmolOCR connector's LayerNorm.
+        x = torch.zeros(1, side**2, config.vit_hidden_dim)
+        ids = torch.arange(side**2)
+        x[0, ids, ids // side] = 1
+        x[0, ids, side + ids % side] = 1
         layer = module.proj[0] if name == "smolocr" else module.proj
         captured = []
         layer.register_forward_pre_hook(lambda _, args, dest=captured: dest.append(args[0]))
         output = module(x)
-        groups = captured[0][0, :, ::config.vit_hidden_dim].int().tolist()
+        grouped = captured[0][0].reshape(-1, m * m, config.vit_hidden_dim)
+        rows = grouped[..., :side].argmax(-1)
+        cols = grouped[..., side:2 * side].argmax(-1)
+        groups = (rows * side + cols).tolist()
         expected = [
             [(y + dy) * side + x0 + dx for dy in range(m) for dx in range(m)]
             for y in range(0, side, m) for x0 in range(0, side, m)
@@ -183,9 +189,7 @@ def tiled(image, pipeline, simulated, proc, tok, lengths):
 
 
 def images(directory, proc, tok, cfg, lengths):
-    from transformers import SiglipImageProcessor
-
-    siglip = SiglipImageProcessor.from_pretrained(directory / "vision", local_files_only=True)
+    siglip = pil_reference(directory / "vision")
     pipelines = {
         "function_default": proc.get_image_processor(cfg.max_img_size, cfg.vit_img_size),
         "config": proc.get_image_processor(cfg.max_img_size, cfg.vit_img_size,

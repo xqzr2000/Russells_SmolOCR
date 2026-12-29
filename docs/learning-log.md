@@ -2,6 +2,12 @@
 
 One entry per working session, about 15 lines: what ran, what was found, what changed. Newest first.
 
+## 2026-12-29 · Reading a failed Colab summary
+
+- Codex [reviewed the exported evidence](STEP2_PREFLIGHT_REVIEW.md). The GPU runner wrote three updates and a final counter record. A summary that treated all four as losses crashed.
+- The 17-tile image belongs in the overflow audit. The model must still refuse to generate from it. All 17 preprocessing checks passed on CPU after fixing that distinction and the patch-order probe.
+- A temporary vision wrapper and a mislabeled image limit the L4 evidence. A direct inference check is still due.
+
 ---
 
 ## 2026-12-29 · A balanced task count hid missing templates

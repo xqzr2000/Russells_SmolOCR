@@ -49,7 +49,7 @@ class Assembler:
     def encode(self, text):
         return tuple(self.tokenizer.encode(text, add_special_tokens=False, truncation=False))
 
-    def prompt(self, image: PreparedImage) -> tuple[int, ...]:
+    def _build_context(self, image: PreparedImage) -> tuple[int, ...]:
         """No reference text or labels, even temporarily."""
         info = image.audit
         task = info["task"]
@@ -69,16 +69,20 @@ class Assembler:
         placeholders = (visual,) * self.policy.per_tile
         image_ids = tuple(chain.from_iterable((self.markers[t], *placeholders) for t in tags))
         context = (self.tokenizer.bos_token_id, *image_ids, *prefix)
-        if len(context) >= self.policy.model["max_seq_len"]:
-            raise ValueError("no room for generation")
         if context.count(visual) != sum(n for _, n in layout[1::2]):
             raise ValueError("image placeholders do not match projected positions")
+        return context
+
+    def prompt(self, image: PreparedImage) -> tuple[int, ...]:
+        context = self._build_context(image)
+        if len(context) >= self.policy.model["max_seq_len"]:
+            raise ValueError("no room for generation")
         return context
 
     def assemble(self, image: PreparedImage, answer: str) -> Example:
         from smolocr.data.validate import validate_target
 
-        context = self.prompt(image)
+        context = self._build_context(image)
         info = image.audit
         task = info["task"]
         tags = info["tags"]
