@@ -1,0 +1,63 @@
+{
+  "actual_sha": "32bc4d817d9276bb6c06187e403bdcda0c5a1951",
+  "cuda_version": "13.0",
+  "cudnn_version": 92400,
+  "drive_evidence_dir": "[private archive]",
+  "hf_cache_dir": "/content/hf_cache",
+  "modal_h100_spend_usd": 0,
+  "packages": {
+    "ImageHash": "5.0.3",
+    "PyYAML": "6.0.5",
+    "httpx": "0.29.0",
+    "huggingface-hub": "1.33.0",
+    "lxml": "6.2.1",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "pytest": "9.2.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1"
+  },
+  "parity_cache": {
+    "bytes": 2140703,
+    "dir": "/content/hf_cache/phase1b_parity_cache",
+    "download_seconds": 3.67,
+    "files": 12
+  },
+  "pinned_sha": "32bc4d817d9276bb6c06187e403bdcda0c5a1951",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "repo_url": "https://github.com/xqzr2000/Russells_SmolOCR.git",
+  "weights_download": {
+    "ephemeral_only": true,
+    "expected_total_bytes": 7969109832,
+    "models": [
+      {
+        "bytes": 3422777952,
+        "download_seconds": 11.97,
+        "expected_bytes": 3422777952,
+        "local_dir": "/content/hf_cache/models/HuggingFaceTB__SmolLM2-1.7B",
+        "path": "model.safetensors",
+        "repository": "HuggingFaceTB/SmolLM2-1.7B",
+        "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+        "sha256": "1193528982f4ac0c0b707ce36fd7dc03a0ef6f3e1a432deb886dce2e90c300c0",
+        "sha256_verified": true
+      },
+      {
+        "bytes": 4546331880,
+        "download_seconds": 13.95,
+        "expected_bytes": 4546331880,
+        "local_dir": "/content/hf_cache/models/google__siglip2-so400m-patch16-512",
+        "path": "model.safetensors",
+        "repository": "google/siglip2-so400m-patch16-512",
+        "revision": "ceea1cba8130d8271436da4828633198c176a775",
+        "sha256": "a621bd212e1b3329b428595f9693217e19587afe826adf3e5c241a16392e8973",
+        "sha256_verified": true
+      }
+    ],
+    "stored_on_drive": false,
+    "total_bytes": 7969109832,
+    "total_seconds": 49.3
+  }
+}

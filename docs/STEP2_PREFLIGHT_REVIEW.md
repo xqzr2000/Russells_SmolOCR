@@ -4,7 +4,7 @@
 
 ## What was checked
 
-Russell operated Colab with the Gemini Colab agent. The exported notebooks 06–08 identify [PR #42](https://github.com/xqzr2000/Russells_SmolOCR/pull/42) at [32bc4d8](https://github.com/xqzr2000/Russells_SmolOCR/commit/32bc4d817d9276bb6c06187e403bdcda0c5a1951). Codex read the exports and reran local CPU checks. The original notebooks and Drive paths remain private.
+Russell operated Colab with the Gemini Colab agent. The exported notebooks 06–08 identify [PR #42](https://github.com/xqzr2000/Russells_SmolOCR/pull/42) at [32bc4d8](https://github.com/xqzr2000/Russells_SmolOCR/commit/32bc4d817d9276bb6c06187e403bdcda0c5a1951). Codex read the exports and reran local CPU checks. The original notebooks and Drive paths remain private. [Sanitized notebooks and reviewed evidence](../results/colab-2026-12-29/README.md) preserve the run records.
 
 - **Step 1A.** Notebook 06 shows 265 passes, 18 offline skips, Ruff clean, a matching pause/restore hash and termination at step three. Its separate Drive bundle was absent. A local CPU repeat reproduced all training losses and differed by at most 0.000001 on validation. The two processes shared checkpoint SHA-256 `4f898091518dc874525cfda77bc332004c0392939c1fa01fa87e6dd280ebf5bb` in the combined check. Compare hashes within each run.
 - **Pack A.** Ten of ten listed files verified. See [generator review #43](https://github.com/xqzr2000/Russells_SmolOCR/pull/43). The scoring workflow is a prototype. In an isolated copy of #42, changing normalized edit distance from division by the longer length to division by that length plus one failed four of 85 tests. The unchanged scorer passed 85/85. A real Actions check is still due.

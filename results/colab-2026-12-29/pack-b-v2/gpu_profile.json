@@ -1,0 +1,22 @@
+{
+  "accumulation": 1,
+  "batch_size": 1,
+  "bf16_supported": true,
+  "colab_gpu_env": "1",
+  "compute_capability": "8.9",
+  "content_disk_free_gib": 235.58,
+  "content_disk_total_gib": 235.68,
+  "device_name": "NVIDIA L4",
+  "gpu_tier": "L4",
+  "in_colab": true,
+  "modal_h100_spend_usd": 0,
+  "note": "Using bfloat16 frozen backbones with fp32 trainables.",
+  "run_name": "packB_step2_v2_20261229T022457Z",
+  "selected_backbone_dtype": "bfloat16",
+  "trainable_dtype": "float32",
+  "utc_stamp": "20261229T022457Z",
+  "vram_free_bytes": 23455727616,
+  "vram_free_gib": 21.84,
+  "vram_total_bytes": 23659151360,
+  "vram_total_gib": 22.03
+}

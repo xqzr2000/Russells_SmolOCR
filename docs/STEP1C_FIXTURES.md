@@ -32,4 +32,4 @@ timeout 3600 python -m scripts.generate_step1c_synthetic --out-dir step1c-run \
 sha256sum step1c-run/manifest.jsonl
 ```
 
-All six [generator tests](../tests/test_step1c_synthetic.py) and Ruff passed locally. The branch alone inherits the uncapped-square replay failure from #42. Review the separate preflight fix before running the combined suite. Repeat on Colab CPU at an exact merged SHA before accepting this version. No training, new downloads or transfers are enabled here.
+All six [generator tests](../tests/test_step1c_synthetic.py) and Ruff passed locally. The standalone branch inherited the uncapped-square replay failure from #42. The [combined CPU check](../results/colab-2026-12-29/review/combined-cpu.log) passed after #44 fixed it. Repeat on Colab CPU at an exact merged SHA before accepting this version. No training, new downloads or transfers are enabled here.

@@ -2,6 +2,11 @@
 
 One entry per working session, about 15 lines: what ran, what was found, what changed. Newest first.
 
+## 2026-12-29 · What was missing from the totals?
+
+- Russell chose to tell the story through two misleading summaries. The [learning guide](../notebooks/README.md#8-what-did-the-summary-leave-out) asks readers to work out a template index and then spot the difference between an update and a stop event.
+- Codex linked [the three Colab reading copies, original file hashes and reviewed evidence](../results/colab-2026-12-29/README.md). The failed verdict remains visible beside the recovered metrics. The revised counts come from the later CPU check. No new model run took place.
+
 ## 2026-12-29 · Reading a failed Colab summary
 
 - Codex [reviewed the exported evidence](STEP2_PREFLIGHT_REVIEW.md). The GPU runner wrote three updates and a final counter record. A summary that treated all four as losses crashed.

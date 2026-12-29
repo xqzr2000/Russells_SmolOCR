@@ -6,7 +6,7 @@ This is my first multimodal project. The goal is a vision-language model (VLM) t
 
 ![Animated example of the goal: a picture of a small fruit table is cut into patches, passes through the SigLIP2 vision encoder, a small adapter and the SmolLM2 language model, and comes out as an HTML table.](docs/assets/image-to-table.svg)
 
-> **Where we are, December 25, 2026:** SmolOCR itself is not trained yet. We have built the scoring tools, tested four published OCR models on the same 50 images and [verified the data pipeline on five synthetic examples](results/phase1a/README.md). The planned training budget is USD 350 of rented H100 time, and USD 0 of it is spent.
+> **Where we are on December 29, 2026** · We tested four published models on 50 images, [checked 1,200 generated examples and reviewed three L4 updates](results/colab-2026-12-29/README.md). SmolOCR has no OCR score yet. The USD 350 H100 budget remains unspent.
 
 **Short on time?** Read [why I started](#why-i-started-this) and [what we found](#what-we-have-done-so-far), about three minutes together. Then pick the part closest to your work:
 
@@ -102,7 +102,7 @@ These are independent learning projects, not official course enrolment.
 | --- | --- | --- |
 | **0 · Measure** | Build the scoring tools and test four published models | Done as a first, small-scale study |
 | **1 · Data** | Check licences, build the training data pipeline and inspect a pilot of 5,000 to 10,000 samples | [CPU replay](results/phase1a/README.md), [simulated lengths](results/phase1b-fixtures/README.md), [CPU components](results/phase1b-parity/README.md), [preprocessing and loss](results/phase1b-preprocessing/README.md), [random-weight CPU connection](results/phase1b-connection/README.md), [review app](results/phase1b-review/README.md) and [pilot safeguards](results/phase1b-pilot/README.md) checked. [Five sources await clearance](results/phase1b-readiness/README.md) |
-| **2 · Rehearse** | Connect the three parts and test training on a small scale | Not started |
+| **2 · Rehearse** | Connect the three parts and test training on a small scale | [Three updates recorded](results/colab-2026-12-29/README.md#08--three-updates-and-a-fourth-row). The notebook failed and independent generation remains open. |
 | **3 · Train** | Train on H100s, only after the rehearsal and a separate budget decision | Not approved yet |
 | **4 · Compare** | Score SmolOCR against the published models and report the gap | Not started |
 

@@ -1,0 +1,9 @@
+=== Step 1B: uv run --locked ruff check . ===
+All checks passed!
+
+[exit=0]
+
+=== Step 1C: ruff check new files ===
+All checks passed!
+
+[exit=0]

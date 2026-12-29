@@ -1,0 +1,165 @@
+{
+  "byte_replay_diagnostics": {
+    "current_runtime": {
+      "python": "3.13.18",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1"
+    },
+    "diagnostic_json_runtime": {
+      "ImageHash": "4.3.2",
+      "PyYAML": "6.0.2",
+      "huggingface-hub": "0.30.2",
+      "lxml": "5.4.0",
+      "numpy": "2.2.4",
+      "pillow": "11.1.0",
+      "python": "3.13.5",
+      "tokenizers": "0.21.4",
+      "torch": "2.6.0+debian",
+      "transformers": "4.50.3"
+    },
+    "failing_fixtures": [
+      {
+        "answer_tokens": 15,
+        "bos": 1,
+        "cap": null,
+        "context_tokens": 4373,
+        "emitted_tiles": 17,
+        "exception": "ValueError: no room for generation",
+        "fixture": "uncapped-square",
+        "max_seq_len": 4096,
+        "orig_wh": [
+          2048,
+          2048
+        ],
+        "placeholders": 4352,
+        "prefix_tokens": 3,
+        "ref_diagnostic_reason": "context_overflow",
+        "ref_diagnostic_total": 4389,
+        "resized_wh": [
+          2048,
+          2048
+        ],
+        "tags": 17,
+        "task": "table",
+        "traceback_tail": [
+          "    context = self.prompt(image)",
+          "  File \"/content/Russells_SmolOCR/src/smolocr/preprocessing/sequence.py\", line 73, in prompt",
+          "    raise ValueError(\"no room for generation\")",
+          "ValueError: no room for generation"
+        ],
+        "would_total_tokens_with_eos": 4389
+      }
+    ],
+    "max_seq_len": 4096,
+    "per_tile_placeholders": 256
+  },
+  "drive_evidence_dir": "[private archive]",
+  "drive_weights_stored": false,
+  "gpu_profile": {
+    "accumulation": 1,
+    "batch_size": 1,
+    "bf16_supported": true,
+    "colab_gpu_env": "1",
+    "compute_capability": "8.9",
+    "content_disk_free_gib": 235.58,
+    "content_disk_total_gib": 235.68,
+    "device_name": "NVIDIA L4",
+    "gpu_tier": "L4",
+    "in_colab": true,
+    "modal_h100_spend_usd": 0,
+    "note": "Using bfloat16 frozen backbones with fp32 trainables.",
+    "run_name": "packB_step2_v2_20261229T022457Z",
+    "selected_backbone_dtype": "bfloat16",
+    "trainable_dtype": "float32",
+    "utc_stamp": "20261229T022457Z",
+    "vram_free_bytes": 23455727616,
+    "vram_free_gib": 21.84,
+    "vram_total_bytes": 23659151360,
+    "vram_total_gib": 22.03
+  },
+  "modal_h100_spend_usd": 0,
+  "overall_status": "FAIL",
+  "parity_cache": {
+    "bytes": 2140703,
+    "dir": "/content/hf_cache/phase1b_parity_cache",
+    "download_seconds": 3.67,
+    "files": 12
+  },
+  "policy_check_360m": {
+    "ablation_360m_overrides": {
+      "language_model": "HuggingFaceTB/SmolLM2-360M",
+      "lm_hidden": 960
+    },
+    "candidate_patch_emitted": false,
+    "candidate_patch_file": null,
+    "policy_1_7b_fingerprint": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+    "policy_1_7b_ok": true,
+    "policy_360m_error": "ValueError: incompatible model dimensions or backbone",
+    "policy_360m_rejected": true,
+    "repo_mutated": false,
+    "status": "PASS"
+  },
+  "repo_sha": "a621bd212e1b3329b428595f9693217e19587afe826adf3e5c241a16392e8973",
+  "run_name": "packB_step2_v2_20261229T022457Z",
+  "smoke_pass_3_steps": {
+    "checkpoint_local_sha256": "",
+    "checkpoint_roundtrip_exact": false,
+    "losses": [],
+    "peak_allocated_mib": 0.0,
+    "peak_reserved_mib": 0.0,
+    "seen_tag_rows": 0,
+    "status": "CRASH"
+  },
+  "step_errors": {
+    "cell7_gpu_smoke": {
+      "message": "'train_loss'",
+      "traceback": "Traceback (most recent call last):\n  File \"[kernel cell]\", line 237, in <cell line: 0>\n    \"losses\": [round(r[\"train_loss\"], 6) for r in step_records],\n                     ~^^^^^^^^^^^^^^\nKeyError: 'train_loss'\n",
+      "type": "KeyError"
+    }
+  },
+  "tokenizer_parity_17_tests": {
+    "candidate_patch_file": "step2_byte_replay_fix.patch",
+    "elapsed_seconds": 25.01,
+    "errors": 0,
+    "failed": 1,
+    "passed": 16,
+    "returncode": 1,
+    "root_cause": "Real repo regression: scripts/check_preprocessing.py fixture 'uncapped-square' (2048x2048, 17 tiles, cap=None) yields 4373 context tokens >= max_seq_len 4096. Previously diagnostic.json recorded reason='context_overflow' (total=4389); sequence.py:73 now raises ValueError('no room for generation') inside prompt() called by assemble(). Also note runtime version drift vs diagnostic.json (transformers 4.50.3).",
+    "skipped": 0,
+    "status": "FAIL_KNOWN_REPO_BUG",
+    "summary_line": "======================== 1 failed, 16 passed in 21.75s ========================="
+  },
+  "utc_stamp": "20261229T022457Z",
+  "weights_download": {
+    "ephemeral_only": true,
+    "expected_total_bytes": 7969109832,
+    "models": [
+      {
+        "bytes": 3422777952,
+        "download_seconds": 11.97,
+        "expected_bytes": 3422777952,
+        "local_dir": "/content/hf_cache/models/HuggingFaceTB__SmolLM2-1.7B",
+        "path": "model.safetensors",
+        "repository": "HuggingFaceTB/SmolLM2-1.7B",
+        "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+        "sha256": "1193528982f4ac0c0b707ce36fd7dc03a0ef6f3e1a432deb886dce2e90c300c0",
+        "sha256_verified": true
+      },
+      {
+        "bytes": 4546331880,
+        "download_seconds": 13.95,
+        "expected_bytes": 4546331880,
+        "local_dir": "/content/hf_cache/models/google__siglip2-so400m-patch16-512",
+        "path": "model.safetensors",
+        "repository": "google/siglip2-so400m-patch16-512",
+        "revision": "ceea1cba8130d8271436da4828633198c176a775",
+        "sha256": "a621bd212e1b3329b428595f9693217e19587afe826adf3e5c241a16392e8973",
+        "sha256_verified": true
+      }
+    ],
+    "stored_on_drive": false,
+    "total_bytes": 7969109832,
+    "total_seconds": 49.3
+  }
+}

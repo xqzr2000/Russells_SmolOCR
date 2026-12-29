@@ -1,0 +1,13 @@
+{
+  "ablation_360m_overrides": {
+    "language_model": "HuggingFaceTB/SmolLM2-360M",
+    "lm_hidden": 960
+  },
+  "candidate_patch_emitted": false,
+  "candidate_patch_file": null,
+  "policy_1_7b_fingerprint": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+  "policy_1_7b_ok": true,
+  "policy_360m_error": "ValueError: incompatible model dimensions or backbone",
+  "policy_360m_rejected": true,
+  "repo_mutated": false
+}
