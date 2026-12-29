@@ -4,7 +4,7 @@
 
 **Two models returned 34 table predictions. The evaluator could score none of them.** Removing the outer formatting from saved answers made **30 of 34** scorable on CPU. This check needed no new model predictions.
 
-That distinction matters for the [question behind SmolOCR](../README.md#the-question). To measure how close a model trained on a limited budget can get to a published one, we first need to know when the scoring tool itself gets in the way. **SmolOCR training has yet to begin.** The scores below belong to four published models.
+That distinction matters for the [question behind SmolOCR](../README.md#the-question). To measure how close a model trained on a limited budget can get to a published one, we first need to know when the scoring tool itself gets in the way. The scores below belong to four published models. SmolOCR's [first three GPU updates](#december-29--what-did-the-summaries-miss) tested whether the pieces could work together. We still have no OCR score for SmolOCR.
 
 ## The questions we asked
 
@@ -20,6 +20,8 @@ That distinction matters for the [question behind SmolOCR](../README.md#the-ques
 | Can a small picture fill the entire context? | [One square gave either 1 or 17 tiles](phase1b-parity/README.md) | Choose a resize policy before setting any length filter. |
 | Can a cap of four local tiles guarantee a fit? | [The page still exceeded the limit by 195 positions](phase1b-preprocessing/README.md) | Check the whole sequence after applying a documented policy. |
 | Does a rejected example use up an attempt? | [A pause on a blank ninth example preserved all 25 attempts](phase1b-pilot/README.md) | Keep attempts, measured lengths and stored records separate. |
+| Could 1,200 accepted images still leave out two kinds of formulas? | [All 266 training formulas were sums](colab-2026-12-29/README.md#07--four-layouts-one-formula-family) | Count families within each task and split. |
+| Did the L4 crash before any updates? | [Three loss records and a stop event](colab-2026-12-29/README.md#08--three-updates-and-a-fourth-row) | Report the updates and the failed notebook separately. |
 
 Russell chose the research question and budget, operated Colab with the Gemini-powered Colab agent and reviewed the evidence. ChatGPT worked with Russell on the research plan. Codex implemented the evaluator and data pipeline, checked the saved outputs independently and wrote this analysis.
 
@@ -182,9 +184,19 @@ The new policy kept a 512 square at one tile. All 56 tiles across 16 attempts ma
 
 Codex built the joined random-weight CPU path and ran the first four stand-in checks: splitting a fictional image into two local tiles added 514 positions (one tag and 256 vectors per tile), and both prompts ended cleanly at the task prefix. Antigravity fixed a padding-side test fixture and one Ruff `B023` warning in `tests/test_connection.py` and verified all nine CPU checks with tiny random weights (`torch 2.16.0+cpu`, `transformers 5.27.1`).
 
-Changing image color shifted next-token scores by **0.3127** and swapping two local tiles shifted them by **0.0016**. In both `fp32` and `bf16`, gradients updated only the adapter and present tag rows while every original vision and decoder weight stayed bitwise identical, prompt-only generation scored only the final position over the 49,152 base tokens, and reloading the adapter/tag checkpoint reproduced identical scores. Full `pytest` (246 passed, 19 expected offline/optional skips) and Ruff passed. Real-tokenizer parity and pretrained weights remain unrun; no accuracy or memory claim follows from random weights.
+Changing image color shifted next-token scores by **0.3127** and swapping two local tiles shifted them by **0.0016**. In both `fp32` and `bf16`, gradients updated only the adapter and present tag rows while every original vision and decoder weight stayed bitwise identical, prompt-only generation scored only the final position over the 49,152 base tokens, and reloading the adapter/tag checkpoint reproduced identical scores. Full `pytest` (246 passed, 19 expected offline/optional skips) and Ruff passed. This earlier check used random weights. The [December 29 review](colab-2026-12-29/README.md) covers the real tokenizer and the first L4 run with pretrained weights.
 
 [Results and reproduction](phase1b-connection/README.md) · [Connection module](../src/smolocr/model/connection.py) · [Connection tests](../tests/test_connection.py) · [How input-only tags work](../notebooks/README.md#why-can-a-model-read-a-tile-tag-but-never-write-one)
+
+## December 29 · What did the summaries miss?
+
+**The clean run hid a bug.** The Colab generator accepted 1,200 images. It produced 401 text examples, 401 tables and 398 formulas. Those counts looked balanced. Then we checked the [formula preview](colab-2026-12-29/pack-a/contact_formula.png). Every picture showed a sum. The same counter chose both the task and its template, so **all 266 training formulas** were sums. After [the fix](../src/smolocr/data/procedural.py), a local CPU run produced **89 linear equations, 89 fractions and 88 sums**. The overall totals stayed the same.
+
+**The failed run preserved useful evidence.** The L4 summary showed no losses and zero peak memory. The [saved log](colab-2026-12-29/pack-b-v2/smoke_metrics.jsonl) showed three updates and **5.94 GiB** peak reserved memory. The fourth row said why the run stopped. The summary code tried to read a loss from that row and crashed.
+
+One genuine preprocessing failure remained. The [CPU repair](../docs/STEP2_PREFLIGHT_REVIEW.md) brought the check from 16/17 to 17/17. It also left an important question open. The L4 run used a different input at each step and one incorrect label. Can SmolOCR produce an answer when we give it only a picture and a task?
+
+[Inspect all three runs](colab-2026-12-29/README.md) · [Find both bugs by hand](../notebooks/README.md#8-what-did-the-summary-leave-out)
 
 ## Where the evidence lives
 
@@ -203,9 +215,10 @@ Changing image color shifted next-token scores by **0.3127** and swapping two lo
 | [Phase 1B CPU model connection](phase1b-connection/README.md) | Random-weight CPU forward/backward, tag isolation, visual sensitivity, prompt-only generation and checkpoint reload checks |
 | [Phase 1B guarded rehearsal](phase1b-pilot/README.md) | Fictional attempts, percentiles, CPU limits, resume receipts and full pair log |
 | [Executed Colab notebooks](../notebooks/README.md#original-executed-colab-notebooks) | Original CPU and L4 records for inspection only |
+| [December 29 Colab evidence](colab-2026-12-29/README.md) | Reviewed copies of notebooks 06–08, source hashes, CPU replay, Pack A, Pack B v2 and the independent checks |
 | [Learning log](../docs/learning-log.md) | What changed, what went wrong and what we learned |
 | [Phase 0–2 plan](../docs/PHASE_0_2_PREPARATION_PLAN.md) | Future gates; planned activities are not results |
 
 ## What comes next
 
-After review and merge, Russell and ChatGPT can [select one bounded source](../agent-handoff/HANDOFF.md) for a permission and mapping review. The [CPU notebook](../notebooks/phase1b/04_SmolOCR_Phase1B_Guarded_CPU.ipynb) is an unexecuted fixture rehearsal. Russell [tried the fictional review app on his iPhone](phase1b-review/README.md#russells-iphone-check), and 19 of his 20 judgments matched the known answer. Each real source, model asset and transfer requires a separate decision. [The plan](../docs/PHASE_1B_RESEARCH_PLAN.md) caps the first pilot at 500 attempts, including rejections.
+The revised generator needs an independent Colab CPU replay at the merged revision. The scoring workflow also needs a GitHub Actions check. The [proposed next model check](../docs/STEP2_PREFLIGHT_REVIEW.md#proposed-next-colab-check) asks for one answer from a generated training image with no reference text in the prompt. The 200 held-out examples stay sealed. The [five real sources](phase1b-readiness/README.md) still need clearance.

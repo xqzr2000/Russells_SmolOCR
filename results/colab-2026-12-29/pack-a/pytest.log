@@ -1,0 +1,12 @@
+=== Step 1B: CI scoring & unit tests ===
+........................................................................ [ 84%]
+.............                                                            [100%]
+85 passed in 4.36s
+
+[exit=0]
+
+=== Step 1C: pytest tests/test_step1c_synthetic.py ===
+...                                                                      [100%]
+3 passed in 3.32s
+
+[exit=0]

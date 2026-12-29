@@ -6,7 +6,7 @@ A ticket shows **Seat 12A**. An OCR model writes **Seat 12B** in the correct col
 
 That small example connects three questions we faced while building SmolOCR. [How does a picture fit into a language model?](#count-the-sequence-positions-by-hand) [What does a score miss?](#one-wrong-cell) [Can we trust the examples we train on?](#following-one-ticket-through-the-data-pipeline)
 
-You can follow the examples with basic programming knowledge. The numbers below come from either a saved run or a clearly labeled calculation. The proposed SmolOCR model still needs to be trained and tested end to end.
+You can follow the examples with basic programming knowledge. The numbers below come from either a saved run or a clearly labeled calculation. The [December 29 notebooks](#8-what-did-the-summary-leave-out) show why three GPU updates still leave the central question open. Can the model read a new image?
 
 | Phase | Why we did it | Where it stands |
 | --- | --- | --- |
@@ -19,7 +19,9 @@ You can follow the examples with basic programming knowledge. The numbers below 
 | [1B · Human review](../results/phase1b-review/README.md) | Catch a wrong label without losing the original | Fictional browser flow tested, Russell's iPhone check done |
 | [1B · Source review](../results/phase1b-readiness/README.md) | Trace rights and protect the test set | Five candidates reviewed, none cleared |
 | [1B · Guarded rehearsal](#which-examples-count) | Keep failures in the sample after restarting | 25 fictional attempts, 32 files reproduced |
-| [1B and 2 · Pilot and rehearsal](../agent-handoff/HANDOFF.md) | Find out what fits in memory and what training might cost | Real data and model tests await approval |
+| [06 · CPU restart](colab-2026-12-29/06_SmolOCR_Step1A_CPU_Replay_reviewed.ipynb) | Resume a tiny run in a new process | Checkpoint matched and the runner reached step three |
+| [07 · Generated images](colab-2026-12-29/07_SmolOCR_PackA_Phase1Complete_CPU_reviewed.ipynb) | Check variety inside each task | A clean run concealed two missing formula families |
+| [08 · L4 preflight](colab-2026-12-29/08_SmolOCR_PackB_Step2_Preflight_GPU_v2_reviewed.ipynb) | Connect the pretrained models | Three updates recorded, summary failed, independent generation still open |
 
 ## 1. What are we trying to read?
 
@@ -321,7 +323,7 @@ The proposed first stage freezes the vision encoder and language model. Their we
 
 In the proposed second stage, training would update all three parts, using a smaller learning rate for the vision encoder. This gives the system more flexibility to adapt to tables and formulas. It also requires memory for more gradients and optimizer state. A small pilot will need to check memory, training progress, checkpoint recovery and whether answers improve on held-out examples.
 
-The [CPU rehearsal](../results/phase1b-pilot/README.md) tested those limits on fictional examples. Real source permissions, benchmark isolation and sequence lengths remain open. No SmolOCR weights have been trained.
+The [CPU rehearsal](../results/phase1b-pilot/README.md) used fictional examples. In the later L4 check, only the adapter and the input tags could change. Real source permissions, benchmark isolation and OCR quality remain open.
 
 [Detailed execution gates](../docs/PHASE_0_2_PREPARATION_PLAN.md) · [Historical full proposal and budget assumptions](../docs/PROJECT_BACKGROUND.md).
 
@@ -330,6 +332,51 @@ The [CPU rehearsal](../results/phase1b-pilot/README.md) tested those limits on f
 Think of the overview tag as a location cue. The [input code](../src/smolocr/model/connection.py) gives it a separate learned vector. The output layer still has exactly 49,152 choices, so none of the 66 image markers can appear in the answer. A prediction error can travel backward through frozen decoder operations to the tag that helped make the prediction.
 
 SigLIP2 keeps one vector per patch after its final normalization. Pooling would erase the grid. The adapter applies its own learned normalization before grouping four neighboring patches. At the line break after `OCR:`, the decoder predicts the first answer token. During training we score only the positions predicting the answer and its end. During generation we stop the prompt at that line break and ask for one prediction. [See the random-weight CPU checks and results](../results/phase1b-connection/README.md).
+
+## 8. What did the summary leave out?
+
+Earlier, a table score of zero sent us back to the saved answers. In December we had two new reasons to go back to the records. One notebook said **COMPLETE**. Another said **FAIL**.
+
+### How can every formula be a sum?
+
+Look at [notebook 07](colab-2026-12-29/07_SmolOCR_PackA_Phase1Complete_CPU_reviewed.ipynb), cell 4. The pictures are different sizes. What stays the same?
+
+![Four generated training images with one, three, three and five tiles. Each contains a summation.](../results/colab-2026-12-29/pack-a/contact_formula.png)
+
+**Try it by hand.** Imagine two lists. The first holds three tasks. The second holds three ways to write a training formula. In Python, `i % 3` gives the remainder after dividing by three. The prototype used that remainder twice.
+
+| Remainder | Task at that index | Training formula at the same index |
+| ---: | --- | --- |
+| 0 | Text | Linear equation |
+| 1 | Table | Fraction |
+| 2 | Formula | Sum |
+
+Which formula would example 11 receive? Divide 11 by 3. The remainder is 2, so the generator chooses a formula. It uses 2 again to pick a sum. Try examples 2, 5 or 8. Can you reach the fraction?
+
+The four previews gave us a clue. The arithmetic explains **all 266 training formulas**. More images or a different random seed would still select sums. We needed to change how templates were chosen. The [revised generator](../src/smolocr/data/procedural.py) rotates the choices within a task. The [revised counts](../results/colab-2026-12-29/review/step1c-summary.json) show 89 linear equations, 89 fractions and 88 sums. The [tests](../tests/test_step1c_synthetic.py) now check that each split reaches every intended family.
+
+### Why did three updates produce four records?
+
+In [notebook 06](colab-2026-12-29/06_SmolOCR_Step1A_CPU_Replay_reviewed.ipynb), the runner saved its state after one update. A second process restored that checkpoint and finished two more updates. A log has to record events such as pausing and stopping as well as the updates themselves.
+
+Now open [notebook 08](colab-2026-12-29/08_SmolOCR_PackB_Step2_Preflight_GPU_v2_reviewed.ipynb). Cell 9 shows zero peak memory. In cell 7, the program had already saved [four rows](../results/colab-2026-12-29/pack-b-v2/smoke_metrics.jsonl). Here are the last two with most fields removed and the loss rounded.
+
+```json
+{"step": 3, "examples": 3, "train_loss": 7.950718, "peak_reserved": 6375342080}
+{"step": 3, "examples": 3, "stop_reason": "max_steps"}
+```
+
+**Predict the error.** If you keep every row containing `step`, then ask each one for `train_loss`, what happens on the last row?
+
+Python raises `KeyError` because the stop event has no loss. The summary still had its initial zeros. The update row gives us a way to check the memory claim ourselves. Divide 6,375,342,080 bytes by 1,073,741,824 bytes per GiB. That gives **5.94 GiB reserved**. The [review script](../scripts/review_preflight.py) checks the counters against the final update and keeps the notebook's original failure visible.
+
+### What would count as reading?
+
+One training image literally said **Formula**. Its answer was `\frac{1}{2}`. Even a perfect reader of the printed word would disagree with that label. During an update, the model receives the correct preceding answer tokens and we measure how well it predicts each next token. During independent generation, it must continue from its own earlier predictions.
+
+The [proposed check](../docs/STEP2_PREFLIGHT_REVIEW.md#proposed-next-colab-check) supplies one image and the task prompt and withholds the answer. That would show whether generation works. To measure learning, we would also need a comparison with the untrained adapter on correctly labeled examples.
+
+[Follow the evidence from all three notebooks](../results/colab-2026-12-29/README.md) · [Compare the prototype and corrected run](../results/colab-2026-12-29/README.md#07--four-layouts-one-formula-family)
 
 ## Original executed Colab notebooks
 
@@ -344,6 +391,16 @@ SigLIP2 keeps one vector per patch after its final normalization. Pooling would 
 
 The separately archived raw predictions are required for a full Phase 0B CPU replay. The notebook files alone are a useful record, not a replacement for the [audit and reproduction instructions](../results/phase0b/README.md#reproduction).
 
+### December 29 reading copies
+
+The three notebooks below preserve the recorded outputs and execution counts. The historical code is commented out for inspection. Running these copies would clear the saved outputs. [Original file hashes](../results/colab-2026-12-29/originals.sha256) · [Sanitization and verification](../results/colab-2026-12-29/README.md#verify-the-archive)
+
+| Reviewed copy | Start here |
+| --- | --- |
+| [06 · CPU restart](colab-2026-12-29/06_SmolOCR_Step1A_CPU_Replay_reviewed.ipynb) | Cells 3–4 compare the saved checkpoint with the one actually restored. |
+| [07 · Pack A](colab-2026-12-29/07_SmolOCR_PackA_Phase1Complete_CPU_reviewed.ipynb) | Cells 3–4 show the template selection and original previews. |
+| [08 · Pack B v2](colab-2026-12-29/08_SmolOCR_PackB_Step2_Preflight_GPU_v2_reviewed.ipynb) | Cells 5, 7 and 9 distinguish the failed test, the saved GPU events and the broken summary. |
+
 ### Further reading
 
 - [What positions, patches and visual embeddings actually mean (deep dive)](../docs/how-a-vlm-reads-an-image.md)
@@ -351,4 +408,4 @@ The separately archived raw predictions are required for a full Phase 0B CPU rep
 - [What we learned session by session](../docs/learning-log.md)
 - [Who We Are — contributions, review and evidence rules](../agent-handoff/README.md#who-we-are)
 
-**Documentation note:** the former `companion.ipynb` was a planned educational placeholder, not an executed experiment. Its concepts are now taught here; the **four executed notebooks** are retained without modification.
+**Documentation note:** the former `companion.ipynb` was a planned educational placeholder, not an executed experiment. Its concepts are now taught here; the four earlier executed notebooks remain unchanged alongside the three reviewed copies.

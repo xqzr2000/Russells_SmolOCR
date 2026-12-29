@@ -1,0 +1,221 @@
+{
+  "schema": "smolocr.step1c_synthetic_stats.v1",
+  "elapsed_seconds": 115.12,
+  "environment": {
+    "python": "3.13.18",
+    "system": "Linux",
+    "machine": "x86_64",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "policy_version": "smolocr-input-v1",
+    "policy_sha256": "9ef31589f1b5db420777f77fa1c80f5d6f0a9e41a43f9ee26292648e2b3a6b8e",
+    "token_mode": "simulated-utf8-bytes-v1",
+    "master_seed": 20261228
+  },
+  "attempted_total": 1200,
+  "accepted_total": 1200,
+  "rejected_total": 0,
+  "rejection_reasons": {},
+  "manifest_sha256": "d408ef3e7c3dc94b5c3b97aae61224c0138609007ce2fbcece427c44b0172312",
+  "splits": {
+    "train": {
+      "quota": 800,
+      "attempted": 800,
+      "accepted": 800,
+      "rejected": 0,
+      "single_tile": 404,
+      "multi_tile": 396,
+      "multi_tile_fraction": 0.495
+    },
+    "validation": {
+      "quota": 200,
+      "attempted": 200,
+      "accepted": 200,
+      "rejected": 0,
+      "single_tile": 101,
+      "multi_tile": 99,
+      "multi_tile_fraction": 0.495
+    },
+    "test": {
+      "quota": 200,
+      "attempted": 200,
+      "accepted": 200,
+      "rejected": 0,
+      "single_tile": 101,
+      "multi_tile": 99,
+      "multi_tile_fraction": 0.495
+    }
+  },
+  "tasks_accepted": {
+    "text": 401,
+    "table": 401,
+    "formula": 398
+  },
+  "layouts_accepted": {
+    "single": 606,
+    "horiz_1x2": 198,
+    "vert_2x1": 198,
+    "grid_2x2": 198
+  },
+  "family_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "tag_audit": {
+    "total_registered_tags": 65,
+    "reachable_seen_count": 5,
+    "reachable_seen": [
+      "<row_1_col_1>",
+      "<row_1_col_2>",
+      "<row_2_col_1>",
+      "<row_2_col_2>",
+      "<|global_image|>"
+    ],
+    "unreachable_count": 60,
+    "unreachable_tags": [
+      "<row_1_col_3>",
+      "<row_1_col_4>",
+      "<row_1_col_5>",
+      "<row_1_col_6>",
+      "<row_1_col_7>",
+      "<row_1_col_8>",
+      "<row_2_col_3>",
+      "<row_2_col_4>",
+      "<row_2_col_5>",
+      "<row_2_col_6>",
+      "<row_2_col_7>",
+      "<row_2_col_8>",
+      "<row_3_col_1>",
+      "<row_3_col_2>",
+      "<row_3_col_3>",
+      "<row_3_col_4>",
+      "<row_3_col_5>",
+      "<row_3_col_6>",
+      "<row_3_col_7>",
+      "<row_3_col_8>",
+      "<row_4_col_1>",
+      "<row_4_col_2>",
+      "<row_4_col_3>",
+      "<row_4_col_4>",
+      "<row_4_col_5>",
+      "<row_4_col_6>",
+      "<row_4_col_7>",
+      "<row_4_col_8>",
+      "<row_5_col_1>",
+      "<row_5_col_2>",
+      "<row_5_col_3>",
+      "<row_5_col_4>",
+      "<row_5_col_5>",
+      "<row_5_col_6>",
+      "<row_5_col_7>",
+      "<row_5_col_8>",
+      "<row_6_col_1>",
+      "<row_6_col_2>",
+      "<row_6_col_3>",
+      "<row_6_col_4>",
+      "<row_6_col_5>",
+      "<row_6_col_6>",
+      "<row_6_col_7>",
+      "<row_6_col_8>",
+      "<row_7_col_1>",
+      "<row_7_col_2>",
+      "<row_7_col_3>",
+      "<row_7_col_4>",
+      "<row_7_col_5>",
+      "<row_7_col_6>",
+      "<row_7_col_7>",
+      "<row_7_col_8>",
+      "<row_8_col_1>",
+      "<row_8_col_2>",
+      "<row_8_col_3>",
+      "<row_8_col_4>",
+      "<row_8_col_5>",
+      "<row_8_col_6>",
+      "<row_8_col_7>",
+      "<row_8_col_8>"
+    ],
+    "training_update_evidence": "not_run_in_step1c",
+    "per_tag_counts": {
+      "<row_1_col_1>": {
+        "occurrence": {
+          "train": 396,
+          "validation": 99,
+          "test": 99
+        },
+        "unique_examples": {
+          "train": 396,
+          "validation": 99,
+          "test": 99
+        }
+      },
+      "<row_1_col_2>": {
+        "occurrence": {
+          "train": 264,
+          "validation": 66,
+          "test": 66
+        },
+        "unique_examples": {
+          "train": 264,
+          "validation": 66,
+          "test": 66
+        }
+      },
+      "<row_2_col_1>": {
+        "occurrence": {
+          "train": 264,
+          "validation": 66,
+          "test": 66
+        },
+        "unique_examples": {
+          "train": 264,
+          "validation": 66,
+          "test": 66
+        }
+      },
+      "<row_2_col_2>": {
+        "occurrence": {
+          "train": 132,
+          "validation": 33,
+          "test": 33
+        },
+        "unique_examples": {
+          "train": 132,
+          "validation": 33,
+          "test": 33
+        }
+      },
+      "<|global_image|>": {
+        "occurrence": {
+          "train": 800,
+          "validation": 200,
+          "test": 200
+        },
+        "unique_examples": {
+          "train": 800,
+          "validation": 200,
+          "test": 200
+        }
+      }
+    }
+  },
+  "previews": [
+    {
+      "name": "contact_text.png",
+      "bytes": 57413
+    },
+    {
+      "name": "contact_table.png",
+      "bytes": 31412
+    },
+    {
+      "name": "contact_formula.png",
+      "bytes": 17403
+    }
+  ],
+  "validation_check": {
+    "images_sha_and_mode_verified": 1200,
+    "determinism_12_sample_replay_match": true,
+    "determinism_replay_manifest_sha256": "151ef7d16899b88407947cc187b68297b1fffc192394397e22e461c66e8a6df7"
+  }
+}

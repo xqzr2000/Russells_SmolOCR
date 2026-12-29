@@ -1,10 +1,14 @@
 # SmolOCR — Current complete agent handoff
 
-## Current assignment · Review the December 29 CPU fixes and L4 evidence
+## Current assignment · Replay the merged CPU changes and complete scoring CI
 
 [PR #42](https://github.com/xqzr2000/Russells_SmolOCR/pull/42) merged at [32bc4d8](https://github.com/xqzr2000/Russells_SmolOCR/commit/32bc4d817d9276bb6c06187e403bdcda0c5a1951). Russell and the Colab agent completed the Step 1A CPU replay. Codex reviewed the [original run evidence, local reproduction and proposed next check](../docs/STEP2_PREFLIGHT_REVIEW.md). Pack B v2 had three L4 updates and a failed summary. Its formula label was mismatched. A direct one-image inference check remains open.
 
-**Now** Russell reviews the preflight changes and [Step 1C PR #43](https://github.com/xqzr2000/Russells_SmolOCR/pull/43). Antigravity owns the Step 1B Actions PR. After merge, the Colab agent repeats the bounded CPU checks at the exact SHA. Russell and ChatGPT decide on a separate inference protocol before training. All five real-data sources and the Phase 1B pilot remain blocked. H100 spend remains USD 0 of USD 350.
+Russell merged [#43](https://github.com/xqzr2000/Russells_SmolOCR/pull/43) and [#44](https://github.com/xqzr2000/Russells_SmolOCR/pull/44). The combined revision is [249cbc3](https://github.com/xqzr2000/Russells_SmolOCR/commit/249cbc3089b30cfeba00b1ba4f9040acf367b7d3). The [December 29 evidence](../results/colab-2026-12-29/README.md) and [notebook guide](../notebooks/README.md#8-what-did-the-summary-leave-out) distinguish the original runs from the local repairs. Notebooks 06–08 are sanitized reading copies.
+
+### Next discussion with ChatGPT
+
+**Now** Antigravity owns the Step 1B Actions PR. The Colab agent repeats the bounded CPU checks on the merged code at an exact recorded SHA. Russell and ChatGPT decide on a separate inference protocol before training. All five real-data sources and the Phase 1B pilot remain blocked. H100 spend remains USD 0 of USD 350.
 
 ### Colab-first standing execution decision (Russell, December 28, 2026)
 
@@ -21,13 +25,13 @@
 | **2. Local checks done** | **Codex** | Step 1A implementation and tiny CPU checks | [Evidence and replay commands](../docs/STEP1A_CPU.md) |
 | **3. Merged** | **Russell** | Step 1A merged in #42 | See the SHA above |
 | **3a. Reviewed** | **Colab agent, then Codex** | CPU replay and independent review complete | 265 passed, 18 skipped in Colab. Review the separate preflight fixes. |
-| **4. Parallel with 1A** | **Antigravity** | Implement **1B small read-only CPU scoring CI** | Separate PR showing an intentional scorer failure then a pass; update handoff |
-| **5. Step 1C local check done** | **Russell**, then Colab agent | Review the [revised generator and local evidence](../docs/STEP1C_FIXTURES.md). Replay on Colab CPU after merge with a verified cache. | Record the merged SHA, split and tag counts, manifest hash and deviations. Keep test targets sealed. |
-| **6. Before real weights** | **Claude**, when Russell requests | Periodic review of current merged code and risk gates | Dated report under `agent-handoff/reviews/` |
+| **4. Now** | **Antigravity** | Implement **1B small read-only CPU scoring CI** | Separate PR showing an intentional scorer failure then a pass; update handoff |
+| **5. In parallel** | **Colab agent**, then Codex | Replay the [revised generator](../docs/STEP1C_FIXTURES.md) on Colab CPU with a verified cache. | Record the merged SHA, split and tag counts, manifest hash and deviations. Keep test targets sealed. |
+| **6. Periodic review** | **Claude**, when Russell requests | Periodic review of current merged code and risk gates | Dated report under `agent-handoff/reviews/` |
 
 ### Step 1 status
 
-The [runner](../src/smolocr/model/runner.py) updates only the adapter and spatial tags. All 17 preprocessing tests passed locally with the verified cache. A separate [Step 1C proposal](https://github.com/xqzr2000/Russells_SmolOCR/pull/43) addresses the generator. Colab GPU inference on merged code and OCR quality remain unverified.
+The [runner](../src/smolocr/model/runner.py) updates only the adapter and spatial tags. All 17 preprocessing tests passed locally with the verified cache. The [revised generator](../src/smolocr/data/procedural.py) produced 1,200 accepted images locally. Colab GPU inference on merged code and OCR quality remain unverified.
 
 ### The order after step 1
 

@@ -1,0 +1,70 @@
+{
+  "pack": "Pack A (Phase 1 Completion \u2014 CPU-only)",
+  "utc_stamp": "20261229T015237Z",
+  "pinned_sha": "32bc4d817d9276bb6c06187e403bdcda0c5a1951",
+  "elapsed_seconds": 133.31,
+  "runtime_hardware": "Colab CPU (zero GPU/CU cost)",
+  "python": "3.13.18",
+  "uv": "uv 0.13.17 (x86_64-unknown-linux-gnu)",
+  "step1b": {
+    "workflow": ".github/workflows/scoring-ci.yml",
+    "ruff_exit": 0,
+    "pytest_ci_exit": 0,
+    "patch": "step1b_ci.patch"
+  },
+  "step1c": {
+    "generator": "scripts/generate_step1c_synthetic.py",
+    "unit_test": "tests/test_step1c_synthetic.py",
+    "ruff_exit": 0,
+    "pytest_exit": 0,
+    "attempted_total": 1200,
+    "accepted_total": 1200,
+    "rejected_total": 0,
+    "splits": {
+      "train": {
+        "quota": 800,
+        "attempted": 800,
+        "accepted": 800,
+        "rejected": 0,
+        "single_tile": 404,
+        "multi_tile": 396,
+        "multi_tile_fraction": 0.495
+      },
+      "validation": {
+        "quota": 200,
+        "attempted": 200,
+        "accepted": 200,
+        "rejected": 0,
+        "single_tile": 101,
+        "multi_tile": 99,
+        "multi_tile_fraction": 0.495
+      },
+      "test": {
+        "quota": 200,
+        "attempted": 200,
+        "accepted": 200,
+        "rejected": 0,
+        "single_tile": 101,
+        "multi_tile": 99,
+        "multi_tile_fraction": 0.495
+      }
+    },
+    "family_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "reachable_tags_seen": [
+      "<row_1_col_1>",
+      "<row_1_col_2>",
+      "<row_2_col_1>",
+      "<row_2_col_2>",
+      "<|global_image|>"
+    ],
+    "unreachable_tag_count": 60,
+    "determinism_12_sample_replay_match": true,
+    "preview_total_bytes": 106228,
+    "patch": "step1c_synthetic.patch"
+  },
+  "raw_images_stored_in_drive": 0
+}

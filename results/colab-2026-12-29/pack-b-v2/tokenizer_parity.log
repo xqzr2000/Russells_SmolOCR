@@ -1,0 +1,194 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /content/Russells_SmolOCR
+configfile: pyproject.toml
+plugins: langsmith-0.17.0, anyio-4.16.0, platformdirs-4.15.1, typeguard-4.7.0
+collecting ... collected 17 items
+
+tests/test_preprocessing_sequence.py::test_segment_ids_and_labels[text-caf\xe9 \u6771\u4eac-prefix0] PASSED [  5%]
+tests/test_preprocessing_sequence.py::test_segment_ids_and_labels[table-<table><tr><td>1</td></tr></table>-prefix1] PASSED [ 11%]
+tests/test_preprocessing_sequence.py::test_segment_ids_and_labels[formula-\\frac{1}{2}-prefix2] PASSED [ 17%]
+tests/test_preprocessing_sequence.py::test_newline_can_merge PASSED      [ 23%]
+tests/test_preprocessing_sequence.py::test_invalid_targets_are_auditable[] PASSED [ 29%]
+tests/test_preprocessing_sequence.py::test_invalid_targets_are_auditable[  ] PASSED [ 35%]
+tests/test_preprocessing_sequence.py::test_invalid_targets_are_auditable[<|image|>] PASSED [ 41%]
+tests/test_preprocessing_sequence.py::test_invalid_targets_are_auditable[x<|global_image|>] PASSED [ 47%]
+tests/test_preprocessing_sequence.py::test_invalid_targets_are_auditable[<row_8_col_8>] PASSED [ 52%]
+tests/test_preprocessing_sequence.py::test_invalid_targets_are_auditable[<row_9_col_1>] PASSED [ 58%]
+tests/test_preprocessing_sequence.py::test_invalid_targets_are_auditable[<|endoftext|>] PASSED [ 64%]
+tests/test_preprocessing_sequence.py::test_invalid_targets_are_auditable[<|im_end|>] PASSED [ 70%]
+tests/test_preprocessing_sequence.py::test_exact_limit_and_overflow PASSED [ 76%]
+tests/test_preprocessing_sequence.py::test_next_token_loss[left] PASSED  [ 82%]
+tests/test_preprocessing_sequence.py::test_next_token_loss[right] PASSED [ 88%]
+tests/test_preprocessing_sequence.py::test_projection_and_tile_alignment PASSED [ 94%]
+tests/test_preprocessing_sequence.py::test_byte_replay FAILED            [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_byte_replay _______________________________
+
+    def test_byte_replay():
+>       result = subprocess.run(
+            [sys.executable, "-m", "scripts.check_preprocessing", CACHE],
+            env=dict(os.environ, PYTHONHASHSEED="42", HF_HUB_OFFLINE="1", CUDA_VISIBLE_DEVICES=""),
+            cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=180,
+        )
+
+tests/test_preprocessing_sequence.py:149:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = False, timeout = 180, check = True
+popenargs = (['/usr/bin/python3', '-m', 'scripts.check_preprocessing', '/content/hf_cache/phase1b_parity_cache'],)
+kwargs = [environment omitted]
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/usr/bin/python3', '-m', 'scripts.check_preprocessing', '/content/hf_cache/phase1b_parity_cache']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:578: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/content/Russells_SmolOCR/scripts/check_preprocessing.py", line 192, in <module>
+    print(json.dumps(report(parser.parse_args().cache), sort_keys=True, indent=2, allow_nan=False))
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/content/Russells_SmolOCR/scripts/check_preprocessing.py", line 176, in report
+    "attempts": check_examples(policy, tokenizer, reference),
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/Russells_SmolOCR/scripts/check_preprocessing.py", line 80, in check_examples
+    row = assembler.assemble(image, answer)
+  File "/content/Russells_SmolOCR/src/smolocr/preprocessing/sequence.py", line 81, in assemble
+    context = self.prompt(image)
+  File "/content/Russells_SmolOCR/src/smolocr/preprocessing/sequence.py", line 73, in prompt
+    raise ValueError("no room for generation")
+ValueError: no room for generation
+=========================== short test summary info ============================
+FAILED tests/test_preprocessing_sequence.py::test_byte_replay - subprocess.Ca...
+======================== 1 failed, 16 passed in 21.75s =========================
+
+========================================================================
+DIAGNOSTIC PROBE: test_byte_replay root-cause analysis
+========================================================================
+{
+  "current_runtime": {
+    "python": "3.13.18",
+    "tokenizers": "0.23.3",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1"
+  },
+  "diagnostic_json_runtime": {
+    "ImageHash": "4.3.2",
+    "PyYAML": "6.0.2",
+    "huggingface-hub": "0.30.2",
+    "lxml": "5.4.0",
+    "numpy": "2.2.4",
+    "pillow": "11.1.0",
+    "python": "3.13.5",
+    "tokenizers": "0.21.4",
+    "torch": "2.6.0+debian",
+    "transformers": "4.50.3"
+  },
+  "failing_fixtures": [
+    {
+      "answer_tokens": 15,
+      "bos": 1,
+      "cap": null,
+      "context_tokens": 4373,
+      "emitted_tiles": 17,
+      "exception": "ValueError: no room for generation",
+      "fixture": "uncapped-square",
+      "max_seq_len": 4096,
+      "orig_wh": [
+        2048,
+        2048
+      ],
+      "placeholders": 4352,
+      "prefix_tokens": 3,
+      "ref_diagnostic_reason": "context_overflow",
+      "ref_diagnostic_total": 4389,
+      "resized_wh": [
+        2048,
+        2048
+      ],
+      "tags": 17,
+      "task": "table",
+      "traceback_tail": [
+        "    context = self.prompt(image)",
+        "  File \"/content/Russells_SmolOCR/src/smolocr/preprocessing/sequence.py\", line 73, in prompt",
+        "    raise ValueError(\"no room for generation\")",
+        "ValueError: no room for generation"
+      ],
+      "would_total_tokens_with_eos": 4389
+    }
+  ],
+  "max_seq_len": 4096,
+  "per_tile_placeholders": 256
+}
