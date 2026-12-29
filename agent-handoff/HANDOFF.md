@@ -8,7 +8,15 @@ Russell merged [#43](https://github.com/xqzr2000/Russells_SmolOCR/pull/43) and [
 
 ### Next discussion with ChatGPT
 
-**Now** Antigravity owns the Step 1B Actions PR. The Colab agent repeats the bounded CPU checks on the merged code at an exact recorded SHA. Russell and ChatGPT decide on a separate inference protocol before training. All five real-data sources and the Phase 1B pilot remain blocked. H100 spend remains USD 0 of USD 350.
+**Paused at Russell's request after the December 28 review; no new experiment is being started.** The most recent reviewed `main` was [`14f5f61`](https://github.com/xqzr2000/Russells_SmolOCR/commit/14f5f6159eab740c5a5a25258712e893bac53415), the merge of [PR #45](https://github.com/xqzr2000/Russells_SmolOCR/pull/45). This editorial checkpoint proposes [the learning guide's evidence ladder](../notebooks/README.md#9-from-running-code-to-evidence-of-learning); review and merge the documentation PR before treating its wording as accepted. Do not infer that any proposed experiment ran.
+
+**When Russell says "Continue SmolOCR":** check live `main`, open PRs and this handoff first. Antigravity owns the **small read-only CPU scoring Actions CI** (demonstrate a deliberately failing scorer and the passing fix). In parallel, the Gemini Colab agent can reproduce the **corrected 1,200-example generator** on CPU at the exact merged SHA; Codex independently audits the exported manifest, task/family distributions, tag coverage, image hashes and discrepancies. If a verified tokenizer cache is unavailable, report the blocker rather than silently substituting byte-count simulation. Keep held-out answers private.
+
+After the CI and CPU replay, Russell and ChatGPT will **discuss** a separate prompt-only inference protocol: one verified generated training image, no supplied answer, real joined model, batch one, one tile, at most 16 new tokens, **zero updates** and a proposed hard ten-minute session limit. Confirm approval for any *fresh* model asset retrieval and transfers; ordinary scoped Colab compute itself is already pre-approved. Save hardware, precision, actual repo/asset hashes, raw generated output, stop reason, latency, memory, usage and release confirmation. This is a **proposal, not approval of a new run or proof of OCR**.
+
+**Only after successful inference and another reviewed plan:** consider a 32-example, correctly labeled overfit check with paired untrained/trained generations and visual controls (blank and mismatched images). Use a separately specified development set for familiar-template versus unseen-template checks; preserve the 200 generated held-out examples and OmniDocBench for later. A training loss from different examples is not a learning curve. No adapter-training run, full fine-tune, real-data acquisition or H100 allocation is authorized by this documentation update.
+
+**Still blocked or unverified:** all five external data sources, complete benchmark isolation, near-duplicate review, GPU restart, joined-model prompt-only inference and actual OCR quality. Reported Modal H100 spend remains USD 0 of the USD 350 envelope.
 
 ### Colab-first standing execution decision (Russell, December 28, 2026)
 
@@ -25,8 +33,8 @@ Russell merged [#43](https://github.com/xqzr2000/Russells_SmolOCR/pull/43) and [
 | **2. Local checks done** | **Codex** | Step 1A implementation and tiny CPU checks | [Evidence and replay commands](../docs/STEP1A_CPU.md) |
 | **3. Merged** | **Russell** | Step 1A merged in #42 | See the SHA above |
 | **3a. Reviewed** | **Colab agent, then Codex** | CPU replay and independent review complete | 265 passed, 18 skipped in Colab. Review the separate preflight fixes. |
-| **4. Now** | **Antigravity** | Implement **1B small read-only CPU scoring CI** | Separate PR showing an intentional scorer failure then a pass; update handoff |
-| **5. In parallel** | **Colab agent**, then Codex | Replay the [revised generator](../docs/STEP1C_FIXTURES.md) on Colab CPU with a verified cache. | Record the merged SHA, split and tag counts, manifest hash and deviations. Keep test targets sealed. |
+| **4. On resume · pending** | **Antigravity** | Implement **1B small read-only CPU scoring CI** | Separate PR showing an intentional scorer failure then a pass; update handoff |
+| **5. On resume · pending in parallel** | **Colab agent**, then Codex | Replay the [revised generator](../docs/STEP1C_FIXTURES.md) on Colab CPU with a verified cache. | Record the merged SHA, split, family and tag counts, manifest hash and deviations. Keep test targets sealed. |
 | **6. Periodic review** | **Claude**, when Russell requests | Periodic review of current merged code and risk gates | Dated report under `agent-handoff/reviews/` |
 
 ### Step 1 status
@@ -64,11 +72,11 @@ T4 lacks native bf16 support, so keep it to small side jobs. Before step 4, veri
 
 Generated images can show that the model learns. They cannot show that it reads real documents.
 
-### Choices for Russell to review in the proposed plan
+### Step 1 original plan choices — progress versus approval
 
-1. **Original synthetic dataset:** proposed 1,200 attempted images: 800 train, 200 validation, 200 held out; text/table/formula tasks; at least 30% multi-tile in each split; no externally sourced passages. Colab CPU handles the bounded generator run.
-2. **Optimizer and safeguards:** adapter AdamW (initial proposed `3e-4`), tag-row SGD without momentum/decay (proposed `1e-3`) to preserve absent-row integrity; fail-closed steps/wall/example limits and exact CPU checkpoint/resume parity. **No GPU training is approved by these provisional learning rates.**
-3. **PR separation:** Codex 1A training infrastructure; Antigravity 1B tiny CI; Codex 1C generator after 1A interface stabilization. Colab agent runs substantial tests; Codex reviews archived evidence. Russell decides whether to merge this plan before implementation.
+1. **Synthetic dataset:** the originally proposed 1,200-example split (800 train / 200 validation / 200 held-out) has been generated with the *revised* code **locally on CPU**: 1,200 accepted, 395 / 95 / 95 multi-tile across the splits, all nine tags reachable under the cap exercised. The first Colab generator was flawed; **the corrected version still needs independent Colab CPU replay**. See [dataset evidence](../docs/STEP1C_FIXTURES.md).
+2. **Optimizers and bounds:** [Step 1A infrastructure](../docs/STEP1A_CPU.md) has a guarded CPU resume path. The earlier example learning rates (adapter AdamW `3e-4`, tag-row SGD `1e-3`) remain **provisional**, not approval for a GPU learning experiment. GPU stop/resume and OCR performance remain unverified.
+3. **PR division:** 1A code merged in #42; 1C generator correction merged in #43; preprocessing repair merged in #44; reviewed notebook/results narrative merged in #45. **Step 1B scoring Actions CI remains open.** Keep the Colab operator's outputs separate from Codex's local verification. Russell reviews each PR before merging.
 
 ## Historical Step 1 connection record (PRs #37 and #38, merged)
 
@@ -195,4 +203,4 @@ Codex maintains this one **self-contained handoff** after each milestone; Russel
 
 See the [Phase 1A checksums](../results/phase1a/README.md#reproduce-the-review) and [Phase 1B replay commands](../results/phase1b-fixtures/README.md#reproduce-locally). For the review app add `--extra review` to pytest. Codex should report actual `uv run --locked --extra data pytest -q` and `uv run --locked ruff check .` in new implementation PRs. Do not blindly re-execute archived Colab notebooks (they can trigger external files, Drive and GPU). All original experiment evidence remains unchanged.
 
-For Phase 2 GPU training: Colab **A100-40GB preferred** only with separate Russell authorization; L4 can support only separately approved memory-safe smaller work, never silently substitute; A100-80GB needs justification. **H100 remains locked** and `modal_apps/train.py` is unfinished. No model-performance claim is authorized by a Phase 1B CPU fixture test. Full phase gates and rights rules are in [the plan](../docs/PHASE_1B_RESEARCH_PLAN.md) and [AGENTS.md](../AGENTS.md).
+For Phase 2 GPU work: Colab **A100 preferred** within an agreed bounded milestone under Russell's December 28 standing CPU/T4/L4/A100 compute approval. L4/T4 can support labeled smaller probes when availability or memory requires, **not** silently satisfy an A100 gate. New experiments outside the reviewed milestone, model/data retrieval and transfers require their separate decisions. **H100 remains locked** and `modal_apps/train.py` is unfinished. No model-performance claim is authorized by a Phase 1B CPU fixture test. Full phase gates and rights rules are in [the plan](../docs/PHASE_1B_RESEARCH_PLAN.md) and [AGENTS.md](../AGENTS.md).
