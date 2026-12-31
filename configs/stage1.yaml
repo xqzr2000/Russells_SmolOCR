@@ -1,12 +1,18 @@
-# Stage 1: alignment. Projector only; encoder and LLM frozen. Line: USD 15.
+# Stage 1: alignment. Adapter and tag rows only; encoder and LLM frozen. Line: USD 15.
+# The optimizers follow src/smolocr/model/runner.py and the merged Colab-first readiness
+# plan (docs/COLAB_FIRST_TRAINING_READINESS_PLAN.md): AdamW on the adapter, and plain SGD
+# with momentum 0 and weight decay 0 on the 65 tag rows, so a tag absent from a batch never
+# moves. Both rates are provisional, not tuned. The original recipe in
+# docs/PROJECT_BACKGROUND.md had a single projector rate of 1e-3, before the tag table existed.
 name: stage1
 model: configs/model.yaml
 stage: 1
-trainable: projector
+trainable: [adapter, tags]
 data: [synthetic_lines]
 max_samples: 1000000
 epochs: 1
-lr: 1.0e-3
+adapter_lr: 3.0e-4           # AdamW; runner.Limits.adapter_lr
+tag_lr: 1.0e-3               # SGD, momentum 0, weight decay 0; runner.Limits.tag_lr
 schedule: cosine
 warmup: 0.0
 gpu: H100
