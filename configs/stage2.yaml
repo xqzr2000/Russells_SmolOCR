@@ -7,7 +7,7 @@ trainable: all
 encoder_lr_scale: 0.1
 data:
   synthetic_blocks: 500000
-  olmocr_pages: 100000       # up to 6 tiles + global; first lever is a 4-tile cap
+  olmocr_pages: 100000       # up to 4 local tiles + global (configs/preprocessing.yaml local_caps, provisional)
   pubtabnet: 400000
   unimer: 400000
 max_samples: 2800000         # 1.4M unique x 2 epochs
